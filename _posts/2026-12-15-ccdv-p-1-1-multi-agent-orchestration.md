@@ -18,6 +18,8 @@ Three honest notes before we start. These are study notes built from course mate
 
 Throughout, you will meet boxes titled "From the incident channel". Each one is an illustrative production case that I made up, with a trace or some numbers. Each asks the same question: what should the team change first, and what class of failure is this? Answer in your head before you read mine.
 
+{% include youtube.html id="v7XSiuJcr70" title="CCDV-P 1.1 - Multi-Agent Orchestration: the Lesson, 8 Cases and the Exam Traps" %}
+
 {% include toc.html %}
 
 ## At a glance
