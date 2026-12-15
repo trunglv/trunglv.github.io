@@ -1,0 +1,101 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 446" role="img" aria-labelledby="ccdpa-title ccdpa-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="ccdpa-title">When more than one agent helps</title>
+    <desc id="ccdpa-desc">A decision picture. A task arrives and is checked against three situations: context pollution, parallel work and specialisation. Any one of the three leads to the result that a multi-agent design is worth it, because multiple agents consistently do better than one there. A task that shows none of the three leads to the result to stay with one agent, because the coordination costs typically exceed the benefits. A side panel lists what every extra agent costs: in Anthropic's testing, multi-agent implementations typically used 3 to 10 times more tokens than a single agent for equivalent tasks; every additional agent is another potential point of failure; and domains where all agents must share the same context, or with many dependencies between agents, are not a good fit today.</desc>
+    <defs>
+      <marker id="ccdpa-mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="ccdpa-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+    </defs>
+
+    <!-- background -->
+    <rect x="0" y="0" width="960" height="446" rx="14" fill="#ffffff"/>
+
+    <text x="24" y="34" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">When more than one agent helps</text>
+
+    <!-- task -->
+    <rect x="194" y="52" width="300" height="52" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="344" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">A task arrives</text>
+    <text x="344" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">Does it show one of these situations?</text>
+
+    <!-- stem and bus -->
+    <path d="M344,104 L344,126 M99,126 L591,126" fill="none" stroke="#5b6577" stroke-width="2" stroke-linecap="round"/>
+    <line x1="99" y1="126" x2="99" y2="148" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpa-mt)"/>
+    <line x1="261" y1="126" x2="261" y2="148" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpa-mt)"/>
+    <line x1="423" y1="126" x2="423" y2="148" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpa-mt)"/>
+    <line x1="591" y1="126" x2="591" y2="148" stroke="#d68910" stroke-width="2.5" marker-end="url(#ccdpa-ma)"/>
+
+    <!-- three situations -->
+    <rect x="24" y="152" width="150" height="60" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="99" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#139e8c">Situation 1</text>
+    <text x="99" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Context pollution</text>
+
+    <rect x="186" y="152" width="150" height="60" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="261" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#139e8c">Situation 2</text>
+    <text x="261" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Parallel work</text>
+
+    <rect x="348" y="152" width="150" height="60" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="423" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#139e8c">Situation 3</text>
+    <text x="423" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Specialisation</text>
+
+    <!-- none of the three -->
+    <rect x="518" y="152" width="146" height="60" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="591" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#d68910">Otherwise</text>
+    <text x="591" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">None of the three</text>
+
+    <!-- yes arrows -->
+    <line x1="99" y1="212" x2="99" y2="266" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpa-mt)"/>
+    <text x="109" y="244" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">yes</text>
+    <line x1="261" y1="212" x2="261" y2="266" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpa-mt)"/>
+    <text x="271" y="244" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">yes</text>
+    <line x1="423" y1="212" x2="423" y2="266" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpa-mt)"/>
+    <text x="433" y="244" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">yes</text>
+    <line x1="591" y1="212" x2="591" y2="266" stroke="#d68910" stroke-width="2.5" marker-end="url(#ccdpa-ma)"/>
+
+    <!-- outcome: multi-agent -->
+    <rect x="24" y="270" width="474" height="124" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <circle cx="261" cy="298" r="12" fill="#139e8c"/>
+    <path d="M255,298 L259.5,302.5 L267.5,293.5" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="261" y="334" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Multi-agent is worth it</text>
+    <text x="261" y="356" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Multiple agents consistently do better than one</text>
+    <text x="261" y="374" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">in these three situations.</text>
+
+    <!-- outcome: one agent -->
+    <rect x="518" y="270" width="146" height="124" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="591" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Stay with</text>
+    <text x="591" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">one agent</text>
+    <text x="591" y="342" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">Coordination costs</text>
+    <text x="591" y="358" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">typically exceed</text>
+    <text x="591" y="374" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">the benefits.</text>
+
+    <!-- side panel -->
+    <rect x="684" y="52" width="252" height="342" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="698" y="78" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">What every extra agent costs</text>
+
+    <rect x="696" y="92" width="228" height="90" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="710" y="116" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#c0392b">Typically 3 to 10 times</text>
+    <text x="710" y="136" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">more tokens than a single</text>
+    <text x="710" y="152" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">agent for equivalent tasks</text>
+    <text x="710" y="168" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">(in Anthropic's testing).</text>
+
+    <rect x="696" y="192" width="228" height="74" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="710" y="216" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#c0392b">One more point of failure</text>
+    <text x="710" y="236" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Every additional agent is</text>
+    <text x="710" y="252" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">another potential one.</text>
+
+    <rect x="696" y="276" width="228" height="106" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="710" y="300" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#c0392b">Poor fit today when</text>
+    <text x="710" y="320" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">all agents must share the</text>
+    <text x="710" y="336" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">same context, or there are</text>
+    <text x="710" y="352" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">many dependencies between</text>
+    <text x="710" y="368" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">agents.</text>
+
+    <!-- legend -->
+    <rect x="24" y="413" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="46" y="424" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">a situation where multiple agents do better</text>
+    <rect x="350" y="413" width="14" height="14" rx="3" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="372" y="424" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">no such situation: one agent</text>
+    <rect x="684" y="413" width="14" height="14" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="706" y="424" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">a cost of every extra agent</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">Multiple agents consistently do better than one in three situations. Outside them, the coordination costs typically exceed the benefits, so stay with one agent.</figcaption>
+</figure>

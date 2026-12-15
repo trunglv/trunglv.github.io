@@ -1,0 +1,140 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 732" role="img" aria-labelledby="ccdpb-title ccdpb-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="ccdpb-title">Five coordination patterns and where each fits</title>
+    <desc id="ccdpb-desc">Five small topology sketches in a grid. Generator-verifier: two agents joined in a loop, for quality-critical output with explicit evaluation criteria. Orchestrator-subagent: one orchestrator fanning out to three subagents, for a clear split into bounded subtasks, and the recommended start. Agent teams: a lead, a shared task list and three teammates that message each other, for parallel, independent, long-running subtasks where workers persist between assignments. Message bus: agents attached to one horizontal bus, with room for a new agent, for event-driven pipelines where the set of agents keeps growing. Shared state: four agents around one central store, for collaborative work where agents build on each other's findings. A footer notes that production systems often combine patterns.</desc>
+    <defs>
+      <marker id="ccdpb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="ccdpb-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="ccdpb-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+    </defs>
+    <rect x="0" y="0" width="960" height="732" rx="14" fill="#ffffff"/>
+    <text x="30" y="34" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Five coordination patterns</text>
+    <text x="30" y="53" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Each sketch shows who talks to whom. The line under it says when the pattern fits.</text>
+
+    <!-- Generator-verifier -->
+    <rect x="20" y="70" width="290" height="286" rx="12" fill="#ffffff" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="36" y="97" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Generator-verifier</text>
+    <line x1="36" y1="273" x2="294" y2="273" stroke="#c9d1e0" stroke-width="1"/>
+    <text x="36" y="292" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">FITS WHEN</text>
+    <text x="36" y="310" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Quality-critical output with explicit</text>
+    <text x="36" y="327" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">evaluation criteria.</text>
+    <rect x="40" y="170" width="90" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="85.0" y="190.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Generator</text>
+    <rect x="200" y="170" width="90" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="245.0" y="190.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Verifier</text>
+    <path d="M85,170 Q165,116 243,167" fill="none" stroke="#5b6577" stroke-width="1.8" marker-end="url(#ccdpb-a)"/>
+    <path d="M245,202 Q165,256 87,205" fill="none" stroke="#5b6577" stroke-width="1.8" marker-end="url(#ccdpb-a)"/>
+    <text x="165" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">output</text>
+    <text x="165" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">next iteration</text>
+
+    <!-- Orchestrator-subagent -->
+    <rect x="335" y="70" width="290" height="286" rx="12" fill="#ffffff" stroke="#139e8c" stroke-width="2"/>
+    <text x="351" y="97" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Orchestrator-subagent</text>
+    <line x1="351" y1="273" x2="609" y2="273" stroke="#c9d1e0" stroke-width="1"/>
+    <text x="351" y="292" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">FITS WHEN</text>
+    <text x="351" y="310" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">A clear split into bounded subtasks.</text>
+    <rect x="428" y="118" width="104" height="32" rx="8" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.8"/>
+    <text x="480.0" y="138.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Orchestrator</text>
+    <rect x="351" y="216" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="389.0" y="236.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Subagent</text>
+    <line x1="454" y1="150" x2="389" y2="213" stroke="#139e8c" stroke-width="1.8" marker-end="url(#ccdpb-t)"/>
+    <rect x="442" y="216" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="480.0" y="236.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Subagent</text>
+    <line x1="480" y1="150" x2="480" y2="213" stroke="#139e8c" stroke-width="1.8" marker-end="url(#ccdpb-t)"/>
+    <rect x="533" y="216" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="571.0" y="236.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Subagent</text>
+    <line x1="506" y1="150" x2="571" y2="213" stroke="#139e8c" stroke-width="1.8" marker-end="url(#ccdpb-t)"/>
+    <rect x="351" y="322" width="136" height="22" rx="11" fill="#139e8c"/>
+    <text x="419" y="337" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Recommended start</text>
+
+    <!-- Agent teams -->
+    <rect x="650" y="70" width="290" height="286" rx="12" fill="#ffffff" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="666" y="97" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Agent teams</text>
+    <line x1="666" y1="273" x2="924" y2="273" stroke="#c9d1e0" stroke-width="1"/>
+    <text x="666" y="292" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">FITS WHEN</text>
+    <text x="666" y="310" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Parallel, independent, long-running</text>
+    <text x="666" y="327" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">subtasks. Workers persist between</text>
+    <text x="666" y="344" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">assignments.</text>
+    <rect x="666" y="118" width="80" height="32" rx="8" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.8"/>
+    <text x="706.0" y="138.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Lead</text>
+    <rect x="796" y="118" width="128" height="32" rx="8" fill="#fff8e6" stroke="#d68910" stroke-width="1.8"/>
+    <text x="860.0" y="138.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Shared task list</text>
+    <line x1="746" y1="134" x2="793" y2="134" stroke="#139e8c" stroke-width="1.8" marker-end="url(#ccdpb-t)"/>
+    <rect x="666" y="200" width="70" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="701.0" y="220.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Teammate</text>
+    <line x1="836" y1="153" x2="701" y2="197" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <rect x="760" y="200" width="70" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="795.0" y="220.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Teammate</text>
+    <line x1="860" y1="153" x2="795" y2="197" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <rect x="854" y="200" width="70" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="889.0" y="220.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Teammate</text>
+    <line x1="884" y1="153" x2="889" y2="197" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <path d="M709,235 Q748,270 787,235" fill="none" stroke="#5b6577" stroke-width="1.8" marker-start="url(#ccdpb-a)" marker-end="url(#ccdpb-a)"/>
+    <path d="M803,235 Q842,270 881,235" fill="none" stroke="#5b6577" stroke-width="1.8" marker-start="url(#ccdpb-a)" marker-end="url(#ccdpb-a)"/>
+
+    <!-- Message bus -->
+    <rect x="20" y="372" width="290" height="286" rx="12" fill="#ffffff" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="36" y="399" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Message bus</text>
+    <line x1="36" y1="575" x2="294" y2="575" stroke="#c9d1e0" stroke-width="1"/>
+    <text x="36" y="594" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">FITS WHEN</text>
+    <text x="36" y="612" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Event-driven pipelines where the set</text>
+    <text x="36" y="629" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">of agents keeps growing.</text>
+    <rect x="36" y="478" width="258" height="20" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="1.8"/>
+    <text x="165" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Message bus</text>
+    <rect x="52" y="410" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="90.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Agent</text>
+    <rect x="202" y="410" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="240.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Agent</text>
+    <rect x="52" y="534" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="90.0" y="554.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Agent</text>
+    <rect x="190" y="534" width="100" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text x="240.0" y="554.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">+ new agent</text>
+    <line x1="90" y1="446" x2="90" y2="474" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <line x1="240" y1="446" x2="240" y2="474" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <line x1="90" y1="502" x2="90" y2="530" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <line x1="240" y1="502" x2="240" y2="530" stroke="#d68910" stroke-width="1.8" stroke-dasharray="4 3" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+
+    <!-- Shared state -->
+    <rect x="335" y="372" width="290" height="286" rx="12" fill="#ffffff" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="351" y="399" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Shared state</text>
+    <line x1="351" y1="575" x2="609" y2="575" stroke="#c9d1e0" stroke-width="1"/>
+    <text x="351" y="594" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">FITS WHEN</text>
+    <text x="351" y="612" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Collaborative work where agents build</text>
+    <text x="351" y="629" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">on each other's findings.</text>
+    <rect x="425" y="472" width="110" height="32" rx="8" fill="#fff8e6" stroke="#d68910" stroke-width="1.8"/>
+    <text x="480.0" y="492.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Shared store</text>
+    <rect x="351" y="410" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="389.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Agent</text>
+    <rect x="533" y="410" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="571.0" y="430.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Agent</text>
+    <rect x="351" y="534" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="389.0" y="554.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Agent</text>
+    <rect x="533" y="534" width="76" height="32" rx="8" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="571.0" y="554.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e1b3d">Agent</text>
+    <line x1="399" y1="446" x2="441" y2="468" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <line x1="561" y1="446" x2="519" y2="468" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <line x1="399" y1="530" x2="441" y2="508" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <line x1="561" y1="530" x2="519" y2="508" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+
+    <!-- legend -->
+    <rect x="650" y="372" width="290" height="286" rx="12" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="666" y="399" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">How to read the sketches</text>
+    <rect x="666" y="424" width="36" height="22" rx="6" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.8"/>
+    <text x="714" y="439" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Agent that leads or orchestrates</text>
+    <rect x="666" y="463" width="36" height="22" rx="6" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8"/>
+    <text x="714" y="478" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Worker or peer agent</text>
+    <rect x="666" y="502" width="36" height="22" rx="6" fill="#fff8e6" stroke="#d68910" stroke-width="1.8"/>
+    <text x="714" y="517" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Shared structure: list, bus, store</text>
+    <rect x="666" y="541" width="36" height="22" rx="6" fill="#f4f6fa" stroke="#8a94a8" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text x="714" y="556" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Agent that joins later</text>
+    <line x1="668" y1="591" x2="700" y2="591" stroke="#d68910" stroke-width="1.8" marker-start="url(#ccdpb-m)" marker-end="url(#ccdpb-m)"/>
+    <text x="714" y="595" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Reads from and writes to it</text>
+    <line x1="668" y1="630" x2="700" y2="630" stroke="#5b6577" stroke-width="1.8" marker-end="url(#ccdpb-a)"/>
+    <text x="714" y="634" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Hands work or a message on</text>
+
+    <!-- footer -->
+    <rect x="20" y="674" width="920" height="38" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="480" y="698" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Production systems often combine patterns.</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">The five coordination patterns and the kind of work each one fits. Orchestrator-subagent is the recommended start for most use cases.</figcaption>
+</figure>

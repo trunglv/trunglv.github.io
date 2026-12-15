@@ -5,6 +5,7 @@ permalink: /blog/
 ---
 
 <div class="archive">
+  <p class="archive-series">Series: <a href="{{ '/claude-certified-developer/' | relative_url }}">Claude Certified Developer (Professional)</a></p>
   {% assign posts_by_year = site.posts | where: "lang", "en" | group_by_exp: "post", "post.date | date: '%Y'" %}
   {% if posts_by_year.size == 0 %}
   <p>{{ site.data.i18n.en.blog_empty }}</p>

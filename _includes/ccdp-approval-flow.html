@@ -1,0 +1,135 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 620" role="img" aria-labelledby="ccdpg-title ccdpg-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="ccdpg-title">The approval flow: from the agent to a person and back</title>
+    <desc id="ccdpg-desc">A pending action leaves the agent and passes through the Agent SDK checks in order: hooks, deny rules, ask rules, the permission mode, allow rules, then canUseTool. Any of the first five steps can decide the call before any person sees it. From canUseTool the action reaches the person and waits at an approval gate. Three answers come back to the agent. Allow, which can also change the input before the tool runs. Allow and remember, which sends a suggested permission rule so that matching calls skip the prompt next time and the person no longer sees them. Deny, with a reason that Claude sees. A red strip lists what does not count as your approval: a message from an agent, an approval claim relayed from another agent under auto mode, and anything in a subagent's thread under the Managed Agents auto policy.</desc>
+    <defs>
+      <marker id="ccdpg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="ccdpg-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="ccdpg-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="620" rx="14" fill="#ffffff"/>
+    <text x="30" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">The approval flow: from the agent to a person and back</text>
+
+    <!-- checks container -->
+    <rect x="178" y="58" width="752" height="120" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="194" y="80" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6577">Agent SDK checks, in order</text>
+
+    <!-- agent -->
+    <rect x="30" y="102" width="124" height="64" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="92" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Agent</text>
+    <text x="92" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">pending action</text>
+    <line x1="154" y1="134" x2="195" y2="134" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpg-a)"/>
+
+    <!-- step boxes -->
+    <rect x="199" y="104" width="96" height="60" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="321" y="104" width="96" height="60" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="443" y="104" width="96" height="60" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="565" y="104" width="96" height="60" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="687" y="104" width="96" height="60" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="809" y="104" width="96" height="60" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+
+    <text x="247" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Hooks</text>
+    <text x="369" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Deny rules</text>
+    <text x="491" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Ask rules</text>
+    <text x="613" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Permission</text>
+    <text x="613" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">mode</text>
+    <text x="735" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Allow rules</text>
+    <text x="857" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">canUseTool</text>
+
+    <!-- number badges -->
+    <circle cx="247" cy="104" r="10" fill="#0e1b3d"/>
+    <circle cx="369" cy="104" r="10" fill="#0e1b3d"/>
+    <circle cx="491" cy="104" r="10" fill="#0e1b3d"/>
+    <circle cx="613" cy="104" r="10" fill="#0e1b3d"/>
+    <circle cx="735" cy="104" r="10" fill="#0e1b3d"/>
+    <circle cx="857" cy="104" r="10" fill="#139e8c"/>
+    <text x="247" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+    <text x="369" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+    <text x="491" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+    <text x="613" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
+    <text x="735" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">5</text>
+    <text x="857" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">6</text>
+
+    <!-- arrows between steps -->
+    <line x1="295" y1="134" x2="318" y2="134" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpg-a)"/>
+    <line x1="417" y1="134" x2="440" y2="134" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpg-a)"/>
+    <line x1="539" y1="134" x2="562" y2="134" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpg-a)"/>
+    <line x1="661" y1="134" x2="684" y2="134" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpg-a)"/>
+    <line x1="783" y1="134" x2="806" y2="134" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpg-a)"/>
+
+    <!-- exits: decided here -->
+    <line x1="247" y1="164" x2="247" y2="207" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ccdpg-y)"/>
+    <line x1="369" y1="164" x2="369" y2="207" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ccdpg-y)"/>
+    <line x1="491" y1="164" x2="491" y2="207" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ccdpg-y)"/>
+    <line x1="613" y1="164" x2="613" y2="207" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ccdpg-y)"/>
+    <line x1="735" y1="164" x2="735" y2="207" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ccdpg-y)"/>
+    <rect x="199" y="210" width="584" height="40" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="491" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d"><tspan font-weight="700">Decided here:</tspan> an earlier step can decide a call before any person sees it</text>
+
+    <!-- canUseTool to person -->
+    <line x1="857" y1="164" x2="857" y2="296" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpg-t)"/>
+
+    <!-- person -->
+    <rect x="784" y="300" width="146" height="100" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="857" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Person</text>
+    <text x="857" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Approval gate: the</text>
+    <text x="857" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">action waits here</text>
+    <text x="857" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">until they answer</text>
+    <line x1="784" y1="350" x2="750" y2="350" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpg-t)"/>
+
+    <!-- answers panel -->
+    <rect x="30" y="276" width="716" height="148" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="46" y="298" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6577">Three answers come back</text>
+
+    <rect x="46" y="308" width="218" height="100" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="60" y="331" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Allow</text>
+    <text x="60" y="351" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Can also change the input</text>
+    <text x="60" y="367" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">before the tool runs.</text>
+
+    <rect x="279" y="308" width="218" height="100" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="293" y="331" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Allow and remember</text>
+    <text x="293" y="351" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Sends a suggested permission</text>
+    <text x="293" y="367" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">rule. Matching calls skip the</text>
+    <text x="293" y="383" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">prompt next time, so the</text>
+    <text x="293" y="399" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">person no longer sees them.</text>
+
+    <rect x="512" y="308" width="218" height="100" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="526" y="331" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Deny</text>
+    <text x="526" y="351" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Gives a reason,</text>
+    <text x="526" y="367" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">and Claude sees it.</text>
+
+    <!-- return to agent -->
+    <line x1="92" y1="276" x2="92" y2="170" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpg-a)"/>
+    <text x="103" y="220" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">the answer</text>
+    <text x="103" y="235" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">returns</text>
+
+    <!-- does not count -->
+    <rect x="30" y="448" width="900" height="120" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="48" y="474" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">Does not count as your approval</text>
+    <line x1="330" y1="488" x2="330" y2="554" stroke="#c0392b" stroke-width="1" stroke-opacity="0.35"/>
+    <line x1="630" y1="488" x2="630" y2="554" stroke="#c0392b" stroke-width="1" stroke-opacity="0.35"/>
+
+    <text x="48" y="500" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">A message from an agent</text>
+    <text x="48" y="519" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">A teammate's message cannot</text>
+    <text x="48" y="535" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">answer a permission prompt.</text>
+
+    <text x="348" y="500" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">A relayed approval claim</text>
+    <text x="348" y="519" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Relayed from another agent. Under auto</text>
+    <text x="348" y="535" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">mode, the background classifier treats</text>
+    <text x="348" y="551" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">it as untrusted input.</text>
+
+    <text x="648" y="500" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Anything in a subagent's thread</text>
+    <text x="648" y="519" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Under the Managed Agents auto policy,</text>
+    <text x="648" y="535" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">it never counts as your intent.</text>
+
+    <!-- legend -->
+    <rect x="30" y="586" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="52" y="598" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">a person answers</text>
+    <rect x="186" y="586" width="14" height="14" rx="3" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="208" y="598" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">no person sees the call</text>
+    <rect x="372" y="586" width="14" height="14" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="394" y="598" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">denied, or not your approval</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">An earlier check can decide a call before anyone is asked, and a remembered answer removes later prompts for matching calls. A message from an agent is never the person's answer.</figcaption>
+</figure>

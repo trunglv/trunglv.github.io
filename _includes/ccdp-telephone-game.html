@@ -1,0 +1,88 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 724" role="img" aria-labelledby="ccdpf-title ccdpf-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="ccdpf-title">Two ways for workers to pass a finding: through the orchestrator, or through a store with references</title>
+    <desc id="ccdpf-desc">Panel A, through the orchestrator: worker A's finding passes to the orchestrator and then to worker B. In the example it starts with five details, has three after the first handoff and one after the second. After several handoffs, details are often lost or summarised away, which is the telephone game. Panel B, through a store with references: worker A writes its full work to a shared store and passes only a short reference, an ID or a path, through the orchestrator to worker B. Worker B reads the full work from the store, so all five details stay whole.</desc>
+    <defs>
+      <marker id="ccdpf-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="ccdpf-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="ccdpf-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    </defs>
+    <rect x="0" y="0" width="960" height="724" rx="14" fill="#ffffff"/>
+    <rect x="20" y="20" width="920" height="318" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="44" y="50" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">A. Through the orchestrator</text>
+    <text x="44" y="70" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The finding itself is handed on, and each handoff passes a shorter version.</text>
+    <rect x="60" y="88" width="180" height="204" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="150" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Worker A</text>
+    <rect x="74" y="126" width="152" height="152" rx="8" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="150" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Finding as written</text>
+    <rect x="88" y="160" width="124" height="8" rx="4" fill="#139e8c"/>
+    <rect x="88" y="175" width="98" height="8" rx="4" fill="#139e8c"/>
+    <rect x="88" y="190" width="124" height="8" rx="4" fill="#139e8c"/>
+    <rect x="88" y="205" width="98" height="8" rx="4" fill="#139e8c"/>
+    <rect x="88" y="220" width="124" height="8" rx="4" fill="#139e8c"/>
+    <text x="150" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">5 of 5 details</text>
+    <rect x="390" y="88" width="180" height="204" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="480" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Orchestrator</text>
+    <rect x="404" y="126" width="152" height="152" rx="8" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="480" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">After handoff 1</text>
+    <rect x="418" y="160" width="124" height="8" rx="4" fill="#d68910"/>
+    <rect x="418" y="175" width="98" height="8" rx="4" fill="#d68910"/>
+    <rect x="418" y="190" width="124" height="8" rx="4" fill="#d68910"/>
+    <rect x="418" y="205" width="98" height="8" rx="4" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <rect x="418" y="220" width="124" height="8" rx="4" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="480" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#d68910">3 of 5 details</text>
+    <rect x="720" y="88" width="180" height="204" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="810" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Worker B</text>
+    <rect x="734" y="126" width="152" height="152" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="810" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">After handoff 2</text>
+    <rect x="748" y="160" width="124" height="8" rx="4" fill="#c0392b"/>
+    <rect x="748" y="175" width="98" height="8" rx="4" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <rect x="748" y="190" width="124" height="8" rx="4" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <rect x="748" y="205" width="98" height="8" rx="4" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <rect x="748" y="220" width="124" height="8" rx="4" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="810" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">1 of 5 details</text>
+    <line x1="246" y1="190" x2="384" y2="190" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ccdpf-r)"/>
+    <text x="315" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">handoff 1</text>
+    <text x="315" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#c0392b">2 details lost</text>
+    <line x1="576" y1="190" x2="714" y2="190" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ccdpf-r)"/>
+    <text x="645" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">handoff 2</text>
+    <text x="645" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#c0392b">2 more lost</text>
+    <text x="480" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">After several handoffs, details are often lost or summarised away: the telephone game.</text>
+    <rect x="20" y="358" width="920" height="306" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="44" y="388" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">B. Through a store, with references</text>
+    <text x="44" y="408" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The full work goes to a shared store. Only a short reference is handed on.</text>
+    <rect x="60" y="428" width="180" height="48" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="150" y="457" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Worker A</text>
+    <rect x="390" y="428" width="180" height="48" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="480" y="457" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Orchestrator</text>
+    <rect x="720" y="428" width="180" height="48" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="810" y="457" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Worker B</text>
+    <line x1="246" y1="452" x2="384" y2="452" stroke="#5b6577" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ccdpf-g)"/>
+    <text x="315" y="442" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">short reference</text>
+    <text x="315" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">an ID or a path</text>
+    <line x1="576" y1="452" x2="714" y2="452" stroke="#5b6577" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ccdpf-g)"/>
+    <text x="645" y="442" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">short reference</text>
+    <text x="645" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">an ID or a path</text>
+    <rect x="340" y="514" width="280" height="130" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="480" y="539" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Shared store</text>
+    <rect x="378" y="552" width="204" height="7" rx="4" fill="#139e8c"/>
+    <rect x="378" y="565" width="178" height="7" rx="4" fill="#139e8c"/>
+    <rect x="378" y="578" width="204" height="7" rx="4" fill="#139e8c"/>
+    <rect x="378" y="591" width="178" height="7" rx="4" fill="#139e8c"/>
+    <rect x="378" y="604" width="204" height="7" rx="4" fill="#139e8c"/>
+    <text x="480" y="632" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">5 of 5 details, kept whole</text>
+    <path d="M150,476 L150,579 L335,579" fill="none" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpf-t)"/>
+    <text x="166" y="569" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">writes full work</text>
+    <path d="M620,579 L810,579 L810,481" fill="none" stroke="#139e8c" stroke-width="2.5" marker-end="url(#ccdpf-t)"/>
+    <text x="794" y="569" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">reads full work</text>
+    <rect x="44" y="686" width="26" height="8" rx="4" fill="#139e8c"/>
+    <text x="78" y="695" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">detail kept</text>
+    <rect x="170" y="686" width="26" height="8" rx="4" fill="#d68910"/>
+    <rect x="202" y="686" width="26" height="8" rx="4" fill="#c0392b"/>
+    <text x="236" y="695" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">what survives a handoff</text>
+    <rect x="400" y="686" width="26" height="8" rx="4" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="434" y="695" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">detail lost</text>
+    <text x="916" y="695" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The counts of details are an illustrative example.</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">A finding relayed through the orchestrator gets shorter at each handoff. A finding written to a store stays whole, and the agents pass only a reference to it.</figcaption>
+</figure>
