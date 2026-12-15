@@ -1,0 +1,117 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 820" role="img" aria-labelledby="ccdpc-title ccdpc-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="ccdpc-title">A supervisor/worker tree and the three limits that fence it in</title>
+    <desc id="ccdpc-desc">An example tree: a main agent spawns three subagents, and two of those spawn sub-subagents. Three fences are drawn on the tree. The depth fence, CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH, sits under the lowest level: a subagent at the limit does the work itself and returns one summary. The concurrency fence, CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS, sits beside the row of subagents: Claude Code refuses to spawn one more and returns "Concurrent subagent limit reached". The spend fence, max_budget_usd, which has no default limit, surrounds the whole tree: Claude Code refuses more subagents, stops running background subagents and ends the query with error_max_budget_usd. A strip at the bottom contrasts a prompt line such as "use few subagents", which only steers Claude, with the limits, which enforce, and with leaving Agent out of a subagent's tools, which stops it from spawning others.</desc>
+    <defs>
+      <marker id="ccdpc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="ccdpc-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="ccdpc-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="820" rx="14" fill="#ffffff"/>
+    <text x="24" y="38" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Supervisor/worker hierarchy: one prompt can grow into a tree of agents</text>
+
+    <!-- spend fence -->
+    <rect x="24" y="64" width="912" height="356" rx="14" fill="#ffffff" stroke="#c0392b" stroke-width="2" stroke-dasharray="8 5"/>
+    <rect x="716" y="52" width="200" height="24" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="816" y="68.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">Spend fence: the whole query</text>
+
+    <!-- main agent -->
+    <rect x="320" y="92" width="200" height="48" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="420" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Main agent</text>
+    <text x="420" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">supervisor</text>
+
+    <!-- main to subagents -->
+    <path d="M420,140 L420,170 M190,170 L650,170" fill="none" stroke="#5b6577" stroke-width="2"/>
+    <line x1="190" y1="170" x2="190" y2="196" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpc-a)"/>
+    <line x1="420" y1="170" x2="420" y2="196" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpc-a)"/>
+    <line x1="650" y1="170" x2="650" y2="196" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpc-a)"/>
+
+    <!-- subagents -->
+    <rect x="120" y="200" width="140" height="48" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="190" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Subagent</text>
+    <rect x="350" y="200" width="140" height="48" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="420" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Subagent</text>
+    <rect x="580" y="200" width="140" height="48" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="650" y="229" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Subagent</text>
+
+    <!-- concurrency fence -->
+    <line x1="520" y1="116" x2="744" y2="116" stroke="#d68910" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ccdpc-m)"/>
+    <text x="632" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#d68910">spawn one more</text>
+    <line x1="757" y1="96" x2="757" y2="270" stroke="#d68910" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="845" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#d68910">Concurrency fence</text>
+    <rect x="780" y="200" width="130" height="48" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="845" y="221" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Subagent</text>
+    <text x="845" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#d68910">spawn refused</text>
+
+    <!-- subagent 1 to its children -->
+    <path d="M190,248 L190,278 M110,278 L270,278" fill="none" stroke="#5b6577" stroke-width="2"/>
+    <line x1="110" y1="278" x2="110" y2="304" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpc-a)"/>
+    <line x1="270" y1="278" x2="270" y2="304" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpc-a)"/>
+    <!-- subagent 3 to its child, and the summary back -->
+    <line x1="635" y1="248" x2="635" y2="304" stroke="#5b6577" stroke-width="2" marker-end="url(#ccdpc-a)"/>
+    <line x1="665" y1="308" x2="665" y2="252" stroke="#139e8c" stroke-width="2.500" marker-end="url(#ccdpc-t)"/>
+    <text x="675" y="283" font-family="Arial, sans-serif" font-size="11.5" fill="#139e8c">one summary</text>
+
+    <!-- sub-subagents -->
+    <rect x="40" y="308" width="140" height="48" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="110" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Sub-subagent</text>
+    <text x="110" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">does the work itself</text>
+    <rect x="200" y="308" width="140" height="48" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="270" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Sub-subagent</text>
+    <text x="270" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">does the work itself</text>
+    <rect x="580" y="308" width="140" height="48" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="650" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Sub-subagent</text>
+    <text x="650" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">does the work itself</text>
+
+    <!-- depth fence -->
+    <line x1="40" y1="376" x2="740" y2="376" stroke="#139e8c" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="40" y="401" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">Depth fence</text>
+    <text x="916" y="401" text-anchor="end" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">Example tree. The fence positions are illustrative.</text>
+
+    <!-- table of limits -->
+    <text x="44" y="446" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5b6577">FENCE</text>
+    <text x="190" y="446" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5b6577">ENFORCED BY</text>
+    <text x="540" y="446" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5b6577">WHAT HAPPENS AT THE LIMIT</text>
+
+    <rect x="24" y="458" width="912" height="62" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="44" y="486" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Depth</text>
+    <line x1="44" y1="500" x2="104" y2="500" stroke="#139e8c" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="190" y="493" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH</text>
+    <text x="540" y="484" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">A subagent at the limit does the work itself</text>
+    <text x="540" y="502" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">and returns one summary.</text>
+
+    <rect x="24" y="530" width="912" height="62" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="44" y="558" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Concurrency</text>
+    <line x1="44" y1="572" x2="104" y2="572" stroke="#d68910" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="190" y="565" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</text>
+    <text x="540" y="556" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Claude Code refuses to spawn and returns</text>
+    <text x="540" y="574" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">"Concurrent subagent limit reached".</text>
+
+    <rect x="24" y="602" width="912" height="80" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="44" y="639" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Spend</text>
+    <line x1="44" y1="653" x2="104" y2="653" stroke="#c0392b" stroke-width="3" stroke-dasharray="8 5"/>
+    <text x="190" y="638" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">max_budget_usd</text>
+    <text x="190" y="656" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">no default limit</text>
+    <text x="540" y="628" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Claude Code refuses more subagents, stops running</text>
+    <text x="540" y="646" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">background subagents and ends the query with</text>
+    <text x="540" y="664" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">error_max_budget_usd.</text>
+
+    <!-- contrast strip -->
+    <rect x="24" y="702" width="912" height="98" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="44" y="728" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Steering is not enforcement</text>
+
+    <rect x="44" y="744" width="4" height="40" fill="#c9d1e0"/>
+    <text x="58" y="759" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Prompt line: "use few subagents"</text>
+    <text x="58" y="778" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Only steers Claude.</text>
+
+    <rect x="336" y="744" width="4" height="40" fill="#0e1b3d"/>
+    <text x="350" y="759" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">The three limits</text>
+    <text x="350" y="778" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Enforce. Set them as well.</text>
+
+    <rect x="616" y="744" width="4" height="40" fill="#0e1b3d"/>
+    <text x="630" y="759" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Agent left out of a subagent's tools</text>
+    <text x="630" y="778" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">That subagent cannot spawn others.</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">Each fence is a setting that Claude Code enforces, so the tree stops growing whatever the prompt says. A prompt line only steers Claude, so set the limits as well.</figcaption>
+</figure>

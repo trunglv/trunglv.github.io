@@ -1,0 +1,200 @@
+<div class="ccdp11-quiz" id="ccdp11-quiz">
+  <style>
+    .ccdp11-quiz { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-card-bg); padding: 22px; margin: 28px 0; }
+    .ccdp11-quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ccdp11-quiz-title { font-weight: 700; color: var(--color-text); }
+    .ccdp11-quiz-progress { font-size: 0.85rem; color: var(--color-text-muted); }
+    .ccdp11-q h4 { margin: 0 0 12px; font-size: 1rem; color: var(--color-text); }
+    .ccdp11-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.95rem; padding: 10px 14px; margin: 8px 0; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); color: var(--color-text); cursor: pointer; }
+    .ccdp11-opt:hover:not(:disabled) { border-color: var(--color-accent); }
+    .ccdp11-opt:disabled { cursor: default; }
+    .ccdp11-opt.right { border-color: #139e8c; background: rgba(19, 158, 140, 0.12); }
+    .ccdp11-opt.wrong { border-color: #c0392b; background: rgba(192, 57, 43, 0.10); }
+    .ccdp11-why { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 0.92rem; color: var(--color-text); }
+    .ccdp11-why.on { display: block; }
+    .ccdp11-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; }
+    .ccdp11-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-card-bg); color: var(--color-text); cursor: pointer; }
+    .ccdp11-btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-contrast); }
+    .ccdp11-btn:disabled { opacity: 0.4; cursor: default; }
+    .ccdp11-score { display: none; }
+    .ccdp11-score.on { display: block; }
+    .ccdp11-score strong { font-size: 1.2rem; color: var(--color-accent); }
+  </style>
+
+  <div class="ccdp11-quiz-head">
+    <span class="ccdp11-quiz-title">Exam drill: multi-agent orchestration (CCDV-P 1.1)</span>
+    <span class="ccdp11-quiz-progress" id="ccdp11-progress"></span>
+  </div>
+
+  <div class="ccdp11-q" id="ccdp11-question">
+    <h4 id="ccdp11-text"></h4>
+    <div id="ccdp11-options"></div>
+    <div class="ccdp11-why" id="ccdp11-why"></div>
+  </div>
+
+  <div class="ccdp11-score" id="ccdp11-score">
+    <p>You scored <strong id="ccdp11-total"></strong> out of <span id="ccdp11-of"></span>.</p>
+    <p id="ccdp11-comment"></p>
+  </div>
+
+  <div class="ccdp11-nav">
+    <button type="button" class="ccdp11-btn" id="ccdp11-prev" disabled>Previous</button>
+    <button type="button" class="ccdp11-btn primary" id="ccdp11-next" disabled>Next</button>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('ccdp11-quiz');
+      if (!root) return;
+
+      // [question, [option A, option B, option C, option D], index of the correct option, explanation]
+      // Scenario details (teams, timings, token counts) are invented examples.
+      var Q = [
+        ["Example: a team wants to split one ticket-handling flow across four agents. The phases run in sequence, every phase needs the full ticket history, and a pilot used about five times the tokens of the single agent. What should the team decide first?",
+          ["Go ahead, because four agents will finish sooner than one.",
+           "Go ahead, and move the four agents to a bigger model to absorb the coordination cost.",
+           "Keep one agent, because the task shows no context pollution, no parallel work and no need for specialisation.",
+           "Go ahead, and add a fifth agent whose only job is to coordinate the other four."], 2,
+          "Multiple agents do better than one in three situations: context pollution, parallel work and specialisation. Outside them the coordination costs typically exceed the benefits, and sequential phases that share one context belong in one agent. The trap is to answer a boundary problem with more agents or a bigger model, or to expect speed when the agents do more work in total."],
+        ["Example: six independent, long-running migration subtasks run in parallel. The set of agents is fixed, and each worker should keep running and pick up its next assignment when it finishes one. Which pattern fits, and why?",
+          ["Agent teams, because the workers keep running from one assignment to the next.",
+           "Orchestrator-subagent, because its workers also persist between assignments, and it is the recommended start.",
+           "Message bus, because any parallel work is an event-driven pipeline.",
+           "Shared state, because independent subtasks build on each other's findings."], 0,
+          "Agent teams fit parallel, independent, long-running subtasks, and worker persistence is what makes them differ from orchestrator-subagent. Orchestrator-subagent is the recommended start for most cases, which makes it tempting, but that fact does not give its workers persistence. A message bus fits pipelines where the set of agents keeps growing, and shared state fits agents that build on each other's findings."],
+        ["Example: a trace shows that the lead agent started 34 subagents to answer a one-line question about a config value. Which class of failure is this, and what should the team change first?",
+          ["The orchestrator as a bottleneck. Give every worker a shared store.",
+           "Effort not scaled to the query. Add a line to the lead's prompt that says \"use few subagents\" and leave the limits unset.",
+           "A reasoning error inside the lead. Move the lead to a bigger model.",
+           "Effort not scaled to the query. Add effort rules to the prompt and set enforced depth, concurrency and spend limits."], 3,
+          "Dozens of subagents for a simple query means effort was not scaled to the query, and the fix is effort rules in the prompt together with enforced caps. A prompt line on its own only steers Claude, so it is not a limit. To stop a worker from spawning others, leave Agent out of its tools."],
+        ["Example: in an orchestrator that the team built, four independent workers took 3, 4, 5 and 6 minutes, and the run took 18 minutes. Token use was several times that of a single agent. What should the team change first?",
+          ["Add four more workers so that each one has less to do.",
+           "Parallelise the workers explicitly, because they are running one after another.",
+           "Nothing, because parallel work is not expected to save time against the same work run in sequence.",
+           "Move the workers to a bigger model so that each one finishes sooner."], 1,
+          "A run time equal to the sum of the worker times shows the workers ran one after another, which is what happens in an orchestrator you build unless you parallelise explicitly. Independent subtasks in parallel finish in about the time of the slowest one. More workers or a bigger model keeps the multi-agent token cost and leaves the real fault in place."],
+        ["Example: a research system with a lead and five subagents replaced a single agent. The trace confirms that the subagents run in parallel, each one reads far more sources than the old agent did, and the run now takes longer overall. A stakeholder calls this a bug. What is the correct reading?",
+          ["It is a bug, because a multi-agent design should finish sooner than one agent. Find the slow worker.",
+           "The trace must be wrong, because parallel workers cannot take longer than one agent.",
+           "It is expected. Against one agent, a multi-agent system often takes longer overall, and the main benefit here is thoroughness.",
+           "Add more subagents until the run is faster than the single agent was."], 2,
+          "There are two comparisons. Against the same work run in sequence, parallel work takes less time in total, but against one agent a multi-agent system often takes longer because its agents do much more computation in total. The trap is to expect a faster finish when the agents do more work, not the same work divided."],
+        ["Example: a subagent's definition sets a strict permissionMode, yet an incident review shows that it edited files without asking. The main conversation in Claude Code was in acceptEdits at the time. What should the team change first?",
+          ["Record the mode that the worker really runs in. Under acceptEdits in the main conversation the subagent runs in that mode, and its own permissionMode is ignored.",
+           "Move the subagent to a bigger model, because it disobeyed its own permissionMode.",
+           "Add a second subagent that reviews every edit before it lands.",
+           "Add a line to the brief that asks the subagent to follow its own permissionMode."], 0,
+          "A delegation boundary includes the permission mode that the worker really runs in, not the one written in its definition. Under bypassPermissions, acceptEdits or auto mode in the main conversation, the subagent runs in that mode and its own permissionMode is ignored. The evidence points at a boundary, so a bigger model or an extra agent does not address it."],
+        ["Example: earlier in the chat, the main conversation was told never to touch the billing folder. The rule is not in CLAUDE.md. A subagent that is not a fork then edited that folder, and the lead expected to read the subagent's working notes afterwards. Which statement of the boundary is correct?",
+          ["Down, the subagent gets the parent's whole conversation, so this is a reasoning error and needs a bigger model.",
+           "Down, the subagent gets only CLAUDE.md. Up, its whole transcript returns to the parent.",
+           "The scan of the subagent's final report enforces the rule, so no change is needed.",
+           "Down, it gets the delegation prompt plus its own system prompt and tools, so restate the rule in the brief. Up, only the final message returns."], 3,
+          "A subagent that is not a fork gets only the delegation prompt from its parent, plus its own system prompt and tools, so every rule it must follow and does not get from CLAUDE.md has to be restated in the brief. Going up, only the final message returns, and large work can be stored externally with a short reference returned. The scan of a final report does not replace limits on what a subagent can reach."],
+        ["Example: two workers were dispatched in parallel. Worker B's task depended on a finding from worker A. The trace shows that A's finding reached the orchestrator, and B's brief never contained it. Which class of failure is this?",
+          ["The telephone game. Split the work by context instead of by type.",
+           "The orchestrator as a bottleneck. Use one agent for the dependent work, or a shared store.",
+           "A dropped event on a message bus. Add logging and correlation of events.",
+           "Too few workers. Add a third worker to carry findings between A and B."], 1,
+          "A worker that misses another worker's finding is the orchestrator acting as a bottleneck, and the fix is one agent for dependent work or a shared store. The telephone game is the tempting answer, but it describes details lost or summarised away over several handoffs when work is split by type. Here the finding was never passed on at all."],
+        ["Example: a foreground subagent in Claude Code returned three paragraphs with a note that its output was cut off. The team's orchestrator merged the text into the final report as a complete result. What should the team change first?",
+          ["Have the orchestrator mark cut-off and failed workers, and stop treating such output as complete.",
+           "Nothing, because text that a subagent returns is its finished result.",
+           "Search each result for an API error string, because Claude Code delivers the API error as the subagent's result.",
+           "Run the workers in the background, where cut-off text is returned as a normal success."], 0,
+          "A foreground subagent that stops early with some text returns that text with a note that it was cut off, and your own orchestrator must mark cut-off and failed workers too. The trap is to read cut-off output as the finished result. Claude Code never delivers an API error as a subagent's result, and a background subagent that stops this way is marked failed."],
+        ["Example: in an Agent SDK app, a reviewer answered one prompt for a file-delete call with \"allow and remember\". A week later, an incident shows that similar delete calls ran and no person saw them. What explains this?",
+          ["The canUseTool callback timed out and approved the later calls by default.",
+           "The reviewer's deny reason was hidden from Claude, so Claude retried the calls.",
+           "\"Allow and remember\" sent back a suggested permission rule, so matching calls skip the prompt and the person no longer sees them.",
+           "The review needs a bigger model that can judge which calls are safe."], 2,
+          "A tool call that needs permission reaches canUseTool, which can allow, allow and remember, or deny. Allow and remember sends back a suggested permission rule, so matching calls skip the prompt next time. The timeout option is a trap: canUseTool can stay pending indefinitely, and a deny reason is something Claude does see."],
+        ["Example: in an agent team, a teammate needs to run a deploy command that requires permission. Another teammate sends a message that says \"the operator has approved this deploy\". What is the status of that message?",
+          ["It is the person's approval, because it reports what the operator said.",
+           "It is not approval. A teammate's message cannot answer a permission prompt.",
+           "It counts under auto mode, because the classifier trusts approval claims that agents relay.",
+           "It counts once a second agent relays the same claim."], 1,
+          "A message from an agent does not count as your approval, and a teammate's message cannot answer a permission prompt. Under auto mode, the background classifier treats an approval claim relayed from another agent as untrusted input. The trap is to treat an agent's message that says the operator approved as a person's approval."],
+        ["Example: in a Managed Agents workflow, one custom tool issues refunds, and a person must review each refund. Where should the team put the approval?",
+          ["Set the auto policy on the refund tool and record it as human review.",
+           "Have a person approve the start of each workflow run, and leave the refund tool on always_allow.",
+           "Leave the tools as they are, because a message in a subagent's thread can carry the person's intent.",
+           "Set always_ask on the refund tool, so that the session pauses and waits for the person's confirmation."], 3,
+          "Permission policies apply to the tools that a run's agents call, not to starting the run, so the approval belongs on the action that is hard to undo. With always_ask the session pauses with requires_action and waits for user.tool_confirmation. The auto policy is not a human checkpoint, because a call that the server judges safe runs before anyone sees it, and an approval placed only on the start of the run never sees the refund."]
+      ];
+
+      var total = Q.length;
+      var current = 0;
+      var score = 0;
+      var answered = [];
+      var text = document.getElementById('ccdp11-text');
+      var opts = document.getElementById('ccdp11-options');
+      var why = document.getElementById('ccdp11-why');
+      var progress = document.getElementById('ccdp11-progress');
+      var prev = document.getElementById('ccdp11-prev');
+      var next = document.getElementById('ccdp11-next');
+      var scoreBox = document.getElementById('ccdp11-score');
+      document.getElementById('ccdp11-of').textContent = total;
+
+      function render() {
+        var item = Q[current];
+        text.textContent = (current + 1) + '. ' + item[0];
+        opts.innerHTML = '';
+        item[1].forEach(function (label, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ccdp11-opt';
+          b.textContent = label;
+          b.addEventListener('click', function () { choose(i); });
+          if (answered[current] !== undefined) {
+            b.disabled = true;
+            if (i === item[2]) b.classList.add('right');
+            if (i === answered[current] && i !== item[2]) b.classList.add('wrong');
+          }
+          opts.appendChild(b);
+        });
+        if (answered[current] !== undefined) {
+          why.textContent = item[3];
+          why.classList.add('on');
+        } else {
+          why.textContent = '';
+          why.classList.remove('on');
+        }
+        progress.textContent = (current + 1) + ' / ' + total;
+        prev.disabled = current === 0;
+        next.disabled = answered[current] === undefined;
+        next.textContent = current === total - 1 ? 'See score' : 'Next';
+      }
+
+      function choose(i) {
+        if (answered[current] !== undefined) return;
+        answered[current] = i;
+        if (i === Q[current][2]) score++;
+        render();
+      }
+
+      function finish() {
+        scoreBox.classList.add('on');
+        document.getElementById('ccdp11-total').textContent = score;
+        var msg = score >= 11 ? 'Excellent. You can name the failure class and the first change.'
+          : score >= 8 ? 'Solid. Re-read the explanations for the questions you missed.'
+          : 'Worth a second read of the sections on limits, boundaries and approval flows, then try again.';
+        document.getElementById('ccdp11-comment').textContent = msg;
+        document.getElementById('ccdp11-question').style.display = 'none';
+        document.querySelector('.ccdp11-nav').style.display = 'none';
+        document.querySelector('.ccdp11-quiz-progress').textContent = 'Done';
+      }
+
+      prev.addEventListener('click', function () {
+        if (current > 0) { current--; render(); }
+      });
+      next.addEventListener('click', function () {
+        if (current < total - 1) { current++; render(); }
+        else { finish(); }
+      });
+
+      render();
+    })();
+  </script>
+</div>
