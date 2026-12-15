@@ -18,6 +18,8 @@ Three honest notes before we start. These are study notes built from course mate
 
 As before, you will meet boxes titled "From the incident channel". Each one is an illustrative production case that I made up: a long-running agent, and some evidence that something went wrong. Each asks the same question: what should the team do first? Answer in your head before you read mine.
 
+{% include youtube.html id="IxR1mndffEk" title="CCDV-P 1.2 - Durable Execution and State Management: 8 Cases and the Exam Traps" %}
+
 {% include toc.html %}
 
 ## At a glance
