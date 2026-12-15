@@ -1,0 +1,149 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 752" role="img" aria-labelledby="c14g-title c14g-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c14g-title">What compaction changes</title>
+    <desc id="c14g-desc">A conversation strip before and after compaction. Before: four old turns with a mid-conversation system message among them, then three recent turns. You choose the cut, where no tool call is open. After: the old range becomes one summary block, and the three recent turns are kept at full length with their thinking. Then come a new user turn and, at the very end, a system message. Three callouts. Amber: system messages inside the summarised range are summarised, so their instructions stop applying. Red: a restated instruction placed before or between the kept turns invalidates every kept thinking block after it. Teal: state a needed instruction again right after the next new user turn. A panel below, Estimating the next request, adds input_tokens, output_tokens, cache read and cache creation, then compares the total with your limit. In the lesson's example, with caching on, input_tokens alone may show 3,000 when the next request holds about 156,500 tokens.</desc>
+    <defs>
+      <marker id="c14g-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="c14g-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="c14g-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+      <marker id="c14g-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="752" rx="14" fill="#ffffff"/>
+    <text x="42" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">What compaction changes</text>
+
+    <!-- before: labels -->
+    <text x="42" y="68" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6577">BEFORE</text>
+    <text x="588" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">You choose the cut, where no tool call is open</text>
+    <text x="308" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">Old turns: the range to summarise</text>
+    <text x="760" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">Recent turns</text>
+
+    <!-- funnels -->
+    <polygon points="42,152 574,152 262,232 42,232" fill="#f4f6fa"/>
+    <polygon points="602,152 918,152 622,232 290,232" fill="#f4f6fa"/>
+    <text x="216" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">summarised into one block</text>
+    <text x="593" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">kept at full length</text>
+
+    <!-- the cut -->
+    <path d="M588,76 L588,152 L276,232" fill="none" stroke="#0e1b3d" stroke-width="2" stroke-dasharray="6 4"/>
+
+    <!-- before: old turns -->
+    <rect x="42" y="100" width="100" height="48" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <rect x="150" y="100" width="100" height="48" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <rect x="258" y="100" width="100" height="48" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <rect x="366" y="100" width="100" height="48" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <rect x="474" y="100" width="100" height="48" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="92" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 1</text>
+    <text x="200" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 2</text>
+    <text x="308" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">System</text>
+    <text x="308" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">message</text>
+    <text x="416" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 3</text>
+    <text x="524" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 4</text>
+
+    <!-- before: recent turns -->
+    <rect x="602" y="100" width="100" height="48" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="710" y="100" width="100" height="48" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="818" y="100" width="100" height="48" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <text x="652" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 5</text>
+    <text x="760" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 6</text>
+    <text x="868" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 7</text>
+
+    <!-- after: label -->
+    <text x="918" y="222" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6577">AFTER</text>
+
+    <!-- after: summary -->
+    <rect x="42" y="236" width="220" height="56" rx="10" fill="#f4f6fa" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="152" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Summary</text>
+    <text x="152" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">one block for the old range</text>
+
+    <!-- after: kept turns -->
+    <rect x="290" y="236" width="100" height="56" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="406" y="236" width="100" height="56" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="522" y="236" width="100" height="56" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <text x="340" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 5</text>
+    <text x="456" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 6</text>
+    <text x="572" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Turn 7</text>
+    <text x="340" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">+ thinking</text>
+    <text x="456" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">+ thinking</text>
+    <text x="572" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">+ thinking</text>
+
+    <!-- after: new user turn and restated system message -->
+    <rect x="650" y="236" width="124" height="56" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="712" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">New user turn</text>
+    <text x="712" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">next request</text>
+    <rect x="782" y="236" width="136" height="56" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="850" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">System message</text>
+    <text x="850" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#139e8c">at the end</text>
+
+    <!-- wrong insertion points -->
+    <line x1="276" y1="238" x2="276" y2="290" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="398" y1="238" x2="398" y2="290" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="514" y1="238" x2="514" y2="290" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <!-- callout arrows -->
+    <line x1="146" y1="340" x2="146" y2="297" stroke="#d68910" stroke-width="2" marker-end="url(#c14g-y)"/>
+    <line x1="276" y1="340" x2="276" y2="297" stroke="#c0392b" stroke-width="2" marker-end="url(#c14g-r)"/>
+    <line x1="398" y1="340" x2="398" y2="297" stroke="#c0392b" stroke-width="2" marker-end="url(#c14g-r)"/>
+    <line x1="514" y1="340" x2="514" y2="297" stroke="#c0392b" stroke-width="2" marker-end="url(#c14g-r)"/>
+    <line x1="850" y1="340" x2="850" y2="297" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c14g-t)"/>
+
+    <!-- amber callout -->
+    <rect x="42" y="340" width="208" height="110" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="56" y="363" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Instructions are lost</text>
+    <text x="56" y="384" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">System messages inside the</text>
+    <text x="56" y="401" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">summarised range are</text>
+    <text x="56" y="418" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">summarised, so their</text>
+    <text x="56" y="435" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">instructions stop applying.</text>
+
+    <!-- red callout -->
+    <rect x="264" y="340" width="368" height="110" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="280" y="363" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#c0392b">Not before or between the kept turns</text>
+    <text x="280" y="384" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">A restated instruction placed here invalidates</text>
+    <text x="280" y="401" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">every kept thinking block after it.</text>
+
+    <!-- teal callout -->
+    <rect x="646" y="340" width="272" height="110" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="660" y="363" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Restate it here</text>
+    <text x="660" y="384" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">State a needed instruction again</text>
+    <text x="660" y="401" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">right after the next new user turn.</text>
+
+    <!-- estimating panel -->
+    <rect x="42" y="472" width="876" height="228" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="62" y="498" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Estimating the next request</text>
+    <text x="62" y="518" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">With caching on, input_tokens counts only the tokens after the last breakpoint, so add all four counts.</text>
+
+    <rect x="62" y="532" width="130" height="36" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="220" y="532" width="140" height="36" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="388" y="532" width="120" height="36" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="536" y="532" width="140" height="36" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <text x="127" y="554.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">input_tokens</text>
+    <text x="290" y="554.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">output_tokens</text>
+    <text x="448" y="554.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">cache read</text>
+    <text x="606" y="554.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">cache creation</text>
+    <text x="206" y="556" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#5b6577">+</text>
+    <text x="374" y="556" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#5b6577">+</text>
+    <text x="522" y="556" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#5b6577">+</text>
+    <line x1="676" y1="550" x2="710" y2="550" stroke="#5b6577" stroke-width="2" marker-end="url(#c14g-a)"/>
+    <rect x="714" y="532" width="184" height="36" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="806" y="554.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">compare with your limit</text>
+
+    <!-- lesson example -->
+    <rect x="62" y="584" width="836" height="98" rx="10" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="78" y="607" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">The lesson's example, with caching on</text>
+    <text x="78" y="635" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">input_tokens alone</text>
+    <rect x="230" y="624" width="8" height="14" rx="2" fill="#d68910"/>
+    <text x="250" y="635" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#d68910">may show 3,000</text>
+    <text x="78" y="661" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">the next request</text>
+    <rect x="230" y="650" width="420" height="14" rx="3" fill="#0e1b3d"/>
+    <text x="662" y="661" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">holds about 156,500 tokens</text>
+
+    <!-- legend -->
+    <rect x="42" y="718" width="14" height="14" rx="3" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="64" y="730" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">lost in the summary</text>
+    <rect x="212" y="718" width="14" height="14" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="234" y="730" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">invalidates kept thinking</text>
+    <rect x="408" y="718" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="430" y="730" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">where to restate an instruction</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">Compaction turns the old range into one summary, so a system message inside that range stops applying. State a needed instruction again right after the next new user turn, and add all four usage counts when you estimate the next request.</figcaption>
+</figure>

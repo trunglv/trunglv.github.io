@@ -1,0 +1,212 @@
+<div class="ccdp14-quiz" id="ccdp14-quiz">
+  <style>
+    .ccdp14-quiz { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-card-bg); padding: 22px; margin: 28px 0; }
+    .ccdp14-quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ccdp14-quiz-title { font-weight: 700; color: var(--color-text); }
+    .ccdp14-quiz-progress { font-size: 0.85rem; color: var(--color-text-muted); }
+    .ccdp14-q h4 { margin: 0 0 12px; font-size: 1rem; color: var(--color-text); }
+    .ccdp14-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.95rem; padding: 10px 14px; margin: 8px 0; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); color: var(--color-text); cursor: pointer; }
+    .ccdp14-opt:hover:not(:disabled) { border-color: var(--color-accent); }
+    .ccdp14-opt:disabled { cursor: default; }
+    .ccdp14-opt.right { border-color: #139e8c; background: rgba(19, 158, 140, 0.12); }
+    .ccdp14-opt.wrong { border-color: #c0392b; background: rgba(192, 57, 43, 0.10); }
+    .ccdp14-why { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 0.92rem; color: var(--color-text); }
+    .ccdp14-why.on { display: block; }
+    .ccdp14-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; }
+    .ccdp14-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-card-bg); color: var(--color-text); cursor: pointer; }
+    .ccdp14-btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-contrast); }
+    .ccdp14-btn:disabled { opacity: 0.4; cursor: default; }
+    .ccdp14-score { display: none; }
+    .ccdp14-score.on { display: block; }
+    .ccdp14-score strong { font-size: 1.2rem; color: var(--color-accent); }
+  </style>
+
+  <div class="ccdp14-quiz-head">
+    <span class="ccdp14-quiz-title">Exam drill: context and memory architecture (CCDV-P 1.4)</span>
+    <span class="ccdp14-quiz-progress" id="ccdp14-progress"></span>
+  </div>
+
+  <div class="ccdp14-q" id="ccdp14-question">
+    <h4 id="ccdp14-text"></h4>
+    <div id="ccdp14-options"></div>
+    <div class="ccdp14-why" id="ccdp14-why"></div>
+  </div>
+
+  <div class="ccdp14-score" id="ccdp14-score">
+    <p>You scored <strong id="ccdp14-total"></strong> out of <span id="ccdp14-of"></span>.</p>
+    <p id="ccdp14-comment"></p>
+  </div>
+
+  <div class="ccdp14-nav">
+    <button type="button" class="ccdp14-btn" id="ccdp14-prev" disabled>Previous</button>
+    <button type="button" class="ccdp14-btn primary" id="ccdp14-next" disabled>Next</button>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('ccdp14-quiz');
+      if (!root) return;
+
+      // [question, [option A, option B, option C, option D], index of the correct option, explanation]
+      // Scenario details (teams, timings, token counts) are invented examples.
+      var Q = [
+        ["Example: a support agent's sessions peak far below the context window. Every request sends the same large block of tool definitions and system prompt again, cache read counts are zero, and the cost of a session is above the team's cost ceiling. What should the team change?",
+          ["Move to a model with a larger context window, so that each session has more room.",
+           "Cache the stable prefix, so that the tokens sent again on every request cost less.",
+           "Add memory, so that the agent stores the prefix in files between requests.",
+           "Compact the conversation on every turn, although the sessions stay under the limit."], 1,
+          "The tokens sit in a stable prefix that is sent again on every request, and prompt caching is the technique for that part. Caching does not reduce the tokens in context, but it reduces what you pay for them, so it can fix a cost ceiling. A larger window is the tempting option, but it only moves the limit and does not cut the tokens that you pay for."],
+        ["Example: an agent has 60 tools. The split of one request shows that tool definitions take most of the input tokens, and the trace shows that a session uses only a handful of them. What should the team change?",
+          ["Turn on programmatic tool calling, so that the definitions stop loading on every turn.",
+           "Remove the unused tools from the tools array on each turn.",
+           "Add tool search: mark the tools that can wait with defer_loading, and keep the search tool and the most-used tools non-deferred.",
+           "Avoid tool search, because every tool that a search finds changes the prefix and misses the cache."], 2,
+          "Unused definitions are the part that tool search reduces, and it keeps them out of the window. The next request still reads the prefix from the cache, because deferred tools are outside the system-prompt prefix and found tools are added inside the conversation. Programmatic tool calling keeps intermediate results out while every definition still loads on every turn, and any change to the tools array invalidates the entire cache."],
+        ["Example: an agent needs an export tool only after the user confirms a report. The harness adds the definition to the tools array at that step, and from then on the cache read count drops to zero. What should the team change?",
+          ["Declare the tool from the first request with defer_loading set to true, keep sending its definition every time, and offer it with a tool_addition block when it is needed.",
+           "Mark the tool with defer_loading and leave its definition out of the request until it is needed, because deferred definitions are no longer sent.",
+           "Keep adding it late, because a change to the tools invalidates only the cached messages.",
+           "Leave the tool undeclared and name it in a tool_addition block at the confirm step."], 0,
+          "Any change to a tool definition invalidates the entire cache, so every tool is declared up front and offered later with a tool_addition block. defer_loading decides what enters the window and does not change what you send, so the definition still goes out on every request. A block that names an undeclared tool gets a 400 error."],
+        ["Example: an agent has six tools and uses all of them in every request. Its sessions end far below the context window, and each session should start fresh. The team plans to add tool search, compaction and memory before the next release. What should the team do?",
+          ["Add all three, because a long-running agent should carry every context technique.",
+           "Add only tool search, because keeping definitions out helps an agent of any size.",
+           "Add only compaction as insurance, because a summary keeps every detail.",
+           "Add none of them, because none matches a bottleneck that the evidence shows."], 3,
+          "Start with the technique that matches the observed bottleneck, and leave a technique out when it buys nothing. Plain tool calling fits better when every tool is used in every request, and each search costs one extra turn. Skip compaction when sessions stay under the limit, because a summary loses details, and skip memory when each session should start fresh."],
+        ["Example: an agent connects to several MCP servers, and tool definitions take most of each request. An engineer proposes to present the servers as code APIs, so that the agent lists a directory of tool files and reads only the ones it needs. Which review comment is correct?",
+          ["Reject it, because only tool search can keep a tool catalogue out of the window.",
+           "Accept it as a valid option. Code execution with MCP is a second technique that keeps definitions out of the window.",
+           "Accept it only if every tool file is also marked with defer_loading and returned as a tool_reference block.",
+           "Reject it in favour of programmatic tool calling, which stops the definitions from loading on each turn."], 1,
+          "Code execution with MCP presents MCP servers as code APIs, and the agent reads only the tool files that it needs or calls a search_tools tool on the server. It is a second way to keep definitions out of the window, and it uses no defer_loading and no tool_reference blocks. Programmatic tool calling does not help here, because it keeps intermediate results out and every definition still loads."],
+        ["Example: the trace of a support agent shows that each turn makes one or two sequential tool calls. To get under a cost ceiling, the team plans to turn on programmatic tool calling for every tool. What should the team do first?",
+          ["Turn it on everywhere, because results that never enter the conversation always lower the billed input.",
+           "Turn it on everywhere, because it also keeps the tool definitions out of the window.",
+           "Measure with and without allowed_callers on a representative sample, because this shape of work can cost more with it.",
+           "Use a model with a larger window instead, because that lowers the cost of each call."], 2,
+          "Programmatic tool calling keeps intermediate results out of the conversation, and the docs say to consider it for repetitive chains of small calls. It does not always save: it cut billed input tokens on a 75-tool benchmark and cost more on tasks where each turn makes one or two sequential calls. If unsure, measure both ways on a representative sample."],
+        ["Example: a team wants to add one sentence of instruction to conversations that are already running on a model with preserved thinking. The plan is to append it to the top-level system prompt. In a trial on the team's account, the change returned no 400 error. What should the team do?",
+          ["Go ahead. One sentence appended at the end of the system prompt is a harmless change.",
+           "Leave the system prompt as it was sent, and put the sentence in a system message at the end, after the newest user message.",
+           "Go ahead. With no 400 error, the earlier thinking passed the prefix check.",
+           "Move the sentence into a tool description, because a change at that level invalidates less."], 1,
+          "Any change to the system prompt, even an appended sentence, misses the cache for the system prompt and every cached message after it, while a system message at the end leaves the prefix the same and still applies as a system instruction. A failed prefix check is not always a 400 error: on some accounts and models Claude reads the failing thinking blocks like any other input, they are billed, and it works from reasoning about content that has since changed. A change to a tool definition is worse, because it invalidates the entire cache."],
+        ["Example: a release has a reworded system prompt, one reworded tool description and a safety change that makes the agent read-only on the billing database. Dozens of conversations are running on a model with preserved thinking. How should the team roll it out?",
+          ["Keep running conversations on their last successful system and tools, and use the new ones in new conversations. Apply the safety change to running conversations too, and enforce read-only in the code that runs the tools.",
+           "Append a system message that says the agent is now read-only, treat that instruction as the limit, and leave the code that runs the tools as it is.",
+           "Apply the whole release to every conversation now, because one reworded sentence in a tool description is too small to matter.",
+           "Hold the whole release, with the safety change, until the running conversations end, so that their thinking stays valid."], 0,
+          "Build system and tools once for each conversation and send that copy every time, because one reworded sentence in a tool description is enough to invalidate the thinking. A safety change still reaches running conversations, with a tool_removal block or a system message, because safety and privacy come before keeping thinking valid. A system message does not guarantee compliance, so a limit such as read-only mode belongs in the code that runs the tools."],
+        ["Example: to save tokens, a harness shortens old tool results in its own code before each request. The agent can fetch those results again. The conversations run on a model with preserved thinking, and requests now fail with a 400 error. What should the team change?",
+          ["Nothing in the trimming, because shortening results in your own code is the same as context editing. Look for another cause.",
+           "Cut whole old turns in the harness and send the kept turns as they are, with their thinking.",
+           "Stop changing sent content in the harness and use context editing, which runs on the server while the client keeps the full history.",
+           "Re-encode the old results in a more compact format, so that nothing is shortened."], 2,
+          "If your own code clears, shortens or re-encodes something already sent, the thinking after it becomes invalid. Server-side context management never invalidates thinking blocks on these models, so the two are not the same. If the code must cut turns, it has to remove the thinking from the kept turns or set prefix_mismatch_behavior to \"drop_block\", and cut rarely, in large steps."],
+        ["Example: tool result clearing runs every five requests and clears about 20,000 tokens each time. After each clearing, about 60,000 tokens are written to the cache again, and cache reads cost 0.1 times base input. What should the team change?",
+          ["Nothing, because tool result clearing leaves the cached prefix as it was.",
+           "Lower clear_at_least, so that each clearing is smaller and more frequent.",
+           "Turn prompt caching off, because clearing and caching cannot be used together.",
+           "Raise clear_at_least, so that each clearing removes enough to make its cache write worthwhile."], 3,
+          "Tool result clearing invalidates the cached prefix each time it clears, so each clearing pays a cache write on everything after the clearing point. With these figures, by the lesson's own arithmetic, one clearing pays back after 33.5 requests, and the next one comes after five, so each clearing pays a new write before the last one has paid back. It is thinking block clearing that keeps the cache while thinking is kept."],
+        ["Example: an agent reviews contracts that users upload. The split of a request shows that the uploaded documents and the turns about them fill most of the context window, and the conversation is about to exceed it. The agent has no tool that can fetch an upload again. What should the team change?",
+          ["Clear the old results with context editing, as the team would for any old tool result.",
+           "Turn on prompt caching, so that the conversation fits in the window.",
+           "Use compaction, check that the summary keeps the details of the uploads, and send again what a later turn needs.",
+           "Use compaction and expect the documents inside the summarised messages to stay available."], 2,
+          "Clearing loses nothing only when the agent can fetch the result again with the same tool. For results that cannot be fetched again, the cookbook suggests compaction, with a check that the summary keeps their details, and documents inside the summarised messages are gone after compaction. Caching lowers the price of the tokens and leaves every token in the window, so it does nothing for a context limit."],
+        ["Example: with caching on, a harness starts compaction when input_tokens passes a threshold. In the trace, input_tokens shows 3,000 on a request, while the next request holds about 156,500 tokens. The conversation passed the limit before the trigger fired. What should the team change?",
+          ["Estimate the next request from input_tokens, output_tokens and the cache read and creation counts, and compare that sum with the limit.",
+           "Keep the trigger on input_tokens alone and lower the threshold.",
+           "Turn caching off, so that the conversation takes fewer tokens in the window.",
+           "Move to a model with a larger window, so that the trigger has more room."], 0,
+          "With caching on, input_tokens counts only the tokens after the last breakpoint, so a trigger built on it alone sees a small part of the request. Add the output tokens and the cache read and creation counts, then compare with your limit. A larger window moves the limit and the conversation fills it just as fast. Caching does not reduce the tokens in context, so turning it off does not free any either."],
+        ["Example: an application uses on-demand compaction because it must control the timing and keep the recent turns and their thinking. An instruction that was sent as a mid-conversation system message sat inside the summarised range. After compaction, the trace shows that the agent no longer follows it. What should the team change?",
+          ["Look for another cause, because a mid-conversation instruction survives a later compaction.",
+           "State the instruction again in a system message placed before the kept turns, so that Claude reads it first.",
+           "Add the instruction to the top-level system prompt while the kept turns stay in place.",
+           "State the instruction again in a system message right after the next new user turn."], 3,
+          "System messages inside the summarised range are summarised, so their instructions stop applying and a needed one must be stated again. Put it after your new user turn, because before or between the kept turns it invalidates every kept thinking block after it. A change to system or tools without that damage needs the whole conversation compacted first."],
+        ["Example: an agent works on one migration across many sessions. After each compaction it has lost the constraints that it learned earlier. The harness also pastes the agent's stored notes into a system message at the start of each session. What should the team change?",
+          ["Keep the notes in the system message, because stored memory should carry the weight of a system instruction.",
+           "Have the agent write what must survive to memory before clearing or compaction removes it, and return stored memory to Claude only in a tool_result block.",
+           "Rely on the compaction summary to carry the constraints, and remove memory.",
+           "Let context editing clear the memory tool's results with the other old results."], 1,
+          "Facts that must outlive a summary or a session belong in memory, written before clearing or compaction removes them. Stored memory is text that a user would not expect Claude to trust, so it goes only in a tool_result block. A system message is for an instruction file that only you control, and the cookbook excludes the memory tool from clearing."]
+      ];
+
+      var total = Q.length;
+      var current = 0;
+      var score = 0;
+      var answered = [];
+      var text = document.getElementById('ccdp14-text');
+      var opts = document.getElementById('ccdp14-options');
+      var why = document.getElementById('ccdp14-why');
+      var progress = document.getElementById('ccdp14-progress');
+      var prev = document.getElementById('ccdp14-prev');
+      var next = document.getElementById('ccdp14-next');
+      var scoreBox = document.getElementById('ccdp14-score');
+      document.getElementById('ccdp14-of').textContent = total;
+
+      function render() {
+        var item = Q[current];
+        text.textContent = (current + 1) + '. ' + item[0];
+        opts.innerHTML = '';
+        item[1].forEach(function (label, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ccdp14-opt';
+          b.textContent = label;
+          b.addEventListener('click', function () { choose(i); });
+          if (answered[current] !== undefined) {
+            b.disabled = true;
+            if (i === item[2]) b.classList.add('right');
+            if (i === answered[current] && i !== item[2]) b.classList.add('wrong');
+          }
+          opts.appendChild(b);
+        });
+        if (answered[current] !== undefined) {
+          why.textContent = item[3];
+          why.classList.add('on');
+        } else {
+          why.textContent = '';
+          why.classList.remove('on');
+        }
+        progress.textContent = (current + 1) + ' / ' + total;
+        prev.disabled = current === 0;
+        next.disabled = answered[current] === undefined;
+        next.textContent = current === total - 1 ? 'See score' : 'Next';
+      }
+
+      function choose(i) {
+        if (answered[current] !== undefined) return;
+        answered[current] = i;
+        if (i === Q[current][2]) score++;
+        render();
+      }
+
+      function finish() {
+        scoreBox.classList.add('on');
+        document.getElementById('ccdp14-total').textContent = score;
+        var msg = score >= 13 ? 'Excellent. You can match the technique to the evidence and name the first change.'
+          : score >= 9 ? 'Solid. Re-read the explanations for the questions you missed.'
+          : 'Worth a second read of the sections on the cache, the prefix check and compaction, then try again.';
+        document.getElementById('ccdp14-comment').textContent = msg;
+        document.getElementById('ccdp14-question').style.display = 'none';
+        document.querySelector('.ccdp14-nav').style.display = 'none';
+        document.querySelector('.ccdp14-quiz-progress').textContent = 'Done';
+      }
+
+      prev.addEventListener('click', function () {
+        if (current > 0) { current--; render(); }
+      });
+      next.addEventListener('click', function () {
+        if (current < total - 1) { current++; render(); }
+        else { finish(); }
+      });
+
+      render();
+    })();
+  </script>
+</div>

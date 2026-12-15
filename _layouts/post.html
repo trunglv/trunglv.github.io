@@ -3,6 +3,10 @@ layout: default
 ---
 <article class="wrapper post">
   <header class="post-header">
+    {% if page.series %}
+    {% assign course = site.data.courses | where: "id", page.series | first %}
+    <nav class="course-crumbs" aria-label="Breadcrumb"><a href="{{ '/courses/' | relative_url }}">Courses</a> <span aria-hidden="true">›</span> <a href="{{ course.url | relative_url }}">{{ course.code }}</a> <span aria-hidden="true">›</span> {{ page.title | remove: course.code | remove_first: " " | split: ":" | first }}</nav>
+    {% endif %}
     <p class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       {% if page.categories.size > 0 %}
@@ -18,17 +22,31 @@ layout: default
   </div>
 </article>
 
+{% assign nav_prev = page.previous %}
+{% assign nav_next = page.next %}
+{% if page.series %}
+  {% assign nav_prev = nil %}
+  {% assign nav_next = nil %}
+  {% assign lessons = site.posts | where: "series", page.series | sort: "series_order" %}
+  {% for lesson in lessons %}
+    {% if lesson.url == page.url %}
+      {% assign i = forloop.index0 %}
+      {% unless forloop.first %}{% assign j = i | minus: 1 %}{% assign nav_prev = lessons[j] %}{% endunless %}
+      {% unless forloop.last %}{% assign j = i | plus: 1 %}{% assign nav_next = lessons[j] %}{% endunless %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
 <nav class="wrapper post-nav">
-  {% if page.previous %}
-  <a class="post-nav-link post-nav-prev" href="{{ page.previous.url | relative_url }}">
+  {% if nav_prev %}
+  <a class="post-nav-link post-nav-prev" href="{{ nav_prev.url | relative_url }}">
     <span class="post-nav-label">&larr; Previous</span>
-    <span class="post-nav-title">{{ page.previous.title }}</span>
+    <span class="post-nav-title">{{ nav_prev.title }}</span>
   </a>
   {% endif %}
-  {% if page.next %}
-  <a class="post-nav-link post-nav-next" href="{{ page.next.url | relative_url }}">
+  {% if nav_next %}
+  <a class="post-nav-link post-nav-next" href="{{ nav_next.url | relative_url }}">
     <span class="post-nav-label">Next &rarr;</span>
-    <span class="post-nav-title">{{ page.next.title }}</span>
+    <span class="post-nav-title">{{ nav_next.title }}</span>
   </a>
   {% endif %}
 </nav>

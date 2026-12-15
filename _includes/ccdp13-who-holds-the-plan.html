@@ -1,0 +1,82 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 526" role="img" aria-labelledby="c13c-title c13c-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c13c-title">Who holds the plan: a spectrum from your code to Claude, and when to move a path along it</title>
+    <desc id="c13c-desc">A horizontal spectrum with three stations, which are the course's reading. On the left, your code holds the plan: a workflow. In the middle, a script that Claude wrote holds the plan: a dynamic workflow, where the script holds the loop, the branching and the intermediate results. On the right, Claude holds the plan turn by turn: an agent. Under the spectrum, an arrow pointing left lists when to move a path towards code: it takes the same steps on most inputs, read from traces; code does the step for less money or more reliably; you need to see what comes out between the steps; a single request keeps trading one fix for another. An arrow pointing right lists when to move a path towards the model: a fixed workflow is too general for the task; the current model no longer needs the structure. A footer says to decide for each path: a workflow can keep the inputs whose steps you can list, while the rest go to an agent or a person.</desc>
+    <defs>
+      <marker id="c13c-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="c13c-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+      <linearGradient id="c13c-g" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="930" y2="0">
+        <stop offset="0" stop-color="#139e8c"/>
+        <stop offset="0.5" stop-color="#5b6577"/>
+        <stop offset="1" stop-color="#d68910"/>
+      </linearGradient>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="526" rx="14" fill="#ffffff"/>
+    <text x="24" y="38" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Who holds the plan</text>
+    <text x="936" y="38" text-anchor="end" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">The three stations are the course's reading.</text>
+
+    <!-- stations -->
+    <rect x="24" y="60" width="280" height="86" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="164" y="91" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Your code</text>
+    <rect x="104" y="104" width="120" height="26" rx="13" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="164" y="121.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#139e8c">a workflow</text>
+
+    <rect x="340" y="60" width="280" height="86" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="480" y="91" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">A script that Claude wrote</text>
+    <rect x="395" y="104" width="170" height="26" rx="13" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <text x="480" y="121.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">a dynamic workflow</text>
+
+    <rect x="656" y="60" width="280" height="86" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="796" y="91" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Claude, turn by turn</text>
+    <rect x="741" y="104" width="110" height="26" rx="13" fill="#ffffff" stroke="#d68910" stroke-width="1.5"/>
+    <text x="796" y="121.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#d68910">an agent</text>
+
+    <!-- spectrum axis -->
+    <line x1="164" y1="146" x2="164" y2="180" stroke="#139e8c" stroke-width="2"/>
+    <line x1="480" y1="146" x2="480" y2="180" stroke="#5b6577" stroke-width="2"/>
+    <line x1="796" y1="146" x2="796" y2="180" stroke="#d68910" stroke-width="2"/>
+    <path d="M30,180 L930,180" fill="none" stroke="url(#c13c-g)" stroke-width="3" marker-start="url(#c13c-t)" marker-end="url(#c13c-m)"/>
+    <circle cx="164" cy="180" r="7" fill="#ffffff" stroke="#139e8c" stroke-width="3"/>
+    <circle cx="480" cy="180" r="7" fill="#ffffff" stroke="#5b6577" stroke-width="3"/>
+    <circle cx="796" cy="180" r="7" fill="#ffffff" stroke="#d68910" stroke-width="3"/>
+
+    <text x="24" y="206" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">towards code</text>
+    <text x="936" y="206" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#d68910">towards the model</text>
+    <text x="480" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The script holds the loop, the branching</text>
+    <text x="480" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">and the intermediate results.</text>
+
+    <!-- towards code -->
+    <rect x="24" y="244" width="480" height="180" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <line x1="104" y1="267" x2="48" y2="267" stroke="#139e8c" stroke-width="3" marker-end="url(#c13c-t)"/>
+    <text x="118" y="272" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Move a path towards code when</text>
+    <circle cx="50" cy="300" r="3.5" fill="#139e8c"/>
+    <text x="64" y="304" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">It takes the same steps on most inputs <tspan fill="#5b6577">(read from traces).</tspan></text>
+    <circle cx="50" cy="332" r="3.5" fill="#139e8c"/>
+    <text x="64" y="336" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">Code does the step for less money or more reliably.</text>
+    <circle cx="50" cy="364" r="3.5" fill="#139e8c"/>
+    <text x="64" y="368" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">You need to see what comes out between the steps.</text>
+    <circle cx="50" cy="396" r="3.5" fill="#139e8c"/>
+    <text x="64" y="400" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">A single request keeps trading one fix for another.</text>
+
+    <!-- towards the model -->
+    <rect x="528" y="244" width="408" height="180" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="548" y="272" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Move a path towards the model when</text>
+    <line x1="856" y1="267" x2="912" y2="267" stroke="#d68910" stroke-width="3" marker-end="url(#c13c-m)"/>
+    <circle cx="554" cy="300" r="3.5" fill="#d68910"/>
+    <text x="568" y="304" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">A fixed workflow is too general for the task.</text>
+    <text x="568" y="322" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Anthropic: a static workflow must work for all</text>
+    <text x="568" y="339" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">edge cases, so it is usually more generic.</text>
+    <circle cx="554" cy="364" r="3.5" fill="#d68910"/>
+    <text x="568" y="368" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">The current model no longer needs the structure.</text>
+    <text x="568" y="386" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Anthropic's Applied AI team often gives this</text>
+    <text x="568" y="403" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">feedback on proposed designs.</text>
+
+    <!-- footer -->
+    <rect x="24" y="440" width="912" height="66" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <rect x="44" y="454" width="4" height="38" fill="#0e1b3d"/>
+    <text x="58" y="469" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Decide for each path</text>
+    <text x="58" y="489" font-family="Arial, sans-serif" font-size="12.5" fill="#5b6577">A workflow can keep the inputs whose steps you can list, while the rest go to an agent or a person.</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">The three stations are the course's reading of who holds the plan. Decide for each path whether it moves towards code or towards the model.</figcaption>
+</figure>

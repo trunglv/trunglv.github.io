@@ -1,0 +1,87 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 670" role="img" aria-labelledby="c12g-title c12g-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c12g-title">Surviving a model version change</title>
+    <desc id="c12g-desc">Top: a timeline. A model ID names one fixed version, and updates ship under a new ID. Model ID A retires on its own date, after which requests to it fail, and model ID B takes over. Middle: the course's rule, in two columns. Keep durable state in forms any model can read: the whole transcript, files, memory and business progress. Keep model-specific behaviour in versioned harness configuration that applies to new runs: the system prompt, tools and model-specific workarounds. Bottom: three rules. One: a thinking block the new model cannot use is dropped for that request, not billed, with no error, so keep the whole transcript and do not strip it. Two: on models with preserved thinking, a thinking block is tied to system, tools and every earlier message, and if any of them changes the request can get a 400 error. Three: a resumed run keeps the system prompt and tools it started with.</desc>
+    <defs>
+      <marker id="c12g-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="c12g-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+    </defs>
+    <rect x="0" y="0" width="960" height="670" rx="14" fill="#ffffff"/>
+    <text x="30" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Surviving a model version change</text>
+    <rect x="30" y="56" width="900" height="180" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="46" y="80" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6577">A model ID names one fixed version; updates ship under a new ID</text>
+    <text x="46" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Model ID A</text>
+    <text x="46" y="173" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Model ID B</text>
+    <rect x="150" y="100" width="370" height="34" rx="8" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="335" y="121.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">one fixed version</text>
+    <rect x="520" y="100" width="380" height="34" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="710" y="121.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#c0392b">requests to A fail</text>
+    <rect x="400" y="152" width="470" height="34" rx="8" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <line x1="870" y1="169" x2="902" y2="169" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c12g-t)"/>
+    <text x="695" y="173.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">the update, under a new ID: B takes over</text>
+    <line x1="520" y1="90" x2="520" y2="206" stroke="#c0392b" stroke-width="2.5"/>
+    <line x1="150" y1="206" x2="902" y2="206" stroke="#5b6577" stroke-width="2" marker-end="url(#c12g-a)"/>
+    <circle cx="520" cy="206" r="5" fill="#c0392b"/>
+    <text x="520" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">A retires on its own date</text>
+    <text x="902" y="225" text-anchor="end" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">time</text>
+    <rect x="30" y="256" width="122" height="24" rx="12" fill="#0e1b3d" stroke="#0e1b3d" stroke-width="1"/>
+    <text x="91" y="272.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">The course's rule</text>
+    <text x="164" y="272.5" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">what to keep, and where</text>
+    <rect x="30" y="290" width="435" height="150" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="46" y="315" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0e1b3d">Keep in forms any model can read</text>
+    <text x="46" y="334" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Durable state</text>
+    <rect x="46" y="348" width="195" height="32" rx="8" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="143.5" y="368.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">The whole transcript</text>
+    <rect x="254" y="348" width="195" height="32" rx="8" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="351.5" y="368.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Files</text>
+    <rect x="46" y="392" width="195" height="32" rx="8" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="143.5" y="412.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Memory</text>
+    <rect x="254" y="392" width="195" height="32" rx="8" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="351.5" y="412.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Business progress</text>
+    <rect x="495" y="290" width="435" height="150" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="511" y="315" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0e1b3d">Keep in versioned harness configuration</text>
+    <text x="511" y="334" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Model-specific behaviour, applied to new runs</text>
+    <rect x="511" y="348" width="195" height="32" rx="8" fill="#ffffff" stroke="#d68910" stroke-width="1.5"/>
+    <text x="608.5" y="368.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">System prompt</text>
+    <rect x="719" y="348" width="195" height="32" rx="8" fill="#ffffff" stroke="#d68910" stroke-width="1.5"/>
+    <text x="816.5" y="368.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Tools</text>
+    <rect x="511" y="392" width="403" height="32" rx="8" fill="#ffffff" stroke="#d68910" stroke-width="1.5"/>
+    <text x="712.5" y="412.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Model-specific workarounds</text>
+    <circle cx="480" cy="365" r="17" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="480" y="369" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6577">vs</text>
+    <text x="30" y="472" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#5b6577">Three rules for the change</text>
+    <rect x="30" y="484" width="290" height="138" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <circle cx="56" cy="508" r="11" fill="#139e8c"/>
+    <text x="56" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+    <text x="76" y="512.5" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0e1b3d">Unusable thinking block</text>
+    <text x="46" y="538" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">A thinking block the new model</text>
+    <text x="46" y="555" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">cannot use is dropped for that</text>
+    <text x="46" y="572" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">request, not billed, with no error.</text>
+    <text x="46" y="595" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">Keep the whole transcript.</text>
+    <text x="46" y="612" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">Do not strip it.</text>
+    <rect x="335" y="484" width="290" height="138" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <circle cx="361" cy="508" r="11" fill="#c0392b"/>
+    <text x="361" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+    <text x="381" y="512.5" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0e1b3d">Preserved thinking</text>
+    <text x="351" y="538" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">On models with preserved thinking,</text>
+    <text x="351" y="555" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">a thinking block is tied to system,</text>
+    <text x="351" y="572" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">tools and every earlier message.</text>
+    <text x="351" y="595" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">Change any of them and the</text>
+    <text x="351" y="612" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">request can get a 400 error.</text>
+    <rect x="640" y="484" width="290" height="138" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <circle cx="666" cy="508" r="11" fill="#d68910"/>
+    <text x="666" y="512" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+    <text x="686" y="512.5" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0e1b3d">Resumed run</text>
+    <text x="656" y="538" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">A resumed run keeps the system</text>
+    <text x="656" y="555" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">prompt and tools it started with.</text>
+    <text x="656" y="578" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">Versioned configuration applies</text>
+    <text x="656" y="595" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">to new runs.</text>
+    <rect x="30" y="638" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="52" y="650" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">durable state</text>
+    <rect x="160" y="638" width="14" height="14" rx="3" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="182" y="650" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">harness configuration</text>
+    <rect x="338" y="638" width="14" height="14" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="360" y="650" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">a request can fail</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">Model ID A retires on its own date, after which requests to it fail, and model ID B takes over. The course's rule is to keep durable state in forms any model can read, and model-specific behaviour in versioned harness configuration that applies to new runs.</figcaption>
+</figure>

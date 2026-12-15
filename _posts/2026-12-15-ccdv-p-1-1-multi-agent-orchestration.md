@@ -1,9 +1,11 @@
 ---
-title: "CCDV-P 1.1: Multi-agent orchestration, explained by a tutor"
+title: "CCDV-P 1.1: Multi-agent orchestration"
 date: 2026-12-15 09:00:00 +0700
 categories: [ai]
 lang: en
 series: ccdv-p
+course_section: "1. Advanced Agent Architecture and Orchestration"
+permalink: /courses/ccdv-p/1-1-multi-agent-orchestration/
 series_order: 1
 description: "A tutor's walk through sub-skill 1.1 of the Claude Certified Developer (Professional) exam: when more agents help, the five coordination patterns, enforced limits, boundaries, failure classes and approval flows."
 ---

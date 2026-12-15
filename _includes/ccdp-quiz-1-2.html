@@ -1,0 +1,212 @@
+<div class="ccdp12-quiz" id="ccdp12-quiz">
+  <style>
+    .ccdp12-quiz { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-card-bg); padding: 22px; margin: 28px 0; }
+    .ccdp12-quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ccdp12-quiz-title { font-weight: 700; color: var(--color-text); }
+    .ccdp12-quiz-progress { font-size: 0.85rem; color: var(--color-text-muted); }
+    .ccdp12-q h4 { margin: 0 0 12px; font-size: 1rem; color: var(--color-text); }
+    .ccdp12-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.95rem; padding: 10px 14px; margin: 8px 0; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); color: var(--color-text); cursor: pointer; }
+    .ccdp12-opt:hover:not(:disabled) { border-color: var(--color-accent); }
+    .ccdp12-opt:disabled { cursor: default; }
+    .ccdp12-opt.right { border-color: #139e8c; background: rgba(19, 158, 140, 0.12); }
+    .ccdp12-opt.wrong { border-color: #c0392b; background: rgba(192, 57, 43, 0.10); }
+    .ccdp12-why { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 0.92rem; color: var(--color-text); }
+    .ccdp12-why.on { display: block; }
+    .ccdp12-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; }
+    .ccdp12-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-card-bg); color: var(--color-text); cursor: pointer; }
+    .ccdp12-btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-contrast); }
+    .ccdp12-btn:disabled { opacity: 0.4; cursor: default; }
+    .ccdp12-score { display: none; }
+    .ccdp12-score.on { display: block; }
+    .ccdp12-score strong { font-size: 1.2rem; color: var(--color-accent); }
+  </style>
+
+  <div class="ccdp12-quiz-head">
+    <span class="ccdp12-quiz-title">Exam drill: durable execution and state management (CCDV-P 1.2)</span>
+    <span class="ccdp12-quiz-progress" id="ccdp12-progress"></span>
+  </div>
+
+  <div class="ccdp12-q" id="ccdp12-question">
+    <h4 id="ccdp12-text"></h4>
+    <div id="ccdp12-options"></div>
+    <div class="ccdp12-why" id="ccdp12-why"></div>
+  </div>
+
+  <div class="ccdp12-score" id="ccdp12-score">
+    <p>You scored <strong id="ccdp12-total"></strong> out of <span id="ccdp12-of"></span>.</p>
+    <p id="ccdp12-comment"></p>
+  </div>
+
+  <div class="ccdp12-nav">
+    <button type="button" class="ccdp12-btn" id="ccdp12-prev" disabled>Previous</button>
+    <button type="button" class="ccdp12-btn primary" id="ccdp12-next" disabled>Next</button>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('ccdp12-quiz');
+      if (!root) return;
+
+      // [question, [option A, option B, option C, option D], index of the correct option, explanation]
+      // Scenario details (teams, timings, log lines) are invented examples.
+      var Q = [
+        ["Example: an Agent SDK agent runs in containers with a SessionStore. After a scale-down, a resumed session has its full conversation, but the report drafts in its working directory and its CLAUDE.md memory file are gone. What should the team do first?",
+          ["Look for a bug in the adapter, because a SessionStore is the backup of everything in a session.",
+           "Give the working files and the memory files their own storage, such as a mounted volume or an object-store sync.",
+           "Keep the files on the container's disk and start the next run with continue, which brings back the working directory.",
+           "Record business progress in the transcript as well, so that the store becomes the place where all four kinds of state live."], 1,
+          "Sessions persist the conversation, not the filesystem, and a SessionStore mirrors transcripts only. Memory files and other working-directory files need their own storage, because by default they live on the container's disk, which does not survive a restart, a scale-down or a move to a different node. The trap is to treat the store as the backup of everything, when business progress belongs in your own systems and files belong in file storage."],
+        ["Example: a store adapter had a bad night. Some append() calls were rejected and some timed out. The logs show mirror_error lines, and the store holds a few entries twice. The session kept running to the end. What should the team do first?",
+          ["Nothing, because a session that kept running proves that its store holds every entry.",
+           "Have the adapter delete every entry that has no uuid, because those are the duplicates.",
+           "Nothing, because the SDK retries a timed-out call until it lands and removes duplicates from the store itself.",
+           "Alert on mirror_error, because each one is a dropped batch, and deduplicate by entry.uuid while keeping entries that have no uuid."], 3,
+          "Mirror writes are best effort: a rejected append() is tried again, a call that times out is not retried because it may still land, and if a batch still fails the SDK emits mirror_error, drops the batch and carries on. So a session that keeps running proves nothing about the store, and you should alert on mirror_error if store durability matters. A retried batch can arrive twice, so deduplicate by entry.uuid and keep entries that have no uuid, and remember that the SDK never deletes from the store."],
+        ["Example: an agent runs on many hosts with a SessionStore. In one turn it ran a Bash script that rewrote a set of data files, and it posted a decision to an outside system. The team wants to be able to roll back file changes from now on. What should it do first?",
+          ["Turn on file checkpointing next to the SessionStore, and call rewind_files after a bad turn.",
+           "Call rewind_files for that turn, which undoes the Bash changes and withdraws the posted decision.",
+           "Have the agent commit its work to git and roll back files with git commits, and accept that no checkpoint undoes the posted decision.",
+           "Rewind the conversation to the earlier turn with rewind_files, because the files follow the conversation."], 2,
+          "File checkpointing backs up files changed by Write, Edit and NotebookEdit, so Bash changes are not undone, except in files the main conversation had already edited with Write or Edit, and no checkpoint undoes an outside action. Checkpoints are tied to their session and cannot run with a SessionStore, because the SDK throws at startup, and rewind_files does not rewind the conversation. The course's rule is that an agent on many hosts rolls back files with git commits."],
+        ["Example: a Managed Agents session went idle with a half-finished data export in its sandbox. The team resumed it more than 30 days after the sandbox was created. The agent has the whole conversation, but the export files are missing. What should the team change first?",
+          ["Send the session a message every week, because activity extends the time that sandbox state is kept.",
+           "Have the agent write important files to its outputs, because a session resumed this late has its history but a fresh sandbox.",
+           "Nothing, because a resumed session still has its sandbox files, so this must be a transient error.",
+           "Delete the session and create a new one, because missing files show that the event log is damaged."], 1,
+          "The sandbox checkpoint is taken when a session goes idle, but sandbox state is kept for only 30 days after the sandbox was created, and activity does not extend it. After that a resumed session has its history but a fresh sandbox, so the agent should write important files to its outputs. The trap is to expect the sandbox files to be there, when only the history stays until you delete the session."],
+        ["Example: one working directory serves many users. A worker crashed in the middle of a run and gave no result message, which is where the team's code read the session ID. After the restart the code fell back to continue, and a user saw another user's conversation. What should the team change first?",
+          ["Keep continue, because it returns the session of the user who sends the next prompt.",
+           "Keep reading the ID from the result message, because it carries session_id on success and on error.",
+           "Fork the most recent session after each restart, so that every user gets a copy of their own.",
+           "Record the session ID from the init system message when the run starts, and resume with that ID."], 3,
+          "Continue takes the most recent session in the directory, and where one directory serves many users that can be another user's session. Resume takes a session ID and is required with several sessions. The result message does carry session_id on success and on error, but a crashed process gives no result message, so the course's rule is to record the ID when the run starts, when it is already available on the init system message."],
+        ["Example: before a risky refactor, a team forks a session so that the original session's files stay safe. The forked agent rewrites several modules in the same directory, and the original session now sees the rewritten files. What explains this, and what should the team use instead?",
+          ["A fork copies the conversation only, and a forked agent's file edits are real. To branch and revert file changes, use file checkpointing.",
+           "The fork was made too late. Fork before the first edit, because an early fork keeps the original's files safe.",
+           "A fork changes the original session's history, so resume the original session to restore its files.",
+           "Use continue in place of fork, because continue starts from a clean copy of the directory."], 0,
+          "Fork copies the history into a new session and leaves the original unchanged, but it copies the conversation only. A forked agent's file edits are real and visible to any session in the same directory, so forking at any point does not keep the original's files safe. To branch and revert file changes, the docs point to file checkpointing."],
+        ["Example: a Managed Agents session stopped in the middle of a long task, paused at its budget. An operator has sent two user.message events and the work has not moved. What should the team do first?",
+          ["Send user.interrupt and then a user.message, which restarts a paused turn.",
+           "Open a new stream and list the event history, because the session is waiting for a reconnect.",
+           "Raise the budget above the cost so far, or remove the budget. The work then resumes by itself.",
+           "Wait, because a pause at the budget is a transient error that is retried automatically."], 2,
+          "No event that you send resumes a session paused at its budget. The work resumes by itself when you raise the budget above the cost so far, or remove the budget. The tempting option is a user.message, but that is how you resume a session that finished its work and went idle, and the automatic retry belongs to rescheduling, which means a transient error."],
+        ["Example: an operator dashboard for a Managed Agents workflow must show which turns an operator cut short. The team reads stop_reason.type on each turn to tell an interrupted turn from a finished one, and interrupted turns are being shown as finished. What should the team change first?",
+          ["Keep reading stop_reason.type, because an interrupted turn ends with a value of its own that the code has missed.",
+           "Treat every turn that is followed by a user.message as interrupted.",
+           "Stop sending user.interrupt, and let a limit stop each run instead.",
+           "Have the client record that it sent the interrupt, because the turn ends with end_turn, the same as a normal finish."], 3,
+          "When an operator sends user.interrupt and then a user.message, the turn ends with stop_reason.type end_turn, the same as a normal finish. The stop reason therefore cannot tell an interrupted turn from a finished one, so the client must record that it sent the interrupt. A user.message is also how an idle session is resumed, so it does not mark an interrupt either."],
+        ["Example: a worker crashed after its tool posted a decision on an application and before the result was recorded. The restarted worker posted the same decision again. A developer proposes a system prompt line: \"never post a decision twice\". What should the team do first?",
+          ["Add the prompt line, because a clear instruction is an enforceable guard against a repeat.",
+           "Give the tool an idempotency key that is the same on every attempt, so that the control is enforced outside the model.",
+           "Turn on file checkpointing, and call rewind_files after a restart to undo the first post.",
+           "Put a second worker on the same run to check for duplicates before each post."], 1,
+          "A restarted worker can repeat an outside action whose result was not recorded, so each tool that changes an outside system needs an idempotency key that is the same on every attempt. The key is a deterministic control enforced outside the model, while a prompt instruction relies on model behaviour and is not an enforceable guard. No checkpoint undoes an outside action, and a second worker on one run causes a problem of its own."],
+        ["Example: a recovery loop resends any request whose response did not finish. The logs show one request that stopped at max_tokens five times in a row, and another that was refused five times. What should the team change first?",
+          ["Branch on the stop condition. For max_tokens, raise max_tokens or continue the response. For a refusal, read stop_details and retry on a fallback model.",
+           "Keep sending the same request again, with a longer wait between the attempts.",
+           "Add both stopped responses to the conversation as normal turns, and send the next request as usual.",
+           "Treat both as transient errors, which are retried automatically, and remove the loop."], 0,
+          "Sending the same request again reproduces the truncation or repeats the refusal, which is what the logs show. The fix is to branch on the stop condition: for max_tokens, raise max_tokens or continue the response, and for a refusal, read stop_details and retry on a fallback model. A response that stopped for any reason other than tool_use or end_turn stays out of the conversation."],
+        ["Example: after a redeploy, two workers picked up the same run. The stored log now holds two versions of the conversation. What should the team do first?",
+          ["Deduplicate the log by entry.uuid, which merges the two versions into one.",
+           "Give each tool an idempotency key, which stops a second worker from appending to the log.",
+           "Allow one worker per run, with a lease on the run or an append that fails when the log changed after the worker read it.",
+           "Fork the run for the second worker, so that both workers can carry on in the same directory."], 2,
+          "The course's rule is one worker per run, kept with a lease on the run or an append that fails when the log changed after the worker read it. Deduplication by entry.uuid is tempting, but it is for a retried batch that arrives twice. Two workers on one run append different uuids, so the log holds two versions of the conversation."],
+        ["Example: a coding agent builds a product over many sessions. Each new session starts on new work at once, and the feature list, kept in Markdown, shows features marked complete that fail when run. What should the team change first?",
+          ["Have each session work on as many features as it can, and verify them all in the last session.",
+           "Keep the Markdown list, and have each session mark a feature complete as soon as its code is written.",
+           "Drop the progress log and the git log, and let each session work out the state of the project from the code.",
+           "Follow the multisession pattern: keep the feature list in JSON, start each session by reading the git log and the progress log and running a basic end-to-end test, and mark a feature complete only after end-to-end verification."], 3,
+          "In the multisession pattern, the first session sets up a progress log, a feature list in JSON, an init.sh script and a first git commit. Each later session reads the git log and the progress log, runs a basic end-to-end test, works on one feature, marks it complete only after end-to-end verification, and updates the progress log. The list is in JSON because the model is less likely to inappropriately change or overwrite JSON than Markdown."],
+        ["Example: on Managed Agents, a memory store of reference policies is attached read-write to every session. One session read a web page with hidden instructions, a false policy note now sits in the store, and later sessions follow it. What should the team do first?",
+          ["Nothing, because a note in a memory store is checked before a later session trusts it.",
+           "Use the store's versions to see what changed and write the earlier content back, then attach reference material as read_only in new sessions.",
+           "Rely on the content_sha256 precondition, which rejects a write whose content is false.",
+           "Detach the store from the running sessions and attach a clean one in its place."], 1,
+          "A memory store is read-write by default, and an injected write can be trusted by later sessions, so reference material should be read_only. Every change creates an immutable version, which shows who changed what and when, and you roll back by writing an old version's content back. The content_sha256 precondition makes concurrent edits safe, which is a different problem, and a store is attached only at session creation."],
+        ["Example: a long-running conversation will be resumed on a newer model, one with preserved thinking. The stored transcript holds thinking blocks from the old model. A developer wants to clean the transcript and refresh the system prompt and tools for the new model before the resume. What should the team do first?",
+          ["Keep the whole transcript, and have the resumed run send the same system prompt and tools as its stored turns. Put model-specific changes in versioned harness configuration that applies to new runs.",
+           "Strip the thinking blocks from the stored transcript, because the new model answers them with an error.",
+           "Rewrite the system prompt and the tools of the running conversation to suit the new model, then resume.",
+           "Keep a separate history per model, and start the new model from its own history."], 0,
+          "A thinking block that the new model cannot use is dropped for that request, not billed, with no error, so reasoning is lost permanently only if your code removes it. On models with preserved thinking, a thinking block is tied to system, tools and every earlier message, and if any of them changes, the request can get a 400 error. The course's rule is that a resumed run keeps the system prompt and tools it started with, and model-specific behaviour goes in versioned harness configuration that applies to new runs."]
+      ];
+
+      var total = Q.length;
+      var current = 0;
+      var score = 0;
+      var answered = [];
+      var text = document.getElementById('ccdp12-text');
+      var opts = document.getElementById('ccdp12-options');
+      var why = document.getElementById('ccdp12-why');
+      var progress = document.getElementById('ccdp12-progress');
+      var prev = document.getElementById('ccdp12-prev');
+      var next = document.getElementById('ccdp12-next');
+      var scoreBox = document.getElementById('ccdp12-score');
+      document.getElementById('ccdp12-of').textContent = total;
+
+      function render() {
+        var item = Q[current];
+        text.textContent = (current + 1) + '. ' + item[0];
+        opts.innerHTML = '';
+        item[1].forEach(function (label, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ccdp12-opt';
+          b.textContent = label;
+          b.addEventListener('click', function () { choose(i); });
+          if (answered[current] !== undefined) {
+            b.disabled = true;
+            if (i === item[2]) b.classList.add('right');
+            if (i === answered[current] && i !== item[2]) b.classList.add('wrong');
+          }
+          opts.appendChild(b);
+        });
+        if (answered[current] !== undefined) {
+          why.textContent = item[3];
+          why.classList.add('on');
+        } else {
+          why.textContent = '';
+          why.classList.remove('on');
+        }
+        progress.textContent = (current + 1) + ' / ' + total;
+        prev.disabled = current === 0;
+        next.disabled = answered[current] === undefined;
+        next.textContent = current === total - 1 ? 'See score' : 'Next';
+      }
+
+      function choose(i) {
+        if (answered[current] !== undefined) return;
+        answered[current] = i;
+        if (i === Q[current][2]) score++;
+        render();
+      }
+
+      function finish() {
+        scoreBox.classList.add('on');
+        document.getElementById('ccdp12-total').textContent = score;
+        var msg = score >= 12 ? 'Excellent. You can say where each kind of state lives and what the team should do first.'
+          : score >= 9 ? 'Solid. Re-read the explanations for the questions you missed.'
+          : 'Worth a second read of the sections on stores, checkpoints, resuming and model version change, then try again.';
+        document.getElementById('ccdp12-comment').textContent = msg;
+        document.getElementById('ccdp12-question').style.display = 'none';
+        document.querySelector('.ccdp12-nav').style.display = 'none';
+        document.querySelector('.ccdp12-quiz-progress').textContent = 'Done';
+      }
+
+      prev.addEventListener('click', function () {
+        if (current > 0) { current--; render(); }
+      });
+      next.addEventListener('click', function () {
+        if (current < total - 1) { current++; render(); }
+        else { finish(); }
+      });
+
+      render();
+    })();
+  </script>
+</div>
