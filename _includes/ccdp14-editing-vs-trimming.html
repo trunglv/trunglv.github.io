@@ -1,0 +1,99 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 606" role="img" aria-labelledby="c14f-title c14f-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c14f-title">Context editing compared with your own trimming</title>
+    <desc id="c14f-desc">Two columns. Left, in teal: context editing runs on the server and the client keeps the full history. On models with preserved thinking, server-side context management never invalidates thinking blocks, so the example thinking blocks are marked valid. Right, in red: your own code clears, shortens or re-encodes something already sent, and the thinking after it becomes invalid. An arrow leads from the right column to a band for the case where your code must cut turns: remove the thinking from the kept turns, or set prefix_mismatch_behavior to "drop_block", and cut rarely, in large steps, because each cut makes that thinking invalid again. A bottom band covers the cache: tool result clearing invalidates the cached prefix each time it clears, so set clear_at_least to make each cache write worthwhile. The lesson's own arithmetic: with 20,000 tokens cleared, 60,000 written again and reads at 0.1 times base input, one clearing pays back after 33.5 requests.</desc>
+    <defs>
+      <marker id="c14f-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+      <marker id="c14f-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="606" rx="14" fill="#ffffff"/>
+    <text x="30" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Context editing compared with your own trimming</text>
+
+    <!-- left column -->
+    <rect x="30" y="58" width="438" height="210" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="46" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Context editing, on the server</text>
+    <text x="46" y="103" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The client keeps the full history.</text>
+    <rect x="46" y="116" width="406" height="92" rx="10" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="58" y="136" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">The client's history (example blocks)</text>
+    <rect x="58" y="146" width="68" height="34" rx="8" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="92" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">message</text>
+    <rect x="136.5" y="146" width="68" height="34" rx="8" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="170.5" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">result</text>
+    <rect x="215" y="146" width="68" height="34" rx="8" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="249" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">thinking</text>
+    <text x="249" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">valid</text>
+    <rect x="293.5" y="146" width="68" height="34" rx="8" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="327.5" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">result</text>
+    <rect x="372" y="146" width="68" height="34" rx="8" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="406" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">thinking</text>
+    <text x="406" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">valid</text>
+    <text x="46" y="232" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">On models with preserved thinking, server-side context</text>
+    <text x="46" y="250" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">management <tspan font-weight="700">never invalidates thinking blocks.</tspan></text>
+
+    <!-- right column -->
+    <rect x="492" y="58" width="438" height="210" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="508" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Your own code clears, shortens or</text>
+    <text x="508" y="103" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">re-encodes something already sent</text>
+    <rect x="508" y="116" width="406" height="92" rx="10" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="520" y="136" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">What your code sends next (example blocks)</text>
+    <rect x="520" y="146" width="68" height="34" rx="8" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="554" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">message</text>
+    <rect x="598.5" y="146" width="68" height="34" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="632.5" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">result</text>
+    <text x="632.5" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#c0392b">changed</text>
+    <rect x="677" y="146" width="68" height="34" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="711" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">thinking</text>
+    <text x="711" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#c0392b">invalid</text>
+    <rect x="755.5" y="146" width="68" height="34" rx="8" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="789.5" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">result</text>
+    <rect x="834" y="146" width="68" height="34" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="868" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#0e1b3d">thinking</text>
+    <text x="868" y="197" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#c0392b">invalid</text>
+    <text x="508" y="232" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">The thinking after the changed content</text>
+    <text x="508" y="250" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">becomes invalid.</text>
+
+    <!-- cut band -->
+    <line x1="711" y1="268" x2="711" y2="294" stroke="#c0392b" stroke-width="2" marker-end="url(#c14f-r)"/>
+    <rect x="30" y="298" width="900" height="104" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+    <text x="48" y="324" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">If your code must cut turns</text>
+    <line x1="330" y1="338" x2="330" y2="388" stroke="#c0392b" stroke-width="1" stroke-opacity="0.35"/>
+    <line x1="630" y1="338" x2="630" y2="388" stroke="#c0392b" stroke-width="1" stroke-opacity="0.35"/>
+    <text x="48" y="350" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Remove the thinking</text>
+    <text x="48" y="369" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Take it out of the kept turns.</text>
+    <text x="348" y="350" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Or set a parameter</text>
+    <text x="348" y="369" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">prefix_mismatch_behavior</text>
+    <text x="348" y="385" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">set to "drop_block".</text>
+    <text x="648" y="350" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Cut rarely, in large steps</text>
+    <text x="648" y="369" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Each cut makes that thinking</text>
+    <text x="648" y="385" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">invalid again.</text>
+
+    <!-- cache band -->
+    <rect x="30" y="416" width="900" height="144" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="48" y="442" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">The cache: tool result clearing invalidates the cached prefix each time it clears</text>
+    <text x="48" y="462" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">So set <tspan font-weight="700">clear_at_least</tspan> to make each cache write worthwhile.</text>
+    <text x="48" y="486" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5b6577">The lesson's own arithmetic, for one clearing</text>
+    <rect x="48" y="496" width="180" height="48" rx="10" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="62" y="516" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">20,000</text>
+    <text x="62" y="534" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">tokens cleared</text>
+    <rect x="240" y="496" width="180" height="48" rx="10" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="254" y="516" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">60,000</text>
+    <text x="254" y="534" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">tokens written again</text>
+    <rect x="432" y="496" width="204" height="48" rx="10" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="446" y="516" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">0.1 times base input</text>
+    <text x="446" y="534" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">price of the reads</text>
+    <line x1="642" y1="520" x2="676" y2="520" stroke="#d68910" stroke-width="2.5" marker-end="url(#c14f-y)"/>
+    <rect x="682" y="496" width="230" height="48" rx="10" fill="#ffffff" stroke="#d68910" stroke-width="2"/>
+    <text x="696" y="516" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">33.5 requests</text>
+    <text x="696" y="534" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">before one clearing pays back</text>
+
+    <!-- legend -->
+    <rect x="30" y="576" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="52" y="588" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">thinking stays valid</text>
+    <rect x="200" y="576" width="14" height="14" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="222" y="588" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">thinking becomes invalid</text>
+    <rect x="396" y="576" width="14" height="14" rx="3" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="418" y="588" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">cost to the cache</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">Context editing on the server leaves earlier thinking valid, and trimming in your own code does not. Tool result clearing still costs a cache write each time, so clear in amounts that pay back.</figcaption>
+</figure>

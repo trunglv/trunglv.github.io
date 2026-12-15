@@ -1,0 +1,94 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 508" role="img" aria-labelledby="c14a-title c14a-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c14a-title">Limit or ceiling: two different problems and what two fixes do to each</title>
+    <desc id="c14a-desc">Two gauges side by side. The left gauge, Context limit, is a window filling up: the most tokens the model can read on one request. The right gauge, Cost ceiling, is a money meter: the most a team will spend on one task, session or customer. Under them a grid sets two fixes against the two problems. Prompt caching does nothing for the context limit, because every token stays in the window, and it can fix a cost ceiling, because it reduces what you pay for the tokens. A larger window moves the limit, and the conversation fills it just as fast, and it does not cut the tokens you pay for. A footer notes that context rot and prefill latency both scale with how much is in the window.</desc>
+    <defs>
+      <marker id="c14a-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="508" rx="14" fill="#ffffff"/>
+    <text x="24" y="38" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Limit or ceiling: two different problems</text>
+
+    <!-- legend -->
+    <circle cx="620" cy="33" r="8" fill="#139e8c"/><path d="M616.3,33.3 L618.8,36.1 L623.7,29.9" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="634" y="37" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">can fix it</text>
+    <circle cx="722" cy="33" r="8" fill="#d68910"/><path d="M718.3,33.3 L720.8,36.1 L725.7,29.9" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="736" y="37" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">moves it only</text>
+    <circle cx="848" cy="33" r="8" fill="#c0392b"/><path d="M844.9,29.9 L851.1,36.1 M851.1,29.9 L844.9,36.1" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="862" y="37" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">does not fix it</text>
+
+    <!-- row labels -->
+    <text x="24" y="130" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5b6577">THE PROBLEM</text>
+    <line x1="112" y1="126" x2="234" y2="126" stroke="#5b6577" stroke-width="2" marker-end="url(#c14a-a)"/>
+    <text x="24" y="152" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Two different problems,</text>
+    <text x="24" y="169" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">side by side.</text>
+
+    <!-- gauge: context limit -->
+    <rect x="244" y="60" width="340" height="160" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <rect x="262" y="78" width="100" height="124" rx="8" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <rect x="268" y="182" width="88" height="14" rx="3" fill="#0e1b3d"/>
+    <rect x="268" y="164" width="88" height="14" rx="3" fill="#0e1b3d"/>
+    <rect x="268" y="146" width="88" height="14" rx="3" fill="#0e1b3d"/>
+    <rect x="268" y="128" width="88" height="14" rx="3" fill="#0e1b3d"/>
+    <rect x="268" y="110" width="88" height="14" rx="3" fill="#5b6577"/>
+    <line x1="254" y1="96" x2="370" y2="96" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <line x1="376" y1="198" x2="376" y2="108" stroke="#5b6577" stroke-width="2" marker-end="url(#c14a-a)"/>
+    <text x="394" y="88" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Context limit</text>
+    <text x="394" y="110" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">The most tokens the model</text>
+    <text x="394" y="127" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">can read on one request.</text>
+    <rect x="394" y="158" width="22" height="12" rx="3" fill="#0e1b3d"/>
+    <text x="424" y="169" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">a window filling up</text>
+    <line x1="394" y1="186" x2="416" y2="186" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="424" y="190" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">the limit</text>
+
+    <!-- gauge: cost ceiling -->
+    <rect x="596" y="60" width="340" height="160" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <path d="M618,172 A50,50 0 0 1 718,172" fill="none" stroke="#c9d1e0" stroke-width="14"/>
+    <path d="M618,172 A50,50 0 0 1 696.7,131.0" fill="none" stroke="#d68910" stroke-width="14"/>
+    <line x1="698.3" y1="154.5" x2="728.6" y2="137" stroke="#c0392b" stroke-width="3"/>
+    <line x1="668" y1="172" x2="690.9" y2="139.2" stroke="#0e1b3d" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="668" cy="172" r="6" fill="#0e1b3d"/>
+    <text x="746" y="88" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Cost ceiling</text>
+    <text x="746" y="110" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">The most a team will spend</text>
+    <text x="746" y="127" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">on one task, session or</text>
+    <text x="746" y="144" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">customer.</text>
+    <rect x="746" y="162" width="22" height="12" rx="3" fill="#d68910"/>
+    <text x="776" y="173" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">a money meter</text>
+    <line x1="746" y1="190" x2="768" y2="190" stroke="#c0392b" stroke-width="3"/>
+    <text x="776" y="194" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">the ceiling</text>
+
+    <!-- arrows into the grid -->
+    <line x1="414" y1="222" x2="414" y2="248" stroke="#5b6577" stroke-width="2" marker-end="url(#c14a-a)"/>
+    <line x1="766" y1="222" x2="766" y2="248" stroke="#5b6577" stroke-width="2" marker-end="url(#c14a-a)"/>
+    <text x="24" y="242" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5b6577">THE FIX</text>
+
+    <!-- fix: Prompt caching -->
+    <rect x="24" y="252" width="208" height="84" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="128" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Prompt caching</text>
+    <rect x="244" y="252" width="340" height="84" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <circle cx="276" cy="294" r="14" fill="#c0392b"/><path d="M270.6,288.6 L281.4,299.4 M281.4,288.6 L270.6,299.4" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="304" y="289" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">Does nothing</text>
+    <text x="304" y="310" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Every token stays in the window.</text>
+    <rect x="596" y="252" width="340" height="84" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <circle cx="628" cy="294" r="14" fill="#139e8c"/><path d="M621.5,294.5 L625.8,299.4 L634.5,288.6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="656" y="289" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#139e8c">Can fix it</text>
+    <text x="656" y="310" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Reduces what you pay for the tokens.</text>
+    <!-- fix: A larger window -->
+    <rect x="24" y="348" width="208" height="84" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="128" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">A larger window</text>
+    <rect x="244" y="348" width="340" height="84" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <circle cx="276" cy="390" r="14" fill="#d68910"/><path d="M269.5,390.5 L273.8,395.4 L282.5,384.6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="304" y="385" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#d68910">Moves the limit</text>
+    <text x="304" y="406" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">The conversation fills it just as fast.</text>
+    <rect x="596" y="348" width="340" height="84" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <circle cx="628" cy="390" r="14" fill="#c0392b"/><path d="M622.6,384.6 L633.4,395.4 M633.4,384.6 L622.6,395.4" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="656" y="385" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">Not a fix</text>
+    <text x="656" y="406" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Does not cut the tokens you pay for.</text>
+
+    <!-- footer -->
+    <rect x="24" y="444" width="912" height="44" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <rect x="44" y="456" width="4" height="20" fill="#0e1b3d"/>
+    <text x="58" y="470.5" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d"><tspan font-weight="700">Context rot and prefill latency</tspan> both scale with how much is in the window.</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">A context limit and a cost ceiling are different problems. Prompt caching can fix a cost ceiling and does nothing for a context limit; a larger window moves the limit and does not cut the tokens you pay for.</figcaption>
+</figure>

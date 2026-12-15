@@ -1,0 +1,106 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 660" role="img" aria-labelledby="c13e-title c13e-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c13e-title">The staged migration from subagents towards one agent loop</title>
+    <desc id="c13e-desc">A left-to-right flow of three steps. Step 1: build a small end-to-end eval first. Even 10 golden examples are enough to start. The eval has a task for every chain of agents that runs together in production and a task for every rule the agent must not break, and the team tracks routing accuracy while a router exists. Step 2: reduce the subagents in three ways, not a fixed order: merge domain subagents, call a subagent as a tool, or fold a subagent into the main agent so that its prompts become skills and its API calls become MCP tools. Step 3: two rules for every fold. Fold one subagent at a time, read which tasks flipped and run each task more than once. Keep a subagent only if the folded version scores worse. Below, the lesson's example as a scoreboard. Merging the conflicts and deadlines specialists moves the eval from 10 of 12 runs to 12 of 12 and breaks nothing, so the team keeps the merge. Folding billing in too moves it from 12 of 12 to 11 of 12 and breaks the log-then-total task in one run of two, so billing stays its own specialist.</desc>
+    <defs>
+      <marker id="c13e-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="c13e-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="c13e-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="660" rx="14" fill="#ffffff"/>
+    <text x="30" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">The staged migration: measure first, then reduce the subagents one fold at a time</text>
+
+    <!-- step 1 -->
+    <rect x="30" y="58" width="280" height="286" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="58" cy="88" r="13" fill="#0e1b3d"/>
+    <text x="58" y="92.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">1</text>
+    <text x="82" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Build a small end-to-end</text>
+    <text x="82" y="101" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">eval first</text>
+    <rect x="46" y="120" width="248" height="46" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="58" y="139" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Even 10 golden examples are</text>
+    <text x="58" y="155" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">enough to start.</text>
+    <rect x="46" y="174" width="248" height="46" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="58" y="193" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">A task for every chain of agents</text>
+    <text x="58" y="209" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">that runs together in production.</text>
+    <rect x="46" y="228" width="248" height="46" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="58" y="247" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">A task for every rule the agent</text>
+    <text x="58" y="263" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">must not break.</text>
+    <rect x="46" y="282" width="248" height="46" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="58" y="301" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">While a router exists, track</text>
+    <text x="58" y="317" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">routing accuracy.</text>
+    <line x1="312" y1="201" x2="337" y2="201" stroke="#5b6577" stroke-width="2" marker-end="url(#c13e-a)"/>
+
+    <!-- step 2 -->
+    <rect x="340" y="58" width="280" height="286" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="368" cy="88" r="13" fill="#0e1b3d"/>
+    <text x="368" y="92.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">2</text>
+    <text x="392" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Reduce the subagents</text>
+    <text x="392" y="101" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">three ways, not a fixed order</text>
+    <rect x="356" y="120" width="248" height="52" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="368" y="141" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Merge domain subagents</text>
+    <text x="368" y="159" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Group them by shared context.</text>
+    <rect x="356" y="182" width="248" height="68" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="368" y="203" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Call a subagent as a tool</text>
+    <text x="368" y="221" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The main agent keeps the</text>
+    <text x="368" y="237" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">conversation with the user.</text>
+    <rect x="356" y="260" width="248" height="68" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="368" y="281" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Fold it into the main agent</text>
+    <text x="368" y="299" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Prompts become skills. API calls</text>
+    <text x="368" y="315" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">become MCP tools.</text>
+    <line x1="622" y1="201" x2="647" y2="201" stroke="#5b6577" stroke-width="2" marker-end="url(#c13e-a)"/>
+
+    <!-- step 3 -->
+    <rect x="650" y="58" width="280" height="286" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="678" cy="88" r="13" fill="#0e1b3d"/>
+    <text x="678" y="92.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3</text>
+    <text x="702" y="93" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Two rules for every fold</text>
+    <rect x="666" y="120" width="248" height="99" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="678" y="144" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">One subagent at a time</text>
+    <text x="678" y="165" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Read which tasks flipped as well</text>
+    <text x="678" y="181" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">as the final score. Run each task</text>
+    <text x="678" y="197" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">more than once.</text>
+    <rect x="666" y="229" width="248" height="99" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="678" y="253" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Keep a subagent only if the</text>
+    <text x="678" y="270" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">folded version scores worse</text>
+    <text x="678" y="291" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Measure, change one thing at a</text>
+    <text x="678" y="307" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">time, keep what holds up.</text>
+
+    <!-- the lesson's example -->
+    <rect x="30" y="368" width="900" height="246" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="48" y="394" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">The lesson's example</text>
+    <text x="912" y="394" text-anchor="end" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">Eval runs that pass, before and after each change</text>
+    <rect x="46" y="410" width="409" height="188" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="62" y="434" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">FIRST CHANGE</text>
+    <text x="62" y="454" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Merge the conflicts and deadlines specialists</text>
+    <rect x="62" y="468" width="100" height="44" rx="8" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="112" y="496" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0e1b3d">10 of 12</text>
+    <line x1="167" y1="490" x2="192" y2="490" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c13e-t)"/>
+    <rect x="196" y="468" width="100" height="44" rx="8" fill="#ffffff" stroke="#139e8c" stroke-width="2"/>
+    <text x="246" y="496" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#139e8c">12 of 12</text>
+    <text x="310" y="495" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">runs pass</text>
+    <text x="62" y="534" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Fixes the conflict-then-deadline task. Breaks nothing.</text>
+    <rect x="62" y="548" width="377" height="34" rx="8" fill="#139e8c"/>
+    <text x="250.5" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">KEEP the merge</text>
+    <line x1="458" y1="504" x2="502" y2="504" stroke="#5b6577" stroke-width="2" marker-end="url(#c13e-a)"/>
+    <rect x="505" y="410" width="409" height="188" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="521" y="434" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#c0392b">SECOND CHANGE</text>
+    <text x="521" y="454" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Then fold billing in too</text>
+    <rect x="521" y="468" width="100" height="44" rx="8" fill="#ffffff" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="571" y="496" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0e1b3d">12 of 12</text>
+    <line x1="626" y1="490" x2="651" y2="490" stroke="#c0392b" stroke-width="2.5" marker-end="url(#c13e-r)"/>
+    <rect x="655" y="468" width="100" height="44" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+    <text x="705" y="496" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#c0392b">11 of 12</text>
+    <text x="769" y="495" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">runs pass</text>
+    <text x="521" y="534" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Breaks the log-then-total task in one run of two.</text>
+    <rect x="521" y="548" width="377" height="34" rx="8" fill="#c0392b"/>
+    <text x="709.5" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Billing STAYS its own specialist</text>
+
+    <!-- legend -->
+    <rect x="30" y="628" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="52" y="640" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">the team keeps the change</text>
+    <rect x="226" y="628" width="14" height="14" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="248" y="640" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">the team keeps the subagent</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">Build the eval before the first merge, then change one thing at a time. In the lesson's example the merge holds up and is kept, while the billing fold breaks a passing task, so billing stays its own specialist.</figcaption>
+</figure>

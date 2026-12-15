@@ -1,0 +1,99 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 592" role="img" aria-labelledby="c13d-title c13d-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c13d-title">Folding subagents into one loop: before, the target design, and when to keep subagents</title>
+    <desc id="c13d-desc">On the left, the design before: a router with several specialist subagents. An arrow labelled fold points to the target design on the right, drawn as four stacked layers. Loop: one model and one context window run an open-ended tool loop. Harness: sets the limits, which are turn budgets, cost budgets and write gates. Skills: ordering and domain procedure. Tools: hard limits, such as validation and approval gates. Below, an amber panel says to keep subagents if any one of three conditions holds: one agent loop shows a measurable drop in performance because its context holds too much; several tasks must run in parallel, each in a new context window that you discard afterwards; one agent struggles to choose the right tools, or its system prompt has conflicting instructions.</desc>
+    <defs>
+      <marker id="c13d-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="c13d-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="592" rx="14" fill="#ffffff"/>
+    <text x="30" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Folding subagents into one loop</text>
+
+    <!-- before -->
+    <rect x="30" y="56" width="380" height="312" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="46" y="82" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Before</text>
+
+    <rect x="150" y="116" width="140" height="52" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <text x="220" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Router</text>
+
+    <path d="M220,168 L220,200 M98,200 L342,200" fill="none" stroke="#5b6577" stroke-width="2"/>
+    <line x1="98" y1="200" x2="98" y2="228" stroke="#5b6577" stroke-width="2" marker-end="url(#c13d-a)"/>
+    <line x1="220" y1="200" x2="220" y2="228" stroke="#5b6577" stroke-width="2" marker-end="url(#c13d-a)"/>
+    <line x1="342" y1="200" x2="342" y2="228" stroke="#5b6577" stroke-width="2" marker-end="url(#c13d-a)"/>
+
+    <rect x="46" y="232" width="104" height="60" rx="12" fill="#ffffff" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="98" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Specialist</text>
+    <text x="98" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">subagent</text>
+    <rect x="168" y="232" width="104" height="60" rx="12" fill="#ffffff" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="220" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Specialist</text>
+    <text x="220" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">subagent</text>
+    <rect x="290" y="232" width="104" height="60" rx="12" fill="#ffffff" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="342" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Specialist</text>
+    <text x="342" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">subagent</text>
+
+    <text x="220" y="336" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">A router with several specialist subagents</text>
+
+    <!-- fold arrow -->
+    <text x="440" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">fold</text>
+    <line x1="416" y1="212" x2="464" y2="212" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c13d-t)"/>
+
+    <!-- target design -->
+    <rect x="470" y="56" width="460" height="312" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="486" y="82" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Target design</text>
+
+    <rect x="486" y="96" width="428" height="58" rx="10" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <rect x="494" y="107" width="4" height="36" rx="2" fill="#139e8c"/>
+    <text x="510" y="130" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Loop</text>
+    <text x="596" y="121" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">One model and one context window</text>
+    <text x="596" y="139" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">run an open-ended tool loop.</text>
+
+    <rect x="486" y="162" width="428" height="58" rx="10" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <rect x="494" y="173" width="4" height="36" rx="2" fill="#139e8c"/>
+    <text x="510" y="196" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Harness</text>
+    <text x="596" y="187" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Sets the limits: turn budgets,</text>
+    <text x="596" y="205" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">cost budgets and write gates.</text>
+
+    <rect x="486" y="228" width="428" height="58" rx="10" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <rect x="494" y="239" width="4" height="36" rx="2" fill="#139e8c"/>
+    <text x="510" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Skills</text>
+    <text x="596" y="262" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Ordering and domain procedure.</text>
+
+    <rect x="486" y="294" width="428" height="58" rx="10" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <rect x="494" y="305" width="4" height="36" rx="2" fill="#139e8c"/>
+    <text x="510" y="328" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Tools</text>
+    <text x="596" y="319" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Hard limits, such as validation</text>
+    <text x="596" y="337" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">and approval gates.</text>
+
+    <!-- keep subagents -->
+    <rect x="30" y="388" width="900" height="154" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="48" y="414" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Keep subagents if any one of these holds</text>
+
+    <rect x="48" y="428" width="280" height="98" rx="10" fill="#ffffff" stroke="#d68910" stroke-width="1.5"/>
+    <text x="62" y="452" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#d68910">Context holds too much</text>
+    <text x="62" y="474" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">One agent loop shows a measurable</text>
+    <text x="62" y="492" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">drop in performance because its</text>
+    <text x="62" y="510" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">context holds too much.</text>
+
+    <rect x="340" y="428" width="280" height="98" rx="10" fill="#ffffff" stroke="#d68910" stroke-width="1.5"/>
+    <text x="354" y="452" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#d68910">Parallel work in new contexts</text>
+    <text x="354" y="474" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Several tasks must run in parallel,</text>
+    <text x="354" y="492" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">each in a new context window that</text>
+    <text x="354" y="510" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">you discard afterwards.</text>
+
+    <rect x="632" y="428" width="280" height="98" rx="10" fill="#ffffff" stroke="#d68910" stroke-width="1.5"/>
+    <text x="646" y="452" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#d68910">Tool choice or prompt conflict</text>
+    <text x="646" y="474" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">One agent struggles to choose the</text>
+    <text x="646" y="492" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">right tools, or its system prompt</text>
+    <text x="646" y="510" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">has conflicting instructions.</text>
+
+    <!-- legend -->
+    <rect x="30" y="560" width="14" height="14" rx="3" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="52" y="572" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">before</text>
+    <rect x="116" y="560" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="138" y="572" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">target design</text>
+    <rect x="238" y="560" width="14" height="14" rx="3" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="260" y="572" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">a reason to keep subagents</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">The target design from Anthropic's Applied AI team: one loop, with limits in the harness, procedure in skills and hard limits in the tools. Keep subagents if any one of the three conditions holds.</figcaption>
+</figure>

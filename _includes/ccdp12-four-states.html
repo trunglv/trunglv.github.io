@@ -1,0 +1,121 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 714" role="img" aria-labelledby="c12a-title c12a-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c12a-title">The four kinds of state a running agent has, and what keeps each one</title>
+    <desc id="c12a-desc">A banner quotes the Agent SDK docs: "Sessions persist the conversation, not the filesystem." Below it are four columns, one for each kind of state. One, the conversation, kept by the Agent SDK session transcript or the Managed Agents session event log. Two, the working files, kept by git, a mounted volume or object-store sync, file checkpoints, or the Managed Agents sandbox. Three, knowledge for later sessions, kept by memory files or memory stores. Four, business progress, such as which applications have a posted decision, kept by your own systems. Dashed red arrows run from the first three columns into a red warning strip: by default, transcripts, working-directory files and CLAUDE.md memory files live on the container's disk, and none of them survive a container restart, a scale-down or a move to a different node.</desc>
+    <defs>
+      <marker id="c12a-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="c12a-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="714" rx="14" fill="#ffffff"/>
+    <text x="30" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Four kinds of state in a running agent, and what keeps each one</text>
+
+    <!-- quoted banner -->
+    <rect x="30" y="54" width="900" height="56" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="480" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" font-style="italic" fill="#0e1b3d">"Sessions persist the conversation, not the filesystem."</text>
+    <text x="480" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">The Agent SDK docs</text>
+
+
+    <!-- column 1 -->
+    <rect x="30" y="130" width="216" height="90" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="138" cy="130" r="11" fill="#0e1b3d"/>
+    <text x="138" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+    <text x="138" y="181" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">The conversation</text>
+    <line x1="138" y1="220" x2="138" y2="246" stroke="#5b6577" stroke-width="1.8" marker-end="url(#c12a-a)"/>
+    <text x="148" y="238" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">kept by</text>
+    <rect x="30" y="250" width="216" height="280" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="44" y="273" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">WHAT KEEPS IT</text>
+    <rect x="42" y="343" width="192" height="50" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="138" y="364" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Agent SDK</text>
+    <text x="138" y="381" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">session transcript</text>
+    <text x="138" y="408" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">or</text>
+    <rect x="42" y="415" width="192" height="50" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="138" y="436" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Managed Agents</text>
+    <text x="138" y="453" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">session event log</text>
+
+    <!-- column 2 -->
+    <rect x="258" y="130" width="216" height="90" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="366" cy="130" r="11" fill="#0e1b3d"/>
+    <text x="366" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+    <text x="366" y="181" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">The working files</text>
+    <line x1="366" y1="220" x2="366" y2="246" stroke="#5b6577" stroke-width="1.8" marker-end="url(#c12a-a)"/>
+    <text x="376" y="238" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">kept by</text>
+    <rect x="258" y="250" width="216" height="280" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="272" y="273" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">WHAT KEEPS IT</text>
+    <rect x="270" y="287" width="192" height="34" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="366" y="308.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">git</text>
+    <text x="366" y="336" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">or</text>
+    <rect x="270" y="343" width="192" height="50" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="366" y="364" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">a mounted volume or</text>
+    <text x="366" y="381" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">object-store sync</text>
+    <text x="366" y="408" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">or</text>
+    <rect x="270" y="415" width="192" height="34" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="366" y="436.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">file checkpoints</text>
+    <text x="366" y="464" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">or</text>
+    <rect x="270" y="471" width="192" height="50" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="366" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">the Managed Agents</text>
+    <text x="366" y="509" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">sandbox</text>
+
+    <!-- column 3 -->
+    <rect x="486" y="130" width="216" height="90" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="594" cy="130" r="11" fill="#0e1b3d"/>
+    <text x="594" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+    <text x="594" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Knowledge for</text>
+    <text x="594" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">later sessions</text>
+    <line x1="594" y1="220" x2="594" y2="246" stroke="#5b6577" stroke-width="1.8" marker-end="url(#c12a-a)"/>
+    <text x="604" y="238" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">kept by</text>
+    <rect x="486" y="250" width="216" height="280" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="500" y="273" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">WHAT KEEPS IT</text>
+    <rect x="498" y="359" width="192" height="34" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="594" y="380.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">memory files</text>
+    <text x="594" y="408" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">or</text>
+    <rect x="498" y="415" width="192" height="34" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="594" y="436.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">memory stores</text>
+
+    <!-- column 4 -->
+    <rect x="714" y="130" width="216" height="90" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="822" cy="130" r="11" fill="#0e1b3d"/>
+    <text x="822" y="134" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
+    <text x="822" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Business progress</text>
+    <text x="822" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">such as which applications</text>
+    <text x="822" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">have a posted decision</text>
+    <line x1="822" y1="220" x2="822" y2="246" stroke="#5b6577" stroke-width="1.8" marker-end="url(#c12a-a)"/>
+    <text x="832" y="238" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">kept by</text>
+    <rect x="714" y="250" width="216" height="280" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="728" y="273" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">WHAT KEEPS IT</text>
+    <rect x="726" y="387" width="192" height="34" rx="9" fill="#ffffff" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="822" y="408.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">your own systems</text>
+
+    <!-- default location arrows -->
+    <line x1="138" y1="530" x2="138" y2="560" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c12a-r)"/>
+    <line x1="366" y1="530" x2="366" y2="560" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c12a-r)"/>
+    <line x1="594" y1="530" x2="594" y2="560" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c12a-r)"/>
+
+    <!-- warning strip -->
+    <rect x="30" y="564" width="900" height="100" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="42" y="591" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">By default, these live on the container's disk</text>
+    <rect x="42" y="608" width="192" height="38" rx="9" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="138" y="631.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">Transcripts</text>
+    <rect x="270" y="608" width="192" height="38" rx="9" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="366" y="631.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">Working-directory files</text>
+    <rect x="498" y="608" width="192" height="38" rx="9" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="594" y="631.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">CLAUDE.md memory files</text>
+    <line x1="702" y1="578" x2="702" y2="650" stroke="#c0392b" stroke-width="1" stroke-opacity="0.35"/>
+    <text x="718" y="591" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#c0392b">None of them survive</text>
+    <path d="M719,603 l8,8 M727,603 l-8,8" stroke="#c0392b" stroke-width="2" fill="none"/>
+    <text x="736" y="612" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">a container restart</text>
+    <path d="M719,621 l8,8 M727,621 l-8,8" stroke="#c0392b" stroke-width="2" fill="none"/>
+    <text x="736" y="630" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">a scale-down</text>
+    <path d="M719,639 l8,8 M727,639 l-8,8" stroke="#c0392b" stroke-width="2" fill="none"/>
+    <text x="736" y="648" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">a move to a different node</text>
+
+    <!-- legend -->
+    <rect x="30" y="682" width="14" height="14" rx="3" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <text x="52" y="694" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">a kind of state</text>
+    <rect x="170" y="682" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="192" y="694" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">what keeps it</text>
+    <rect x="302" y="682" width="14" height="14" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="324" y="694" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">on the container's disk by default</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">A running agent has four kinds of state, and each is kept by something different. By default, transcripts, CLAUDE.md memory files and working-directory files sit on the container's disk, and none of them survive a container restart, a scale-down or a move to a different node.</figcaption>
+</figure>

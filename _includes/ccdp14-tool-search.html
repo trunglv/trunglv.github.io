@@ -1,0 +1,110 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 560" role="img" aria-labelledby="c14c-title c14c-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c14c-title">How tool search keeps definitions out of the context window</title>
+    <desc id="c14c-desc">On the left, a box shows what you send on every request: every tool definition. A few are non-deferred, namely the search tool and the 3 to 5 most-used tools. The rest are marked defer_loading: true. On the right is the context window. Only the non-deferred definitions cross its edge. The deferred definitions stay outside. Inside the window, three steps follow. Claude calls the search tool. Matches come back as tool_reference blocks, up to 5 by default. The found tools are added inside the conversation. A teal note says that the next request still reads the prefix from the cache, because deferred tools are outside the system-prompt prefix and found tools are added inside the conversation. A red note says that defer_loading decides what enters the window and does not change what you send.</desc>
+    <defs>
+      <marker id="c14c-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="c14c-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="560" rx="14" fill="#ffffff"/>
+    <text x="30" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Tool search: every definition is sent, only a few enter the window</text>
+
+    <!-- left panel: what you send -->
+    <rect x="30" y="58" width="310" height="352" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="46" y="82" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">What you send on every request</text>
+    <text x="46" y="100" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">Every tool definition</text>
+
+    <text x="46" y="123" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">NON-DEFERRED</text>
+    <rect x="46" y="130" width="278" height="36" rx="9" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="60" y="152.500" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Search tool</text>
+    <rect x="46" y="174" width="278" height="48" rx="9" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="60" y="195" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Most-used tools</text>
+    <text x="60" y="212" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">keep the 3 to 5 most-used non-deferred</text>
+
+    <text x="46" y="249" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#d68910">DEFERRED</text>
+    <rect x="46" y="256" width="278" height="34" rx="9" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <rect x="46" y="298" width="278" height="34" rx="9" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <rect x="46" y="340" width="278" height="34" rx="9" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="60" y="277.500" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Tool definition</text>
+    <text x="60" y="319.500" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Tool definition</text>
+    <text x="60" y="361.500" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Tool definition</text>
+    <text x="312" y="277.500" text-anchor="end" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">defer_loading: true</text>
+    <text x="312" y="319.500" text-anchor="end" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">defer_loading: true</text>
+    <text x="312" y="361.500" text-anchor="end" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">defer_loading: true</text>
+    <text x="185" y="396" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">and every other tool that can wait</text>
+
+    <!-- right panel: the context window -->
+    <rect x="440" y="58" width="490" height="352" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <rect x="438" y="66" width="5" height="336" rx="2" fill="#0e1b3d"/>
+    <text x="456" y="82" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">The context window</text>
+    <text x="456" y="100" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">What the model reads on this request</text>
+
+    <rect x="456" y="130" width="458" height="92" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="472" y="156" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Non-deferred definitions</text>
+    <text x="472" y="178" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The search tool and the most-used tools.</text>
+    <text x="472" y="196" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Only these definitions cross the edge of the window.</text>
+
+    <text x="456" y="249" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5b6577">THEN, INSIDE THE CONVERSATION</text>
+
+    <rect x="456" y="264" width="138" height="110" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="616" y="264" width="138" height="110" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <rect x="776" y="264" width="138" height="110" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <circle cx="525" cy="264" r="10" fill="#0e1b3d"/>
+    <circle cx="685" cy="264" r="10" fill="#0e1b3d"/>
+    <circle cx="845" cy="264" r="10" fill="#139e8c"/>
+    <text x="525" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+    <text x="685" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+    <text x="845" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+
+    <text x="525" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Claude calls</text>
+    <text x="525" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">the search tool</text>
+
+    <text x="685" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Matches return as</text>
+    <text x="685" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">tool_reference</text>
+    <text x="685" y="334" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">blocks</text>
+    <text x="685" y="357" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">up to 5 by default</text>
+
+    <text x="845" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Found tools are</text>
+    <text x="845" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">added inside the</text>
+    <text x="845" y="342" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">conversation</text>
+
+    <line x1="594" y1="319" x2="613" y2="319" stroke="#5b6577" stroke-width="2" marker-end="url(#c14c-a)"/>
+    <line x1="754" y1="319" x2="773" y2="319" stroke="#5b6577" stroke-width="2" marker-end="url(#c14c-a)"/>
+
+    <!-- crossing arrows -->
+    <line x1="324" y1="148" x2="453" y2="148" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c14c-t)"/>
+    <line x1="324" y1="198" x2="453" y2="198" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c14c-t)"/>
+    <text x="389" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#139e8c">enter</text>
+
+    <!-- deferred: stopped at the edge -->
+    <line x1="324" y1="273" x2="428" y2="273" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="324" y1="315" x2="428" y2="315" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="324" y1="357" x2="428" y2="357" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="426" y="262" width="5" height="106" rx="2" fill="#d68910"/>
+    <rect x="348" y="285" width="66" height="19" rx="9.500" fill="#fff8e6"/>
+    <rect x="348" y="327" width="66" height="19" rx="9.500" fill="#fff8e6"/>
+    <text x="381" y="298.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#d68910">stay</text>
+    <text x="381" y="340.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#d68910">outside</text>
+
+    <!-- notes -->
+    <rect x="30" y="428" width="444" height="80" rx="12" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="46" y="453" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#139e8c">The next request still reads the prefix from the cache</text>
+    <text x="46" y="475" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">Deferred tools are outside the system-prompt prefix, and</text>
+    <text x="46" y="493" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">found tools are added inside the conversation.</text>
+
+    <rect x="486" y="428" width="444" height="80" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="502" y="453" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#c0392b">defer_loading does not change what you send</text>
+    <text x="502" y="475" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">It decides what enters the window. You still send</text>
+    <text x="502" y="493" font-family="Arial, sans-serif" font-size="12" fill="#0e1b3d">every definition on every request.</text>
+
+    <!-- legend -->
+    <rect x="30" y="526" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="52" y="538" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">enters the window</text>
+    <rect x="196" y="526" width="14" height="14" rx="3" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="218" y="538" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">deferred, stays outside the window</text>
+    <rect x="448" y="526" width="14" height="14" rx="3" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="470" y="538" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">what defer_loading does not do</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">You send every tool definition on every request, and defer_loading decides which of them enter the window. Claude finds the others through the search tool, and they are added inside the conversation, so the cached prefix is still read.</figcaption>
+</figure>

@@ -1,0 +1,94 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 600" role="img" aria-labelledby="c14d-title c14d-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c14d-title">What a change costs at each level of the prefix</title>
+    <desc id="c14d-desc">The prefix is drawn as three levels in order: tools, then system, then messages. Three rows show a change and what it invalidates. A change to tools, meaning any change to a definition, invalidates the entire cache: tools, system and messages. A change to system, even appending a sentence, misses the cache for the system prompt and every cached message after it. A change to tool_choice invalidates only the messages. The rule: a change at one level invalidates that level and every level after it. On models with preserved thinking, the thinking after the change fails the prefix check too.</desc>
+    <defs>
+      <marker id="c14d-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="c14d-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+      <pattern id="c14d-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect x="0" y="0" width="9" height="9" fill="#fdecea"/><rect x="0" y="0" width="3" height="9" fill="#c0392b" fill-opacity="0.55"/></pattern>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="600" rx="14" fill="#ffffff"/>
+    <text x="30" y="38" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">What a change costs: the prefix has three levels, in order</text>
+
+    <!-- prefix order -->
+    <text x="48" y="80" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Prefix order</text>
+    <text x="48" y="98" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">the start of a request</text>
+    <rect x="258" y="60" width="196" height="48" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="286" cy="84" r="12" fill="#0e1b3d"/>
+    <text x="286" y="88.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+    <text x="366" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">tools</text>
+    <line x1="458" y1="84" x2="479" y2="84" stroke="#5b6577" stroke-width="2" marker-end="url(#c14d-a)"/>
+    <rect x="482" y="60" width="196" height="48" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="510" cy="84" r="12" fill="#0e1b3d"/>
+    <text x="510" y="88.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+    <text x="594" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">system</text>
+    <line x1="682" y1="84" x2="703" y2="84" stroke="#5b6577" stroke-width="2" marker-end="url(#c14d-a)"/>
+    <rect x="706" y="60" width="196" height="48" rx="12" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+    <circle cx="734" cy="84" r="12" fill="#0e1b3d"/>
+    <text x="734" y="88.500" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+    <text x="818" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">messages</text>
+
+    <!-- Change to tools -->
+    <rect x="30" y="126" width="900" height="100" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="48" y="164" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Change to tools</text>
+    <text x="48" y="183" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">any change to a definition</text>
+    <rect x="258" y="142" width="196" height="46" rx="10" fill="url(#c14d-hatch)" stroke="#c0392b" stroke-width="2"/>
+    <rect x="274" y="153" width="164" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="356" y="169.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">tools: invalidated</text>
+    <rect x="482" y="142" width="196" height="46" rx="10" fill="url(#c14d-hatch)" stroke="#c0392b" stroke-width="2"/>
+    <rect x="498" y="153" width="164" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="580" y="169.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">system: invalidated</text>
+    <rect x="706" y="142" width="196" height="46" rx="10" fill="url(#c14d-hatch)" stroke="#c0392b" stroke-width="2"/>
+    <rect x="722" y="153" width="164" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="804" y="169.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">messages: invalidated</text>
+    <text x="258" y="210" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">The entire cache is invalidated.</text>
+
+    <!-- Change to system -->
+    <rect x="30" y="238" width="900" height="100" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="48" y="276" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Change to system</text>
+    <text x="48" y="295" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">any change, even appending</text>
+    <text x="48" y="312" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">a sentence</text>
+    <rect x="258" y="254" width="196" height="46" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="356" y="281.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">tools: not invalidated</text>
+    <rect x="482" y="254" width="196" height="46" rx="10" fill="url(#c14d-hatch)" stroke="#c0392b" stroke-width="2"/>
+    <rect x="498" y="265" width="164" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="580" y="281.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">system: invalidated</text>
+    <rect x="706" y="254" width="196" height="46" rx="10" fill="url(#c14d-hatch)" stroke="#c0392b" stroke-width="2"/>
+    <rect x="722" y="265" width="164" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="804" y="281.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">messages: invalidated</text>
+    <text x="258" y="322" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Misses the cache for the system prompt and every cached message after it.</text>
+
+    <!-- Change to tool_choice -->
+    <rect x="30" y="350" width="900" height="100" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+    <text x="48" y="396" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Change to tool_choice</text>
+    <rect x="258" y="366" width="196" height="46" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="356" y="393.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">tools: not invalidated</text>
+    <rect x="482" y="366" width="196" height="46" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="580" y="393.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#139e8c">system: not invalidated</text>
+    <rect x="706" y="366" width="196" height="46" rx="10" fill="url(#c14d-hatch)" stroke="#c0392b" stroke-width="2"/>
+    <rect x="722" y="377" width="164" height="24" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="804" y="393.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c0392b">messages: invalidated</text>
+    <text x="258" y="434" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Only the messages are invalidated.</text>
+
+    <!-- rule and side note -->
+    <rect x="30" y="464" width="444" height="84" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="48" y="492" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">A change at one level invalidates that level</text>
+    <text x="48" y="511" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">and every level after it.</text>
+    <text x="48" y="534" font-family="Arial, sans-serif" font-size="12" fill="#c0392b">change</text>
+    <line x1="94" y1="530" x2="250" y2="530" stroke="#c0392b" stroke-width="2" marker-end="url(#c14d-r)"/>
+    <text x="260" y="534" font-family="Arial, sans-serif" font-size="12" fill="#c0392b">every level after it</text>
+
+    <rect x="486" y="464" width="444" height="84" rx="12" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="504" y="492" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">On models with preserved thinking</text>
+    <text x="504" y="514" font-family="Arial, sans-serif" font-size="12.5" fill="#0e1b3d">The thinking after the change fails the prefix check too.</text>
+    <text x="504" y="534" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">A change makes the thinking after it invalid.</text>
+
+    <!-- legend -->
+    <rect x="30" y="566" width="26" height="14" rx="4" fill="url(#c14d-hatch)" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="64" y="578" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">invalidated by the change</text>
+    <rect x="240" y="566" width="26" height="14" rx="4" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="274" y="578" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">not invalidated by the change</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">The prefix runs tools, system, messages. A change at one level invalidates that level and every level after it, so a change to tools invalidates the entire cache and a change to tool_choice invalidates only the messages.</figcaption>
+</figure>

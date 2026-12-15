@@ -1,0 +1,98 @@
+<figure class="rag-figure">
+  <svg viewBox="0 0 960 496" role="img" aria-labelledby="c12f-title c12f-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+    <title id="c12f-title">The multisession pattern: the first session and each later one</title>
+    <desc id="c12f-desc">On the left, the first session sets up four artefacts: a progress log, a feature list in JSON, an init.sh script and a first git commit. Between sessions there is a gap labelled "between sessions, the files remain", and the four artefacts carry across it. On the right, each later session follows four numbered steps in a cycle. Step 1 reads the git log and the progress log. Step 2 runs a basic end-to-end test. Step 3 works on one feature, and marks it complete only after end-to-end verification. Step 4 updates the progress log, and the next session starts again at step 1. A note explains why the feature list is in JSON: the model is less likely to inappropriately change or overwrite JSON than Markdown.</desc>
+    <defs>
+      <marker id="c12f-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+      <marker id="c12f-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+      <marker id="c12f-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+    </defs>
+
+    <rect x="0" y="0" width="960" height="496" rx="14" fill="#ffffff"/>
+    <text x="30" y="36" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">The multisession pattern: the first session and each later one</text>
+
+    <!-- left panel: first session -->
+    <rect x="30" y="58" width="250" height="312" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="46" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">The first session sets up</text>
+
+    <rect x="46" y="100" width="218" height="56" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="62" y="133" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">A progress log</text>
+
+    <rect x="46" y="166" width="218" height="56" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="62" y="190" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">A feature list in JSON</text>
+    <text x="62" y="208" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">see the note below</text>
+
+    <rect x="46" y="232" width="218" height="56" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="62" y="265" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">An init.sh script</text>
+
+    <rect x="46" y="298" width="218" height="56" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="62" y="331" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">A first git commit</text>
+
+    <!-- gap between sessions -->
+    <line x1="360" y1="102" x2="360" y2="370" stroke="#d68910" stroke-width="2" stroke-dasharray="6 5"/>
+    <rect x="292" y="58" width="136" height="44" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+    <text x="360" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">between sessions</text>
+    <text x="360" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e1b3d">the files remain</text>
+
+    <line x1="264" y1="128" x2="436" y2="128" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c12f-t)"/>
+    <line x1="264" y1="194" x2="436" y2="194" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c12f-t)"/>
+    <line x1="264" y1="260" x2="436" y2="260" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c12f-t)"/>
+    <line x1="264" y1="326" x2="436" y2="326" stroke="#139e8c" stroke-width="2.5" marker-end="url(#c12f-t)"/>
+
+    <!-- right panel: each later session -->
+    <rect x="440" y="58" width="490" height="312" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <text x="456" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">Each later session</text>
+
+    <!-- step 1 -->
+    <rect x="456" y="106" width="206" height="100" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="559" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Reads the git log and</text>
+    <text x="559" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">the progress log</text>
+
+    <!-- step 2 -->
+    <rect x="708" y="106" width="206" height="100" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <text x="811" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Runs a basic</text>
+    <text x="811" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">end-to-end test</text>
+
+    <!-- step 3 -->
+    <rect x="708" y="254" width="206" height="100" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="1.5"/>
+    <text x="811" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Works on one feature</text>
+    <text x="811" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">Marks it complete only</text>
+    <text x="811" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">after end-to-end</text>
+    <text x="811" y="338" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">verification</text>
+
+    <!-- step 4 -->
+    <rect x="456" y="254" width="206" height="100" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+    <text x="559" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Updates the</text>
+    <text x="559" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">progress log</text>
+
+    <!-- number badges -->
+    <circle cx="559" cy="106" r="11" fill="#139e8c"/>
+    <circle cx="811" cy="106" r="11" fill="#0e1b3d"/>
+    <circle cx="811" cy="254" r="11" fill="#0e1b3d"/>
+    <circle cx="559" cy="254" r="11" fill="#139e8c"/>
+    <text x="559" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+    <text x="811" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+    <text x="811" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+    <text x="559" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
+
+    <!-- cycle arrows -->
+    <line x1="662" y1="156" x2="704" y2="156" stroke="#5b6577" stroke-width="2" marker-end="url(#c12f-a)"/>
+    <line x1="860" y1="206" x2="860" y2="250" stroke="#5b6577" stroke-width="2" marker-end="url(#c12f-a)"/>
+    <line x1="708" y1="304" x2="666" y2="304" stroke="#5b6577" stroke-width="2" marker-end="url(#c12f-a)"/>
+    <line x1="510" y1="254" x2="510" y2="210" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c12f-y)"/>
+    <text x="522" y="236" font-family="Arial, sans-serif" font-size="11.5" fill="#d68910">next session</text>
+
+    <!-- note -->
+    <rect x="30" y="388" width="900" height="56" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+    <rect x="46" y="402" width="4" height="28" fill="#139e8c"/>
+    <text x="60" y="412" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Why JSON for the feature list</text>
+    <text x="60" y="431" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The model is less likely to inappropriately change or overwrite JSON than Markdown.</text>
+
+    <!-- legend -->
+    <rect x="30" y="462" width="14" height="14" rx="3" fill="#e8f7f4" stroke="#139e8c" stroke-width="1.5"/>
+    <text x="52" y="474" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">files that remain, and the steps that name them</text>
+    <rect x="326" y="462" width="14" height="14" rx="3" fill="#fff8e6" stroke="#d68910" stroke-width="1.5"/>
+    <text x="348" y="474" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">the gap between sessions</text>
+  </svg>
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">The first session sets up four artefacts, and they carry across the gap between sessions. Each later session reads the git log and the progress log first, and updates the progress log last.</figcaption>
+</figure>

@@ -1,0 +1,212 @@
+<div class="ccdp13-quiz" id="ccdp13-quiz">
+  <style>
+    .ccdp13-quiz { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-card-bg); padding: 22px; margin: 28px 0; }
+    .ccdp13-quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ccdp13-quiz-title { font-weight: 700; color: var(--color-text); }
+    .ccdp13-quiz-progress { font-size: 0.85rem; color: var(--color-text-muted); }
+    .ccdp13-q h4 { margin: 0 0 12px; font-size: 1rem; color: var(--color-text); }
+    .ccdp13-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.95rem; padding: 10px 14px; margin: 8px 0; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); color: var(--color-text); cursor: pointer; }
+    .ccdp13-opt:hover:not(:disabled) { border-color: var(--color-accent); }
+    .ccdp13-opt:disabled { cursor: default; }
+    .ccdp13-opt.right { border-color: #139e8c; background: rgba(19, 158, 140, 0.12); }
+    .ccdp13-opt.wrong { border-color: #c0392b; background: rgba(192, 57, 43, 0.10); }
+    .ccdp13-why { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 0.92rem; color: var(--color-text); }
+    .ccdp13-why.on { display: block; }
+    .ccdp13-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; }
+    .ccdp13-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-card-bg); color: var(--color-text); cursor: pointer; }
+    .ccdp13-btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-contrast); }
+    .ccdp13-btn:disabled { opacity: 0.4; cursor: default; }
+    .ccdp13-score { display: none; }
+    .ccdp13-score.on { display: block; }
+    .ccdp13-score strong { font-size: 1.2rem; color: var(--color-accent); }
+  </style>
+
+  <div class="ccdp13-quiz-head">
+    <span class="ccdp13-quiz-title">Exam drill: architecture selection at scale (CCDV-P 1.3)</span>
+    <span class="ccdp13-quiz-progress" id="ccdp13-progress"></span>
+  </div>
+
+  <div class="ccdp13-q" id="ccdp13-question">
+    <h4 id="ccdp13-text"></h4>
+    <div id="ccdp13-options"></div>
+    <div class="ccdp13-why" id="ccdp13-why"></div>
+  </div>
+
+  <div class="ccdp13-score" id="ccdp13-score">
+    <p>You scored <strong id="ccdp13-total"></strong> out of <span id="ccdp13-of"></span>.</p>
+    <p id="ccdp13-comment"></p>
+  </div>
+
+  <div class="ccdp13-nav">
+    <button type="button" class="ccdp13-btn" id="ccdp13-prev" disabled>Previous</button>
+    <button type="button" class="ccdp13-btn primary" id="ccdp13-next" disabled>Next</button>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.getElementById('ccdp13-quiz');
+      if (!root) return;
+
+      // [question, [option A, option B, option C, option D], index of the correct option, explanation]
+      // Scenario details (teams, scores, shares of traffic, costs) are invented examples. None of them is a threshold.
+      var Q = [
+        ["Example: a team moves its support agent from a hand-written loop on a client SDK to the Agent SDK. The model stays the same. The old harness passed 41 of 50 tasks on the team's end-to-end eval. The team plans to judge the new harness on a fresh set of tasks. What should the team do?",
+          ["Skip the new run, because the model did not change and so the old score still describes the system.",
+           "Run the same tasks on the new harness and compare, because an eval of an agent measures the harness and the model together.",
+           "Judge the new harness on the fresh set, because new tasks give a cleaner picture than old ones.",
+           "Compare the two harnesses on latency only, because quality belongs to the model."], 1,
+          "When you evaluate an agent, you evaluate the harness and the model together, so a change of harness changes the thing that you measure. So the team runs the same tasks before and after. The tempting option treats the score as a property of the model alone."],
+        ["Example: a dashboard for an invoice path sums the Agent SDK's total_cost_usd field and divides by every run that started, including the runs that failed. Finance wants to use the result to decide whether the path pays for itself. What should the team do?",
+          ["Keep the SDK figure and remove the cost of the failed runs, so that failures do not distort the number.",
+           "Keep the dashboard as it is, because the SDK field is the authoritative record of what each run cost.",
+           "Take billed history from the Usage and Cost API, or from the Usage and Cost Analytics API for a new integration, and divide by the tasks that completed, with the failed runs still in the cost.",
+           "Use the SDK figure to bill each end user for the runs they triggered."], 2,
+          "Cost for a path is its billed cost divided by the tasks that completed, so failed runs stay in the cost and out of the count. The SDK's cost fields are client-side estimates that can drift from the bill, for example when prices change. The docs say to use them for development insight and approximate budgeting, and not to bill end users or trigger financial decisions from them."],
+        ["Example: a customer-facing booking agent passes 75% of single trials on its eval. A product manager wants to report it as reliable. Customers expect the same behaviour every time. What should the team report?",
+          ["pass^k, the probability that all k trials of a task succeed. At this rate, three trials all pass about 42% of the time.",
+           "That the agent is reliable, because three out of four single trials pass.",
+           "The best trial for each task, because it shows what the agent can do.",
+           "The p50 latency, because for a customer reliability means a fast answer."], 0,
+          "pass^k is the probability that all k trials of a task succeed, and Anthropic says it matters for customer-facing agents where users expect reliable behaviour every time. A single-trial rate hides this: at 75% per trial, three trials all pass about 42% of the time. The trap is to call the agent reliable from the single-trial figure."],
+        ["Example: a stakeholder reads two of Anthropic's figures. One says that multi-agent systems use about 15 times the tokens. The other says that multi-agent implementations use 3 to 10 times the tokens. She says that the figures contradict each other. What is the correct reading?",
+          ["Multiply them, so a multi-agent system uses 45 to 150 times the tokens of one agent.",
+           "The larger figure is out of date, and the smaller one replaced it.",
+           "Both figures use a single agent as the baseline, so the team can take the average.",
+           "Each figure has its own baseline. About 15 times is against chat, and 3 to 10 times is against a single agent on the same task."], 3,
+          "The figures do not conflict, because each has its own baseline. In Anthropic's data, agents typically use about 4 times the tokens of chat and multi-agent systems about 15 times, while in its testing a multi-agent implementation typically uses 3 to 10 times the tokens of a single agent on the same task. Anthropic adds that a multi-agent system needs tasks whose value is high enough to pay for the extra performance."],
+        ["Example: one request handles refunds, address changes and complaints. Each prompt fix for refunds makes the complaint replies worse, and each fix for complaints makes the refund replies worse. This has happened in four releases. What should the team try?",
+          ["Hand the path to an agent, because a request that keeps trading one fix for another needs more freedom.",
+           "Keep tuning the single request until one prompt serves all three kinds.",
+           "A workflow, because a fix for one kind of request that makes another kind worse is the sign that a single request is not enough.",
+           "Split the request across three subagents, because that design looks more advanced."], 2,
+          "The Academy gives one sign that a single request is not enough: a fix for one kind of request makes another kind worse. When that keeps happening, it says to try a workflow, so the sign points towards code. The tempting option reads the same sign as a reason to give the path to the model."],
+        ["Example: traces of an agent that serves three kinds of request show that address changes take the same four steps on nearly every input. The other two kinds vary from run to run. What should the team do?",
+          ["Move the address-change path into a workflow, and leave the other two paths with the agent.",
+           "Move all three paths into code, so that the system has one architecture.",
+           "Leave everything in the agent, because the address changes complete.",
+           "Give address changes their own subagent, so that the design has one more specialist."], 0,
+          "A path that takes the same steps on most inputs, read from traces, is a path to move towards code. This is the course's reading of the Academy's rule to move to a workflow when you can list the steps. Left in the agent, that path pays for flexibility it does not use, and the decision is made for each path, so the paths that vary stay with the agent."],
+        ["Example: a coded workflow audits repositories. It has to work for every edge case, so its steps are generic, and the largest audits no longer fit in one context window. An engineer proposes what the Claude Code docs call a workflow. What is being proposed, and is it worth its extra tokens here?",
+          ["The same coded steps that the team already has, so nothing would change.",
+           "An agent in which Claude holds the plan turn by turn, with no script.",
+           "A skill that tells Claude the audit steps, which enforces their order.",
+           "A script that Claude writes for the task, which holds the loop, the branching and the intermediate results. It is worth the tokens when a task outgrows one context window."], 3,
+          "In the Claude Code docs, a workflow is the script that Claude writes, which the course calls a dynamic workflow, so the word does not mean the team's coded steps here. Those docs say the difference between the designs is who holds the plan. A dynamic workflow is worth its extra tokens when a task outgrows one context window, when verification has to be enforced by structure, or when the orchestration is worth keeping, and a skill only advises the model."],
+        ["Example: an end-to-end eval is in place. Traces show that a large share of production traffic, 58% in this example, is the conflicts specialist followed by the deadlines specialist, and both touch the same case data. A third subagent runs several searches in parallel, each in a new context window that is discarded afterwards. What should the team do?",
+          ["Fold all three into the main agent in one change, because a single agent with skills always scores better.",
+           "Treat the conflicts and deadlines pair as a candidate to merge, and keep the parallel search subagent.",
+           "Keep all three as they are, because each request reaches the right specialist.",
+           "Add a coordinator subagent between the two specialists."], 1,
+          "Specialists that are often called together and touch the same data are a tightly coupled pair and a candidate to merge. Tasks that must run in parallel, each in a new context window that you discard afterwards, are one of the three reasons to keep subagents. A single agent with skills frequently outperformed the other designs in Anthropic's deployments, which is not the same as always, so every change still goes through the eval."],
+        ["Example: a legal assistant uses a router and six specialist subagents. Routing accuracy is 97%, yet questions that need two specialists often fail. There is no end-to-end eval. The team wants to move towards one agent loop. What should it do first?",
+          ["Replace the router and all six specialists with one agent loop in a single release.",
+           "Keep the design, because routing accuracy is high.",
+           "Build a small end-to-end eval, with a task for every chain of agents that runs together in production and a task for every rule the agent must not break.",
+           "Rework the router's prompt until it finds the right single route for the two-specialist questions."], 2,
+          "The staged migration starts with a small end-to-end eval before the first merge, and even 10 golden examples are enough to start. The team then reduces the subagents by merging, calling one as a tool or folding, one subagent at a time, which a single-release replacement skips. Routing accuracy measures the router, and a question that needs two specialists has no right single route, so the split is the fault."],
+        ["Example: a team tests a single agent loop against its router design. The pass rate per run on the end-to-end eval rises from 10 of 12 to 11 of 12. One task that passed before now fails in one run of two. What should the team do?",
+          ["Hold the approval. List which tasks flipped and run each task more than once, because the total hid a break.",
+           "Approve the change, because the total eval score went up.",
+           "Treat the failure as noise, because the task passed in its other run.",
+           "Run each task once from now on, so that the runs stop disagreeing."], 0,
+          "A total can rise while a task that passed before now fails, so the team reads which tasks flipped as well as the final score. Each task runs more than once, because one fold broke a passing process in only one run of two. The trap is to approve the change on the total alone."],
+        ["Example: a harness was built for an older model, with context resets and an evaluator on every step. The team moves to a new model, and the eval score holds. What should the team do with the harness?",
+          ["Keep every component, because the score did not drop.",
+           "Remove all the components in one change and start again from a bare loop.",
+           "Keep the evaluator for good, because an evaluator is a fixed part of a sound harness.",
+           "Remove one component at a time and review the effect, and add pieces for what the new model can now do."], 3,
+          "Every harness component encodes an assumption about what the model cannot do on its own, and those assumptions go stale as models improve, so keeping everything keeps dead weight. A radical cut could not match the original's performance and made it hard to tell which pieces mattered, which is why the removal goes one component at a time. An evaluator is not a fixed yes-or-no decision: it is worth its cost when the task is beyond what the current model does reliably on its own."],
+        ["Example: a team must choose a harness for long-running, asynchronous claims work. Its contract requires Zero Data Retention. An engineer proposes Claude Managed Agents with a self-hosted sandbox, and notes that it scored best in a trial. What should the team decide?",
+          ["Accept it, because a self-hosted sandbox keeps execution on the team's side and so meets the requirement.",
+           "Reject that setup. A self-hosted sandbox alone does not count. The exception is the self-hosted Managed Agents service, where you store the data, under Legacy ZDR.",
+           "Accept it, because the best eval score outweighs a retention requirement.",
+           "Accept it, because Managed Agents is best for long-running tasks and asynchronous work."], 1,
+          "A hard requirement is a condition that the harness must meet, whatever it costs or scores, so it is checked first. Managed Agents is not currently eligible for Zero Data Retention or HIPAA BAA coverage, and the ZDR exception is the self-hosted Managed Agents service under Legacy ZDR. In the course's reading, the docs list self-hosted execution and the self-hosted service as two options and give the exception for the service, so a self-hosted sandbox does not make the setup eligible."],
+        ["Example: a team builds on the API directly. A lead proposes a framework with a multi-agent graph as the team standard, because the design looks more advanced. In a trial, the traces did not show what each step sent and received. What should the team do?",
+          ["Hold the decision until the framework passes the team's checks, starting with traces that show what each step sent and received.",
+           "Adopt it and add subagents to fill the graph, because a more advanced design is the aim.",
+           "Adopt it on its feature list, because the team does not need to understand the underlying code.",
+           "Adopt it, because hidden prompts and responses matter only during development."], 0,
+          "Anthropic's aim is the right system for your needs, so a design that looks more advanced is not a reason to add a framework or subagents. Frameworks often add layers of abstraction that can hide prompts and responses, which makes production failures harder to debug, and wrong assumptions about the underlying code are a common source of customer error. In the course's reading, a team checks five things first: traces for each step, cost and tokens for each run, tool schemas the team writes itself, guardrails in the team's own code, and a design that moves easily to the next model."],
+        ["Example: an audit finds dozens of overlapping subagents with no owner. Each product team has added its own sentence to the system prompt, and some of the rules now conflict. One rule must always hold: a person approves every refund. What standard should the team adopt?",
+          ["Let each product team keep shipping its own subagent and adding its own sentence to the system prompt, because each team knows its domain.",
+           "Put the refund rule in a skill, because skills are for how a team does its work.",
+           "One central team owns the system prompt and end-to-end quality, each skill and tool has a named owner and its own eval, and the refund rule sits behind something deterministic, such as a hook that blocks the action.",
+           "Copy the cookbook's pattern notebooks into production and treat them as the standard."], 2,
+          "Without standards, subagents overlap with no owner and every team adds a sentence to the system prompt, so rules conflict. The answer is one central team that owns end-to-end quality and the system prompt and checks every new tool and eval, while other teams own skills and tools with a named owner and an eval for each. A skill only advises the model, so a policy that must always hold needs something deterministic behind it."]
+      ];
+
+      var total = Q.length;
+      var current = 0;
+      var score = 0;
+      var answered = [];
+      var text = document.getElementById('ccdp13-text');
+      var opts = document.getElementById('ccdp13-options');
+      var why = document.getElementById('ccdp13-why');
+      var progress = document.getElementById('ccdp13-progress');
+      var prev = document.getElementById('ccdp13-prev');
+      var next = document.getElementById('ccdp13-next');
+      var scoreBox = document.getElementById('ccdp13-score');
+      document.getElementById('ccdp13-of').textContent = total;
+
+      function render() {
+        var item = Q[current];
+        text.textContent = (current + 1) + '. ' + item[0];
+        opts.innerHTML = '';
+        item[1].forEach(function (label, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ccdp13-opt';
+          b.textContent = label;
+          b.addEventListener('click', function () { choose(i); });
+          if (answered[current] !== undefined) {
+            b.disabled = true;
+            if (i === item[2]) b.classList.add('right');
+            if (i === answered[current] && i !== item[2]) b.classList.add('wrong');
+          }
+          opts.appendChild(b);
+        });
+        if (answered[current] !== undefined) {
+          why.textContent = item[3];
+          why.classList.add('on');
+        } else {
+          why.textContent = '';
+          why.classList.remove('on');
+        }
+        progress.textContent = (current + 1) + ' / ' + total;
+        prev.disabled = current === 0;
+        next.disabled = answered[current] === undefined;
+        next.textContent = current === total - 1 ? 'See score' : 'Next';
+      }
+
+      function choose(i) {
+        if (answered[current] !== undefined) return;
+        answered[current] = i;
+        if (i === Q[current][2]) score++;
+        render();
+      }
+
+      function finish() {
+        scoreBox.classList.add('on');
+        document.getElementById('ccdp13-total').textContent = score;
+        var msg = score >= 12 ? 'Excellent. You can read the evidence and name the next step for the team.'
+          : score >= 9 ? 'Solid. Re-read the explanations for the questions you missed.'
+          : 'Worth a second read of the sections on evidence, the staged migration and harness selection, then try again.';
+        document.getElementById('ccdp13-comment').textContent = msg;
+        document.getElementById('ccdp13-question').style.display = 'none';
+        document.querySelector('.ccdp13-nav').style.display = 'none';
+        document.querySelector('.ccdp13-quiz-progress').textContent = 'Done';
+      }
+
+      prev.addEventListener('click', function () {
+        if (current > 0) { current--; render(); }
+      });
+      next.addEventListener('click', function () {
+        if (current < total - 1) { current++; render(); }
+        else { finish(); }
+      });
+
+      render();
+    })();
+  </script>
+</div>
