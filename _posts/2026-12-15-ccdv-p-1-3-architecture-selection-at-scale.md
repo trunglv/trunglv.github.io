@@ -18,6 +18,8 @@ Three honest notes before we start. These are study notes built from course mate
 
 Throughout, you will meet boxes titled "From the incident channel". Each one is an illustrative production case, with a few numbers or a short description of a trace. Each asks the same question: what should the team do? Answer in your head before you read mine. The numbers in those boxes are examples, never thresholds. The sources give no score, cost or share of traces at which a team must change its architecture.
 
+{% include youtube.html id="XXkMimfpCWg" title="CCDV-P 1.3 - Architecture Selection at Scale: the Lesson, 8 Cases and the Exam Traps" %}
+
 {% include toc.html %}
 
 ## At a glance
