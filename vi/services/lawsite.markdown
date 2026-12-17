@@ -1,11 +1,11 @@
 ---
 layout: landing
-title: "Lawsite: Thư ký AI cho luật sư"
+title: "Lawsuite: Thư ký AI cho luật sư"
 permalink: /vi/services/lawsite/
 lang: vi
 extra_css: /assets/css/lawsite.css
 image: /assets/images/lawsite/og.png
-description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu điều luật có dẫn nguồn, soạn đơn và văn bản pháp lý, cài đặt tại văn phòng, kho luật nội bộ không công khai, kết nối Ollama, Claude và ChatGPT."
+description: "Lawsuite là thư ký AI cho luật sư Việt Nam: tra cứu điều luật có dẫn nguồn, soạn đơn và văn bản pháp lý, cài đặt tại văn phòng, kho luật nội bộ không công khai, kết nối Ollama, Claude và ChatGPT."
 ---
 <div class="ls">
 
@@ -13,7 +13,7 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
   <div class="ls-wrap ls-hero-grid">
     <div>
       <div class="ls-brand">
-        <img src="{{ '/assets/images/lawsite/lawsite-mark.svg' | relative_url }}" alt="Logo Lawsite">
+        <img src="{{ '/assets/images/lawsite/lawsite-mark.svg' | relative_url }}" alt="Logo Lawsuite">
         <span>Law<b>site</b></span>
       </div>
       <h1>Thư ký AI cho <em>luật sư</em></h1>
@@ -28,7 +28,7 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
       </div>
     </div>
     <div class="ls-shot">
-      <img src="{{ '/assets/images/lawsite/desktop.png' | relative_url }}" alt="Giao diện Lawsite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn">
+      <img src="{{ '/assets/images/lawsite/desktop.png' | relative_url }}" alt="Giao diện Lawsuite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn">
     </div>
   </div>
 </section>
@@ -76,8 +76,8 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
 <section style="background: var(--color-bg-subtle);">
   <div class="ls-wrap">
     <span class="ls-eyebrow">Cách hoạt động</span>
-    <h2 class="ls-h2">Lawsite tìm luật, mô hình AI viết câu trả lời</h2>
-    <p class="ls-lead">Mô hình AI chỉ được dùng các điều luật Lawsite tìm được, và câu trả lời luôn dẫn về văn bản gốc.</p>
+    <h2 class="ls-h2">Lawsuite tìm luật, mô hình AI viết câu trả lời</h2>
+    <p class="ls-lead">Mô hình AI chỉ được dùng các điều luật Lawsuite tìm được, và câu trả lời luôn dẫn về văn bản gốc.</p>
     <div class="ls-diagram">
       {% include lawsite-diagram.html %}
     </div>
@@ -91,11 +91,11 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
     <p class="ls-lead">Hướng dẫn từng bước, giấy tờ cần chuẩn bị, tạo mẫu văn bản và các điều luật liên quan kèm liên kết nguồn.</p>
     <div class="ls-shots">
       <figure>
-        <img src="{{ '/assets/images/lawsite/desktop.png' | relative_url }}" alt="Giao diện Lawsite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn" loading="lazy">
+        <img src="{{ '/assets/images/lawsite/desktop.png' | relative_url }}" alt="Giao diện Lawsuite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn" loading="lazy">
         <figcaption>Ví dụ minh họa: các bước thực hiện, giấy tờ cần chuẩn bị và điều luật liên quan.</figcaption>
       </figure>
       <figure>
-        <img src="{{ '/assets/images/lawsite/drafting.png' | relative_url }}" alt="Màn hình Tạo đơn và văn bản pháp lý của Lawsite Desktop: chọn mẫu phổ biến, nhập thông tin, xem trước văn bản và xuất Word hoặc PDF" loading="lazy">
+        <img src="{{ '/assets/images/lawsite/drafting.png' | relative_url }}" alt="Màn hình Tạo đơn và văn bản pháp lý của Lawsuite Desktop: chọn mẫu phổ biến, nhập thông tin, xem trước văn bản và xuất Word hoặc PDF" loading="lazy">
         <figcaption>Ví dụ minh họa: soạn đơn từ mẫu phổ biến, xem trước và xuất Word hoặc PDF.</figcaption>
       </figure>
     </div>
@@ -106,7 +106,7 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
   <div class="ls-wrap">
     <span class="ls-eyebrow">Bắt đầu</span>
     <h2 class="ls-h2">Triển khai theo nhu cầu của văn phòng</h2>
-    <p class="ls-lead">Lawsite được thiết lập theo yêu cầu từng văn phòng. Khi bạn cần, chúng tôi làm được ngay.</p>
+    <p class="ls-lead">Lawsuite được thiết lập theo yêu cầu từng văn phòng. Khi bạn cần, chúng tôi làm được ngay.</p>
     <div class="ls-steps">
       <div class="ls-step"><h3>Trao đổi nhu cầu</h3><p>Lĩnh vực pháp lý, số người dùng, mô hình AI muốn dùng.</p></div>
       <div class="ls-step"><h3>Cài đặt và dựng kho luật</h3><p>Cài tại văn phòng, dựng kho theo phạm vi đã chọn, kết nối mô hình AI.</p></div>
@@ -135,7 +135,7 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
     <div class="ls-notice">
       <strong>Lưu ý</strong>
       <ul>
-        <li>Lawsite không phải tư vấn pháp lý. Luật sư cần kiểm chứng điều luật gốc trước khi sử dụng.</li>
+        <li>Lawsuite không phải tư vấn pháp lý. Luật sư cần kiểm chứng điều luật gốc trước khi sử dụng.</li>
         <li>Thông tin về hiệu lực của văn bản có thể chưa đầy đủ, cần xác nhận ở nguồn chính thức.</li>
         <li>Với Claude hoặc ChatGPT, câu hỏi và điều luật trích dẫn được gửi đến nhà cung cấp mô hình. Với vụ việc mật, nên dùng mô hình chạy tại máy.</li>
         <li>Nguồn dữ liệu có thể thuộc quyền của đơn vị vận hành trang, nên cần dùng đúng mục đích và tuân thủ điều khoản của nguồn.</li>
@@ -147,7 +147,7 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
 <section style="padding-top:0;">
   <div class="ls-wrap">
     <div class="ls-band">
-      <h2>Dùng thử Lawsite cho văn phòng của bạn</h2>
+      <h2>Dùng thử Lawsuite cho văn phòng của bạn</h2>
       <p>Trao đổi nhu cầu, chúng tôi thiết lập để bạn dùng thử.</p>
       <div class="ls-cta">
         <a class="ls-btn ls-btn-primary" href="tel:0706004222">Gọi Trung: 0706004222</a>

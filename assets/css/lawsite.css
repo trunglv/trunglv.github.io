@@ -1,4 +1,4 @@
-/* Lawsite landing page. Uses the site's colour variables so dark mode follows. */
+/* Lawsuite landing page. Uses the site's colour variables so dark mode follows. */
 .ls { --ls-teal: var(--color-accent); --ls-navy: #0e1b3d; }
 .ls-wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 .ls section { padding: 56px 0; }
