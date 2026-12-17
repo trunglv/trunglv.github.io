@@ -122,6 +122,7 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
     <div class="ls-cost">
       <div class="ls-card"><span class="ls-tag">Một lần</span><h3>Cài đặt ban đầu</h3><p>Cài đặt, dựng kho luật theo lĩnh vực, kết nối mô hình AI và hướng dẫn nhóm sử dụng.</p></div>
       <div class="ls-card"><span class="ls-tag">Hàng tháng</span><h3>Duy trì</h3><p>Cập nhật dữ liệu định kỳ, hỗ trợ và sửa lỗi.</p></div>
+      <div class="ls-card"><span class="ls-tag">Tùy cách triển khai</span><h3>Máy chủ</h3><p>Chạy trên máy hoặc máy chủ của văn phòng, trên máy chủ ảo (VPS) trong nước hoặc quốc tế, hoặc trên nền tảng đám mây như Fly.io. Chi phí tùy phương án bạn chọn.</p></div>
       <div class="ls-card"><span class="ls-tag">Văn phòng tự trả</span><h3>Mô hình AI</h3><p>Claude hoặc ChatGPT dùng tài khoản của văn phòng, trả theo mức sử dụng. Ollama chạy tại máy không tính phí theo lượt nhưng cần máy đủ mạnh.</p></div>
     </div>
     <p class="ls-note">Liên hệ để nhận báo giá theo nhu cầu của văn phòng.</p>

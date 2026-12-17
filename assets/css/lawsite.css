@@ -54,7 +54,7 @@
 .ls-step p { margin: 0; color: var(--color-text-muted); font-size: .95rem; }
 
 /* Cost */
-.ls-cost { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.ls-cost { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
 .ls-cost .ls-card { border-top: 4px solid var(--ls-teal); }
 .ls-cost .ls-tag { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ls-teal); }
 .ls-note { margin-top: 18px; color: var(--color-text-muted); font-size: .95rem; }
