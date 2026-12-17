@@ -35,6 +35,16 @@ Lawsite hỗ trợ luật sư, không thay luật sư.
 
 Lawsite được triển khai theo yêu cầu của từng văn phòng: lĩnh vực pháp lý, số người dùng, mô hình AI muốn dùng và cách bố trí dữ liệu. Khi bạn cần, chúng tôi có thể thiết lập nhanh để dùng thử.
 
+## Chi phí
+
+Chi phí gồm các phần sau, tùy quy mô và nhu cầu của từng văn phòng:
+
+- **Cài đặt ban đầu (một lần):** cài đặt, dựng kho luật theo lĩnh vực cần dùng, kết nối mô hình AI và hướng dẫn nhóm sử dụng.
+- **Duy trì (hàng tháng):** cập nhật dữ liệu định kỳ, hỗ trợ và sửa lỗi.
+- **Chi phí mô hình AI:** do văn phòng tự chi trả. Với Claude hoặc ChatGPT, văn phòng dùng tài khoản của mình và trả cho nhà cung cấp theo mức sử dụng. Với mô hình chạy tại máy qua Ollama, không tính phí theo lượt dùng nhưng cần máy đủ mạnh.
+
+Có thể dùng thử trước khi quyết định. Hãy liên hệ để nhận báo giá theo nhu cầu của văn phòng.
+
 ## Lưu ý
 
 - Lawsite không phải tư vấn pháp lý. Luật sư cần kiểm chứng điều luật gốc trước khi sử dụng.
