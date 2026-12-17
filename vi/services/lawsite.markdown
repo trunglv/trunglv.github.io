@@ -26,26 +26,8 @@ description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
         <span class="ls-chip">Ollama · Claude · ChatGPT</span>
       </div>
     </div>
-    <div class="ls-mock" role="img" aria-label="Minh họa: luật sư đặt câu hỏi, Lawsite trả lời có dẫn nguồn các điều luật liên quan">
-      <div class="ls-mock-bar"><i></i><i></i><i></i><span>Lawsite</span></div>
-      <div class="ls-mock-body">
-        <div class="ls-q">Sau khi có bản án, đăng ký biến động đất đai cần làm gì?</div>
-        <div class="ls-a">
-          <div class="ls-a-title">Các bước thực hiện</div>
-          <ul>
-            <li>Các bên tự nguyện thi hành, lập văn bản thỏa thuận hoặc xin thi hành án</li>
-            <li>Nộp hồ sơ đăng ký biến động theo bản án hoặc quyết định đã có hiệu lực</li>
-            <li>Hoàn tất nghĩa vụ thuế, phí, lệ phí theo quy định</li>
-          </ul>
-          <div class="ls-a-label">Điều luật liên quan</div>
-          <div class="ls-refs">
-            <span>Luật Đất đai 2024 · Điều 45</span>
-            <span>Bộ luật Dân sự 2015 · Điều 502</span>
-            <span>Bộ luật Tố tụng dân sự 2015 · Điều 26</span>
-          </div>
-        </div>
-        <div class="ls-mock-foot">Ví dụ minh họa. Luật sư cần kiểm chứng với văn bản gốc.</div>
-      </div>
+    <div class="ls-shot">
+      <img src="{{ '/assets/images/lawsite/desktop.png' | relative_url }}" alt="Giao diện Lawsite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn">
     </div>
   </div>
 </section>
