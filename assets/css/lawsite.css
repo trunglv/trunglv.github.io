@@ -1,0 +1,79 @@
+/* Lawsite landing page. Uses the site's colour variables so dark mode follows. */
+.ls { --ls-teal: var(--color-accent); --ls-navy: #0e1b3d; }
+.ls-wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.ls section { padding: 56px 0; }
+.ls h2.ls-h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+.ls .ls-lead { color: var(--color-text-muted); font-size: 1.05rem; max-width: 640px; margin: 0 0 28px; }
+.ls .ls-eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ls-teal); margin-bottom: 10px; }
+
+/* Hero */
+.ls-hero { background: radial-gradient(1200px 500px at 85% -10%, rgba(34,195,172,.28), transparent 60%), linear-gradient(135deg, #0b1633 0%, #12294f 100%); color: #fff; padding: 64px 0 72px !important; }
+.ls-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+.ls-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.ls-brand img { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 0 0 2px rgba(255,255,255,.3), 0 6px 18px rgba(0,0,0,.35); }
+.ls-brand span { font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; }
+.ls-brand span b { color: #22c3ac; }
+.ls-hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; color: #fff; }
+.ls-hero h1 em { font-style: normal; color: #4fe0cb; }
+.ls-hero p.ls-sub { font-size: 1.12rem; color: #c8d3ea; margin: 0 0 26px; max-width: 520px; }
+.ls-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.ls-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 1rem; border: 2px solid transparent; transition: transform .15s ease, box-shadow .15s ease; }
+.ls-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.ls-btn-primary { background: #22c3ac; color: #06251f; box-shadow: 0 8px 24px rgba(34,195,172,.35); }
+.ls-btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; }
+.ls-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ls-chip { font-size: .85rem; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #e4ecfb; }
+.ls-shot { position: relative; }
+.ls-shot img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 30px 60px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.15); }
+
+/* Cards */
+.ls-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.ls-card { background: var(--color-card-bg); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 22px; transition: transform .15s ease, box-shadow .15s ease; }
+.ls-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(14,27,61,.12); }
+.ls-ic { width: 44px; height: 44px; border-radius: 12px; background: rgba(19,158,140,.12); color: var(--ls-teal); display: grid; place-items: center; margin-bottom: 14px; }
+.ls-ic svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ls-card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+.ls-card p { margin: 0; color: var(--color-text-muted); font-size: .96rem; }
+
+/* Diagram on a light card so it reads in dark mode */
+.ls-diagram { background: #fff; border: 1px solid var(--color-border); border-radius: 18px; padding: 18px; }
+.ls-diagram figure { margin: 0; }
+.ls-diagram figcaption { color: #5b6577 !important; text-align: center; }
+
+/* Screenshots */
+.ls-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.ls-shots figure { margin: 0; background: var(--color-card-bg); border: 1px solid var(--color-border); border-radius: 16px; padding: 12px; }
+.ls-shots img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; display: block; border-radius: 10px; border: 1px solid var(--color-border); }
+.ls-shots figcaption { color: var(--color-text-muted); font-size: .9rem; padding: 10px 4px 2px; }
+
+/* Steps */
+.ls-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+.ls-step { position: relative; background: var(--color-card-bg); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 24px 22px 22px; }
+.ls-step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ls-teal); color: #fff; font-weight: 800; margin-bottom: 12px; }
+.ls-step h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.ls-step p { margin: 0; color: var(--color-text-muted); font-size: .95rem; }
+
+/* Cost */
+.ls-cost { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.ls-cost .ls-card { border-top: 4px solid var(--ls-teal); }
+.ls-cost .ls-tag { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ls-teal); }
+.ls-note { margin-top: 18px; color: var(--color-text-muted); font-size: .95rem; }
+
+/* Notice */
+.ls-notice { background: var(--color-bg-subtle); border-left: 4px solid var(--color-border-strong); border-radius: 10px; padding: 18px 20px; color: var(--color-text-muted); font-size: .94rem; }
+.ls-notice strong { color: var(--color-text); }
+.ls-notice ul { margin: 8px 0 0; padding-left: 20px; }
+
+/* CTA band */
+.ls-band { background: linear-gradient(135deg, #0b1633 0%, #12294f 100%); color: #fff; border-radius: 22px; padding: 40px 32px; text-align: center; margin: 8px 0 24px; }
+.ls-band h2 { color: #fff; margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.ls-band p { color: #c8d3ea; margin: 0 0 22px; }
+.ls-band .ls-cta { justify-content: center; margin-bottom: 0; }
+
+@media (max-width: 860px) {
+  .ls-hero-grid, .ls-shots { grid-template-columns: 1fr; }
+  .ls-grid, .ls-steps, .ls-cost { grid-template-columns: 1fr; }
+  .ls section { padding: 40px 0; }
+  .ls-hero { padding: 40px 0 48px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .ls-card, .ls-btn { transition: none; } .ls-card:hover, .ls-btn:hover { transform: none; } }
