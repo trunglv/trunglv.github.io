@@ -1,7 +1,7 @@
 ---
 layout: landing
 title: "Lawsuite: Thư ký AI cho luật sư"
-permalink: /vi/services/lawsite/
+permalink: /vi/services/lawsuite/
 lang: vi
 extra_css: /assets/css/lawsite.css
 image: /assets/images/lawsite/og.png
