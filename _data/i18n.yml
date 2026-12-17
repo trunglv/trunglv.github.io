@@ -2,6 +2,7 @@ en:
   nav_about: About
   nav_extensions: Magento Extensions
   nav_blog: Blog
+  nav_services: Services
   nav_courses: Courses
   nav_contact: Contact
   nav_rss: RSS
@@ -21,6 +22,7 @@ vi:
   nav_about: Giới thiệu
   nav_extensions: Tiện ích Magento
   nav_blog: Bài viết
+  nav_services: Dịch vụ
   nav_contact: Liên hệ
   nav_rss: RSS
   hero_eyebrow: Betagento

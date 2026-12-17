@@ -1,0 +1,36 @@
+---
+layout: page
+title: "Lawsite: Thư ký AI cho luật sư"
+permalink: /vi/services/lawsite/
+lang: vi
+description: "Lawsite là giải pháp thư ký AI cho luật sư Việt Nam: tra cứu điều luật có dẫn nguồn, cài đặt tại văn phòng, kho dữ liệu nội bộ không công khai, kết nối mô hình AI theo nhu cầu."
+---
+
+**Lawsite** là giải pháp thư ký AI dành cho luật sư và văn phòng luật. Lawsite giúp tra cứu điều luật nhanh hơn, tóm tắt, hỗ trợ soạn nháp, và luôn dẫn về văn bản gốc để luật sư kiểm chứng.
+
+Lawsite hỗ trợ luật sư, không thay luật sư.
+
+{% include lawsite-diagram.html %}
+
+## Giải pháp
+
+- **Tra cứu có dẫn nguồn.** Hỏi bằng tiếng Việt, nhận lại các điều luật liên quan kèm số hiệu văn bản và đường dẫn về nguồn.
+- **Kho dữ liệu của riêng văn phòng.** Dữ liệu được xây dựng từ các nguồn văn bản pháp luật công khai trực tuyến, như thuvienphapluat.vn, theo phạm vi lĩnh vực văn phòng cần.
+- **Cài đặt tại văn phòng.** Giải pháp có thể cài đặt trên máy hoặc máy chủ của văn phòng. Kho tra cứu dùng nội bộ, không công khai.
+- **Nhiều mô hình AI.** Kết nối với mô hình chạy tại máy, Claude hoặc ChatGPT, tùy nhu cầu và mức độ bảo mật của từng vụ việc.
+
+## Triển khai theo nhu cầu
+
+Lawsite được triển khai theo yêu cầu của từng văn phòng: lĩnh vực pháp lý, số người dùng, mô hình AI muốn dùng và cách bố trí dữ liệu. Khi bạn cần, chúng tôi có thể thiết lập nhanh để dùng thử.
+
+## Lưu ý
+
+- Lawsite không phải tư vấn pháp lý. Luật sư cần kiểm chứng điều luật gốc trước khi sử dụng.
+- Thông tin về hiệu lực của văn bản có thể chưa đầy đủ, cần xác nhận ở nguồn chính thức.
+- Nguồn dữ liệu có thể thuộc quyền của đơn vị vận hành trang, nên cần dùng đúng mục đích và tuân thủ điều khoản của nguồn.
+
+## Liên hệ
+
+**Trung**: [0706004222](tel:0706004222)
+
+Hoặc [gửi thông tin qua biểu mẫu liên hệ]({{ "/vi/contact/" | relative_url }}) để được tư vấn.
