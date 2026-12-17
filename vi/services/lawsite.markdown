@@ -26,6 +26,11 @@ Lawsite hỗ trợ luật sư, không thay luật sư.
   <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;text-align:center;">Ví dụ minh họa: các bước thực hiện, giấy tờ cần chuẩn bị, tạo mẫu văn bản và các điều luật liên quan kèm liên kết nguồn.</figcaption>
 </figure>
 
+<figure style="margin:1.5rem 0;">
+  <img src="{{ '/assets/images/lawsite/drafting.png' | relative_url }}" alt="Màn hình Tạo đơn và văn bản pháp lý của Lawsite Desktop: chọn mẫu phổ biến, nhập thông tin, xem trước văn bản và xuất Word hoặc PDF" style="width:100%;max-width:640px;height:auto;border:1px solid #d9dee5;border-radius:12px;display:block;margin:0 auto;" loading="lazy">
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;text-align:center;">Ví dụ minh họa: soạn đơn và văn bản pháp lý từ mẫu phổ biến, tra cứu căn cứ luật, xem trước và xuất Word hoặc PDF.</figcaption>
+</figure>
+
 ## Triển khai theo nhu cầu
 
 Lawsite được triển khai theo yêu cầu của từng văn phòng: lĩnh vực pháp lý, số người dùng, mô hình AI muốn dùng và cách bố trí dữ liệu. Khi bạn cần, chúng tôi có thể thiết lập nhanh để dùng thử.
