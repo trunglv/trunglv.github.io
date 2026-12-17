@@ -4,6 +4,7 @@ title: "Lawsite: Thư ký AI cho luật sư"
 permalink: /vi/services/lawsite/
 lang: vi
 extra_css: /assets/css/lawsite.css
+image: /assets/images/lawsite/og.png
 description: "Lawsite là thư ký AI cho luật sư Việt Nam: tra cứu điều luật có dẫn nguồn, soạn đơn và văn bản pháp lý, cài đặt tại văn phòng, kho luật nội bộ không công khai, kết nối Ollama, Claude và ChatGPT."
 ---
 <div class="ls">
