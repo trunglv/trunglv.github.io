@@ -17,7 +17,19 @@ Lawsite hỗ trợ luật sư, không thay luật sư.
 - **Tra cứu có dẫn nguồn.** Hỏi bằng tiếng Việt, nhận lại các điều luật liên quan kèm số hiệu văn bản và đường dẫn về nguồn.
 - **Kho dữ liệu của riêng văn phòng.** Dữ liệu được xây dựng từ các nguồn văn bản pháp luật công khai trực tuyến, như thuvienphapluat.vn, theo phạm vi lĩnh vực văn phòng cần.
 - **Cài đặt tại văn phòng.** Giải pháp có thể cài đặt trên máy hoặc máy chủ của văn phòng. Kho tra cứu dùng nội bộ, không công khai.
-- **Nhiều mô hình AI.** Kết nối với mô hình chạy tại máy, Claude hoặc ChatGPT, tùy nhu cầu và mức độ bảo mật của từng vụ việc.
+- **Nhiều mô hình AI.** Kết nối với mô hình chạy tại máy qua Ollama, Claude hoặc ChatGPT, tùy nhu cầu và mức độ bảo mật của từng vụ việc.
+
+## Giao diện ứng dụng
+
+<figure style="margin:1.5rem 0;">
+  <img src="{{ '/assets/images/lawsite/desktop.png' | relative_url }}" alt="Giao diện Lawsite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn" style="width:100%;max-width:640px;height:auto;border:1px solid #d9dee5;border-radius:12px;display:block;margin:0 auto;" loading="lazy">
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;text-align:center;">Ví dụ minh họa: các bước thực hiện, giấy tờ cần chuẩn bị, tạo mẫu văn bản và các điều luật liên quan kèm liên kết nguồn.</figcaption>
+</figure>
+
+<figure style="margin:1.5rem 0;">
+  <img src="{{ '/assets/images/lawsite/drafting.png' | relative_url }}" alt="Màn hình Tạo đơn và văn bản pháp lý của Lawsite Desktop: chọn mẫu phổ biến, nhập thông tin, xem trước văn bản và xuất Word hoặc PDF" style="width:100%;max-width:640px;height:auto;border:1px solid #d9dee5;border-radius:12px;display:block;margin:0 auto;" loading="lazy">
+  <figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;text-align:center;">Ví dụ minh họa: soạn đơn và văn bản pháp lý từ mẫu phổ biến, tra cứu căn cứ luật, xem trước và xuất Word hoặc PDF.</figcaption>
+</figure>
 
 ## Triển khai theo nhu cầu
 
