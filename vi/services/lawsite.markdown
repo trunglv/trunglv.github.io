@@ -17,7 +17,7 @@ Lawsite hỗ trợ luật sư, không thay luật sư.
 - **Tra cứu có dẫn nguồn.** Hỏi bằng tiếng Việt, nhận lại các điều luật liên quan kèm số hiệu văn bản và đường dẫn về nguồn.
 - **Kho dữ liệu của riêng văn phòng.** Dữ liệu được xây dựng từ các nguồn văn bản pháp luật công khai trực tuyến, như thuvienphapluat.vn, theo phạm vi lĩnh vực văn phòng cần.
 - **Cài đặt tại văn phòng.** Giải pháp có thể cài đặt trên máy hoặc máy chủ của văn phòng. Kho tra cứu dùng nội bộ, không công khai.
-- **Nhiều mô hình AI.** Kết nối với mô hình chạy tại máy, Claude hoặc ChatGPT, tùy nhu cầu và mức độ bảo mật của từng vụ việc.
+- **Nhiều mô hình AI.** Kết nối với mô hình chạy tại máy qua Ollama, Claude hoặc ChatGPT, tùy nhu cầu và mức độ bảo mật của từng vụ việc.
 
 ## Triển khai theo nhu cầu
 
