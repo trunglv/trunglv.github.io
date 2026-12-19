@@ -4,7 +4,7 @@ title: "Lawsuite: Thư ký AI cho luật sư"
 permalink: /vi/services/lawsuite/
 lang: vi
 extra_css: /assets/css/lawsite.css
-image: /assets/images/lawsite/og.png
+image: /assets/images/lawsuite/og.png
 description: "Lawsuite là thư ký AI cho luật sư Việt Nam: tra cứu điều luật có dẫn nguồn, soạn đơn và văn bản pháp lý, cài đặt tại văn phòng, kho luật nội bộ không công khai, kết nối Ollama, Claude và ChatGPT."
 ---
 <div class="ls">
@@ -13,7 +13,7 @@ description: "Lawsuite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
   <div class="ls-wrap ls-hero-grid">
     <div>
       <div class="ls-brand">
-        <img src="{{ '/assets/images/lawsite/lawsite-mark.svg' | relative_url }}" alt="Logo Lawsuite">
+        <img src="{{ '/assets/images/lawsuite/lawsuite-mark.svg' | relative_url }}" alt="Logo Lawsuite">
         <span>Law<b>site</b></span>
       </div>
       <h1>Thư ký AI cho <em>luật sư</em></h1>
@@ -28,7 +28,7 @@ description: "Lawsuite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
       </div>
     </div>
     <div class="ls-shot">
-      <img src="{{ '/assets/images/lawsite/desktop.png' | relative_url }}" alt="Giao diện Lawsuite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn">
+      <img src="{{ '/assets/images/lawsuite/desktop.png' | relative_url }}" alt="Giao diện Lawsuite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn">
     </div>
   </div>
 </section>
@@ -91,11 +91,11 @@ description: "Lawsuite là thư ký AI cho luật sư Việt Nam: tra cứu đi�
     <p class="ls-lead">Hướng dẫn từng bước, giấy tờ cần chuẩn bị, tạo mẫu văn bản và các điều luật liên quan kèm liên kết nguồn.</p>
     <div class="ls-shots">
       <figure>
-        <img src="{{ '/assets/images/lawsite/desktop.png' | relative_url }}" alt="Giao diện Lawsuite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn" loading="lazy">
+        <img src="{{ '/assets/images/lawsuite/desktop.png' | relative_url }}" alt="Giao diện Lawsuite Desktop: hướng dẫn từng bước, danh sách giấy tờ cần chuẩn bị kèm nút tạo mẫu, và các điều luật liên quan có liên kết nguồn" loading="lazy">
         <figcaption>Ví dụ minh họa: các bước thực hiện, giấy tờ cần chuẩn bị và điều luật liên quan.</figcaption>
       </figure>
       <figure>
-        <img src="{{ '/assets/images/lawsite/drafting.png' | relative_url }}" alt="Màn hình Tạo đơn và văn bản pháp lý của Lawsuite Desktop: chọn mẫu phổ biến, nhập thông tin, xem trước văn bản và xuất Word hoặc PDF" loading="lazy">
+        <img src="{{ '/assets/images/lawsuite/drafting.png' | relative_url }}" alt="Màn hình Tạo đơn và văn bản pháp lý của Lawsuite Desktop: chọn mẫu phổ biến, nhập thông tin, xem trước văn bản và xuất Word hoặc PDF" loading="lazy">
         <figcaption>Ví dụ minh họa: soạn đơn từ mẫu phổ biến, xem trước và xuất Word hoặc PDF.</figcaption>
       </figure>
     </div>
