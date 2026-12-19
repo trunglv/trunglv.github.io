@@ -1,0 +1,49 @@
+<figure class="rag-figure">
+<svg viewBox="0 0 960 306" role="img" aria-labelledby="dsa4-title dsa4-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+<title id="dsa4-title">How dspy.RLM reads an input that is too big for the prompt</title>
+<desc id="dsa4-desc">The whole input lives inside a sandbox as a Python variable. The model sees only metadata: name, type, length and a short preview. In a loop it writes Python code, the code runs in the sandbox, and the model reads the truncated print output. The code can call llm_query to ask a sub-model about one small piece. When the model has the answer it calls SUBMIT with typed outputs, which ends the loop.</desc>
+<defs>
+<marker id="dsa4-m5b6577" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+<marker id="dsa4-m139e8c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+<marker id="dsa4-md68910" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+<marker id="dsa4-mc0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="306" rx="14" fill="#ffffff"/>
+<text x="24" y="34" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">How dspy.RLM reads an input that is too big for the prompt</text>
+<rect x="24" y="52" width="250" height="236" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+<text x="149" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Inside the sandbox</text>
+<rect x="40" y="94" width="218" height="70" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+<text x="149.0" y="117.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">report = &quot;...500 pages...&quot;</text>
+<text x="149.0" y="134.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">the whole input lives here</text>
+<text x="149.0" y="149.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">as a Python variable</text>
+<rect x="40" y="186" width="218" height="84" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+<text x="149.0" y="216.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">llm_query(prompt)</text>
+<text x="149.0" y="233.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">asks a sub-model about</text>
+<text x="149.0" y="248.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">one small piece</text>
+<rect x="330" y="60" width="200" height="64" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="430.0" y="88.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">The model sees metadata</text>
+<text x="430.0" y="105.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">name, type, length, preview</text>
+<rect x="330" y="152" width="200" height="56" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="430.0" y="184.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">1. Writes Python code</text>
+<rect x="600" y="152" width="160" height="56" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+<text x="680.0" y="176.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">2. Code runs</text>
+<text x="680.0" y="193.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">in the sandbox</text>
+<rect x="600" y="60" width="160" height="64" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="680.0" y="88.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">3. Reads print()</text>
+<text x="680.0" y="105.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">output, truncated</text>
+<path d="M430,124 L430,148" fill="none" stroke="#139e8c" stroke-width="2" marker-end="url(#dsa4-m139e8c)"/>
+<path d="M530,180 L596,180" fill="none" stroke="#139e8c" stroke-width="2" marker-end="url(#dsa4-m139e8c)"/>
+<path d="M680,152 L680,128" fill="none" stroke="#139e8c" stroke-width="2" marker-end="url(#dsa4-m139e8c)"/>
+<path d="M600,92 L534,92" fill="none" stroke="#139e8c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#dsa4-m139e8c)"/>
+<text x="566" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#139e8c">repeat</text>
+<path d="M274,129 L326,100" fill="none" stroke="#5b6577" stroke-width="2" marker-end="url(#dsa4-m5b6577)"/>
+<path d="M600,196 L520,228 L262,228" fill="none" stroke="#d68910" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#dsa4-md68910)"/>
+<rect x="800" y="96" width="136" height="76" rx="10" fill="#0e1b3d" stroke="#0e1b3d" stroke-width="2"/>
+<text x="868.0" y="122.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">SUBMIT(...)</text>
+<text x="868.0" y="139.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#c9f2ea">typed outputs</text>
+<text x="868.0" y="154.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#c9f2ea">end the loop</text>
+<path d="M760,180 L780,180 L780,134 L796,134" fill="none" stroke="#5b6577" stroke-width="2" marker-end="url(#dsa4-m5b6577)"/>
+<text x="480" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5b6577">The large input never enters the prompt. The model reads it through code.</text>
+</svg>
+<figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">RLM keeps the big input in a sandbox variable. The model explores it with code and sees only what the code prints.</figcaption>
+</figure>
