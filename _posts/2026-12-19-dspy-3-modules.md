@@ -120,6 +120,24 @@ print(desk(email="Our checkout page is down!").reply)
 
 A custom module is used like any built-in one: you call it. And because each step is a DSPy module, the optimizer in lesson 5 can improve all the steps together.
 
+### A module joins steps that can vary
+
+Here is a useful way to think about what you just built. A module composes **stochastic** steps. Stochastic means that the result can vary: a language model can give a different output for the same input.
+
+| Part of the module | Does it vary? |
+|---|---|
+| `Predict`, `ChainOfThought`, `ReAct` | Yes. Each one calls the model. |
+| A tool or a search, taken alone | Usually not. The same call returns the same result. |
+| A tool or a search inside an agent | Yes, because the model decides when to call it and with which arguments. |
+| The Python in `forward`: `if`, `for`, function calls | No. It is ordinary code. |
+
+So a module is fixed Python logic wrapped around steps that can vary. Two things follow from this:
+
+- **One run proves little.** A program that answered well once may answer badly on the next email. You need a score over many examples, which is lesson 4.
+- **Errors add up.** If each of three steps is right 90% of the time, all three are right together only about 73% of the time. Keep pipelines short, and measure the whole pipeline and not only each step.
+
+One detail can hide this from you. DSPy caches model calls by default, so when you repeat the exact same call you get the saved answer back. The variation shows up across different inputs, and whenever you change the model or the prompt.
+
 ## Common mistakes
 
 - **Starting with an agent.** `ReAct` is slower, costs more and is harder to debug. Use it only when the task needs tools.
