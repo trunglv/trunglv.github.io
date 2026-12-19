@@ -8,3 +8,8 @@
   code: DSPy
   url: /courses/dspy/
   summary: "A short course on DSPy, the Python framework for building AI systems from signatures, modules and optimizers instead of hand-written prompts."
+- id: dspy-advanced
+  title: "DSPy Advanced: Diving Deeper"
+  code: DSPy Advanced
+  url: /courses/dspy-advanced/
+  summary: "Fourteen lessons that follow the Diving Deeper part of the DSPy docs: signatures, modules, RLM, Flex, tools, ReAct, metrics, optimizers, adapters, settings and saving."

@@ -1,0 +1,50 @@
+<figure class="rag-figure">
+<svg viewBox="0 0 960 360" role="img" aria-labelledby="dsa8-title dsa8-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+<title id="dsa8-title">What a metric can return, and who reads it</title>
+<desc id="dsa8-desc">A metric can return three things. A bool counts as 1 or 0 in dspy.Evaluate. A float is averaged. A dspy.Prediction with a score and feedback contributes its score, and GEPA also reads the feedback text. For a bool or a float, GEPA reads nothing more. If the metric raises an error, that example gets failure_score, which is 0.0 by default, and the run continues.</desc>
+<defs>
+<marker id="dsa8-m5b6577" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+<marker id="dsa8-m139e8c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+<marker id="dsa8-md68910" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+<marker id="dsa8-mc0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="360" rx="14" fill="#ffffff"/>
+<text x="24" y="34" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">What a metric can return, and who reads it</text>
+<text x="24" y="66" text-anchor="start" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">What your metric returns</text>
+<text x="380" y="66" text-anchor="start" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">What dspy.Evaluate does with it</text>
+<text x="700" y="66" text-anchor="start" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">What GEPA also reads</text>
+<rect x="24" y="80" width="300" height="52" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+<text x="174.0" y="102.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">True / False</text>
+<text x="174.0" y="119.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">a bool</text>
+<path d="M324,106 L376,106" fill="none" stroke="#5b6577" stroke-width="2" marker-end="url(#dsa8-m5b6577)"/>
+<rect x="380" y="80" width="270" height="52" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="515.0" y="110.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">counts as 1 or 0</text>
+<path d="M650,106 L696,106" fill="none" stroke="#5b6577" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#dsa8-m5b6577)"/>
+<rect x="700" y="80" width="236" height="52" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+<text x="818.0" y="110.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">nothing more</text>
+<rect x="24" y="146" width="300" height="52" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+<text x="174.0" y="168.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">0.0 to 1.0</text>
+<text x="174.0" y="185.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">a float</text>
+<path d="M324,172 L376,172" fill="none" stroke="#5b6577" stroke-width="2" marker-end="url(#dsa8-m5b6577)"/>
+<rect x="380" y="146" width="270" height="52" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="515.0" y="176.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">takes the mean</text>
+<path d="M650,172 L696,172" fill="none" stroke="#5b6577" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#dsa8-m5b6577)"/>
+<rect x="700" y="146" width="236" height="52" rx="10" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="2"/>
+<text x="818.0" y="176.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">nothing more</text>
+<rect x="24" y="212" width="300" height="52" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+<text x="174.0" y="234.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">dspy.Prediction</text>
+<text x="174.0" y="251.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">score + feedback</text>
+<path d="M324,238 L376,238" fill="none" stroke="#5b6577" stroke-width="2" marker-end="url(#dsa8-m5b6577)"/>
+<rect x="380" y="212" width="270" height="52" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="515.0" y="242.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">uses the score</text>
+<path d="M650,238 L696,238" fill="none" stroke="#d68910" stroke-width="2" marker-end="url(#dsa8-md68910)"/>
+<rect x="700" y="212" width="236" height="52" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+<text x="818.0" y="242.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">the feedback text</text>
+<rect x="24" y="290" width="300" height="52" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="174.0" y="320.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">The metric raises an error</text>
+<path d="M324,316 L376,316" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#dsa8-mc0392b)"/>
+<rect x="380" y="290" width="556" height="52" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="658.0" y="320.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">That example gets failure_score (0.0 by default). The run continues.</text>
+</svg>
+<figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">Evaluate uses only the score. The feedback text is for GEPA alone.</figcaption>
+</figure>

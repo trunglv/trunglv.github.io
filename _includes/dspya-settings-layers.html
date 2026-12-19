@@ -1,0 +1,39 @@
+<figure class="rag-figure">
+<svg viewBox="0 0 960 300" role="img" aria-labelledby="dsa13-title dsa13-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+<title id="dsa13-title">How DSPy looks up a setting</title>
+<desc id="dsa13-desc">Two layers of settings. The global layer is set once at startup with dspy.configure. The override layer is set with dspy.context and applies only inside the with block. A read checks the override first and falls through to the global layer when nothing is set there. An override made in a with block is seen by await and asyncio tasks, and by dspy.Parallel, Module.batch and asyncify. It is not seen by threading.Thread or plain thread pools.</desc>
+<defs>
+<marker id="dsa13-m5b6577" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6577"/></marker>
+<marker id="dsa13-m139e8c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#139e8c"/></marker>
+<marker id="dsa13-md68910" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d68910"/></marker>
+<marker id="dsa13-mc0392b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="300" rx="14" fill="#ffffff"/>
+<text x="24" y="34" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e1b3d">How DSPy looks up a setting</text>
+<rect x="24" y="52" width="440" height="230" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+<text x="40" y="78" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Two layers of settings</text>
+<rect x="44" y="96" width="400" height="60" rx="10" fill="#fff8e6" stroke="#d68910" stroke-width="2"/>
+<text x="244.0" y="122.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Override: with dspy.context(lm=B)</text>
+<text x="244.0" y="139.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">only inside the with block</text>
+<rect x="44" y="202" width="400" height="60" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="244.0" y="228.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">Global: dspy.configure(lm=A)</text>
+<text x="244.0" y="245.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5b6577">set once at startup</text>
+<path d="M244,160 L244,198" fill="none" stroke="#5b6577" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#dsa13-m5b6577)"/>
+<text x="256" y="184" text-anchor="start" font-family="Arial, sans-serif" font-size="11.5" fill="#5b6577">not set here? fall through</text>
+<rect x="496" y="52" width="440" height="230" rx="12" fill="#f4f6fa" stroke="#c9d1e0" stroke-width="1.5"/>
+<text x="512" y="78" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e1b3d">Who sees an override made in a with block?</text>
+<rect x="516" y="96" width="320" height="46" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+<text x="676.0" y="123.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">await and asyncio tasks</text>
+<rect x="846" y="96" width="70" height="46" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="881.0" y="123.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">yes</text>
+<rect x="516" y="156" width="320" height="46" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+<text x="676.0" y="183.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">dspy.Parallel, Module.batch, asyncify</text>
+<rect x="846" y="156" width="70" height="46" rx="10" fill="#e8f7f4" stroke="#139e8c" stroke-width="2"/>
+<text x="881.0" y="183.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">yes</text>
+<rect x="516" y="216" width="320" height="46" rx="10" fill="#ffffff" stroke="#0e1b3d" stroke-width="2"/>
+<text x="676.0" y="243.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">threading.Thread, plain thread pools</text>
+<rect x="846" y="216" width="70" height="46" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+<text x="881.0" y="243.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0e1b3d">no</text>
+</svg>
+<figcaption style="color:var(--color-text-muted);font-size:0.9rem;margin-top:10px;">A read checks the override first, then the global value. Plain threads do not inherit the override.</figcaption>
+</figure>
