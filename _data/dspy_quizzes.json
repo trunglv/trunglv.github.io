@@ -1,0 +1,1142 @@
+{
+ "dspy-1": {
+  "title": "Quiz: what DSPy is",
+  "questions": [
+   {
+    "q": "What do you write in DSPy in place of a long prompt string?",
+    "options": [
+     "A list of example prompts for the model to copy",
+     "A signature that says what goes in and what comes out",
+     "A configuration file with the model's temperature",
+     "A new model trained on your data"
+    ],
+    "answer": 1,
+    "why": "You describe the task as a signature, with its inputs and outputs. DSPy builds the prompt text from it."
+   },
+   {
+    "q": "Which three parts does the course name as the core of DSPy?",
+    "options": [
+     "Prompts, chains and agents",
+     "Tokens, embeddings and vectors",
+     "Signatures, modules and optimizers",
+     "Models, keys and endpoints"
+    ],
+    "answer": 2,
+    "why": "A signature says what the task is, a module says how to run it, and an optimizer improves it against a metric."
+   },
+   {
+    "q": "What does dspy.configure(lm=lm) do?",
+    "options": [
+     "It makes that model the default for the whole program",
+     "It downloads the model to your computer",
+     "It optimizes the prompts for that model",
+     "It saves your API key to a file"
+    ],
+    "answer": 0,
+    "why": "dspy.LM creates the connection to a model, and dspy.configure makes it the default for every call."
+   },
+   {
+    "q": "A result surprises you. How do you see the exact prompt DSPy sent?",
+    "options": [
+     "Print the signature class",
+     "Read the saved JSON file",
+     "Ask the model to repeat its instructions",
+     "Call dspy.inspect_history(n=1)"
+    ],
+    "answer": 3,
+    "why": "dspy.inspect_history(n=1) prints the last call: the instructions, your inputs and the model's raw reply."
+   },
+   {
+    "q": "Which statement about DSPy is true?",
+    "options": [
+     "DSPy is a language model made by Stanford",
+     "DSPy is a framework, so answer quality still depends on the model you connect",
+     "DSPy works only with OpenAI models",
+     "DSPy removes the need for examples"
+    ],
+    "answer": 1,
+    "why": "DSPy is a framework. You connect a model to it, and you still need examples to measure and optimize."
+   }
+  ]
+ },
+ "dspy-2": {
+  "title": "Quiz: signatures",
+  "questions": [
+   {
+    "q": "What does the string signature email -> category, urgency declare?",
+    "options": [
+     "Two inputs and one output",
+     "One input and one output named category, urgency",
+     "One input and two outputs",
+     "Three inputs"
+    ],
+    "answer": 2,
+    "why": "Inputs are on the left of the arrow and outputs on the right. Commas separate several fields."
+   },
+   {
+    "q": "In a class signature, what is the docstring used for?",
+    "options": [
+     "It is ignored by DSPy",
+     "It becomes the task description",
+     "It sets the model's temperature",
+     "It names the output field"
+    ],
+    "answer": 1,
+    "why": "The docstring is the task description that DSPy puts in the prompt. One clear sentence is enough."
+   },
+   {
+    "q": "An output can only be low or high. Which type should you use?",
+    "options": [
+     "Literal[\"low\", \"high\"]",
+     "str",
+     "Optional[str]",
+     "list[str]"
+    ],
+    "answer": 0,
+    "why": "With Literal the answer is one of the allowed values, so your code can compare it safely."
+   },
+   {
+    "q": "What does the adapter do when you call a signature?",
+    "options": [
+     "It chooses which model to call",
+     "It optimizes the instructions",
+     "It stores the result in a file",
+     "It builds the prompt from the fields and turns the reply back into typed values"
+    ],
+    "answer": 3,
+    "why": "The adapter formats the prompt from your fields and parses the reply into the types you declared."
+   },
+   {
+    "q": "Which is a common mistake with signatures?",
+    "options": [
+     "Giving fields clear names",
+     "Using the class form for real work",
+     "Writing a long, detailed prompt in the docstring",
+     "Adding a desc to one unclear field"
+    ],
+    "answer": 2,
+    "why": "Keep the docstring to a sentence or two. The optimizer finds the detailed wording later."
+   }
+  ]
+ },
+ "dspy-3": {
+  "title": "Quiz: modules",
+  "questions": [
+   {
+    "q": "What changes when you swap dspy.Predict for dspy.ChainOfThought?",
+    "options": [
+     "The signature must be rewritten",
+     "The strategy: the model reasons before it answers",
+     "The model that is called",
+     "Nothing changes"
+    ],
+    "answer": 1,
+    "why": "A module is a strategy. The signature stays the same, and ChainOfThought adds a reasoning step."
+   },
+   {
+    "q": "When do you need dspy.ReAct?",
+    "options": [
+     "When the task needs outside facts or actions through tools",
+     "When the output is a single label",
+     "When you want the cheapest call",
+     "When the input is very short"
+    ],
+    "answer": 0,
+    "why": "ReAct lets the model call tools in a loop. Use it only when the task needs them."
+   },
+   {
+    "q": "What does DSPy show the model about a tool?",
+    "options": [
+     "The full source code of the function",
+     "Only the function name",
+     "The results of earlier calls only",
+     "The name, the typed parameters and the docstring"
+    ],
+    "answer": 3,
+    "why": "The model sees the name, the parameters with their types, and the docstring. Write all three with care."
+   },
+   {
+    "q": "In your own dspy.Module, where do the steps and the control flow go?",
+    "options": [
+     "Steps in forward, control flow in __init__",
+     "Both in the signature docstring",
+     "Steps in __init__, control flow in forward",
+     "Both in dspy.configure"
+    ],
+    "answer": 2,
+    "why": "You create the steps in __init__ and call them in forward, using plain Python such as if and for."
+   },
+   {
+    "q": "Three steps are each right 90% of the time. About how often are all three right together?",
+    "options": [
+     "90%",
+     "73%",
+     "97%",
+     "30%"
+    ],
+    "answer": 1,
+    "why": "0.9 x 0.9 x 0.9 is about 0.73. Errors add up across steps, so measure the whole pipeline."
+   }
+  ]
+ },
+ "dspy-4": {
+  "title": "Quiz: metrics and evaluation",
+  "questions": [
+   {
+    "q": "What does .with_inputs(\"email\") do on a dspy.Example?",
+    "options": [
+     "It deletes every field except email",
+     "It marks email as the field given to the program, so the other fields are labels",
+     "It sends the email to the model at once",
+     "It checks that the email is valid"
+    ],
+    "answer": 1,
+    "why": "with_inputs says which fields go to the program. The rest are labels that only the metric sees."
+   },
+   {
+    "q": "What is a metric in DSPy?",
+    "options": [
+     "A setting on the model",
+     "A special class you must register",
+     "A Python function that scores one prediction",
+     "A file with correct answers"
+    ],
+    "answer": 2,
+    "why": "A metric is a function that takes an example and a prediction and returns a score."
+   },
+   {
+    "q": "What does dspy.Evaluate do?",
+    "options": [
+     "It runs the program on every example and reports the average score",
+     "It rewrites the prompt",
+     "It splits the data into three sets",
+     "It fine-tunes the model"
+    ],
+    "answer": 0,
+    "why": "Evaluate calls your program once per example, calls the metric each time, and averages the scores."
+   },
+   {
+    "q": "Why do you keep a separate test set?",
+    "options": [
+     "Because the optimizer needs it to learn",
+     "Because DSPy refuses to run without one",
+     "To make evaluation faster",
+     "So that the final score comes from examples nothing was tuned on"
+    ],
+    "answer": 3,
+    "why": "If you test on examples the program was tuned on, the score looks better than it really is."
+   },
+   {
+    "q": "Exact match fails for free-text replies. What is a sound alternative?",
+    "options": [
+     "Skip evaluation for free text",
+     "Check a property with code, or use a model as a judge that you verified by hand",
+     "Count the characters only",
+     "Always give a score of 1"
+    ],
+    "answer": 1,
+    "why": "Check properties with code, use a built-in metric, or use a model judge that you have compared with your own scores."
+   }
+  ]
+ },
+ "dspy-5": {
+  "title": "Quiz: optimizers",
+  "questions": [
+   {
+    "q": "What does an optimizer change in the basic GEPA workflow?",
+    "options": [
+     "The weights of the model",
+     "Your Python code",
+     "The text of the prompt, such as the instructions",
+     "The test set"
+    ],
+    "answer": 2,
+    "why": "GEPA changes the prompt text. The model itself stays the same."
+   },
+   {
+    "q": "Why should a GEPA metric return feedback text and not only a score?",
+    "options": [
+     "The feedback tells the reflection model why an answer was wrong",
+     "A score alone causes an error",
+     "Feedback makes evaluation faster",
+     "The feedback is shown to end users"
+    ],
+    "answer": 0,
+    "why": "GEPA reads the feedback to learn a rule. A bare score says only that something was wrong."
+   },
+   {
+    "q": "What is the valset used for in optimizer.compile(program, trainset=train, valset=val)?",
+    "options": [
+     "It is the data you report your final score on",
+     "It replaces the metric",
+     "It holds the API keys",
+     "It is used to pick the best candidate"
+    ],
+    "answer": 3,
+    "why": "GEPA learns from the training set and uses the validation set to choose its winner."
+   },
+   {
+    "q": "How do you check that optimization really helped?",
+    "options": [
+     "Read the new prompt and judge by feel",
+     "Evaluate before and after on a test set the optimizer did not see",
+     "Compare scores on the training set",
+     "Trust the optimizer's log"
+    ],
+    "answer": 1,
+    "why": "Measure the baseline and the optimized program on held-out test data."
+   },
+   {
+    "q": "What does optimized.save(\"triage_v1.json\") store?",
+    "options": [
+     "The model weights and your API key",
+     "The whole Python program",
+     "The tuned instructions, with no API key",
+     "The training examples only"
+    ],
+    "answer": 2,
+    "why": "The JSON holds the tuned prompts and settings. It has no API key, so configure the model before use."
+   }
+  ]
+ },
+ "dspya-1": {
+  "title": "Quiz: signatures in depth",
+  "questions": [
+   {
+    "q": "Which part of a signature do instruction optimizers such as GEPA rewrite?",
+    "options": [
+     "Field names",
+     "Field types",
+     "Field descriptions",
+     "The instructions, which come from the docstring"
+    ],
+    "answer": 3,
+    "why": "Optimizers rewrite only the instructions. Names, types and descriptions change only when you change them."
+   },
+   {
+    "q": "What does Triage.with_instructions(\"...\") return?",
+    "options": [
+     "A new signature class, and Triage itself is unchanged",
+     "Nothing. It edits Triage in place",
+     "A module ready to call",
+     "A string with the new prompt"
+    ],
+    "answer": 0,
+    "why": "Every change method leaves the original alone and returns a new class."
+   },
+   {
+    "q": "What happens when you call Triage.delete(\"missing_field\") for a field that does not exist?",
+    "options": [
+     "It raises ValueError",
+     "It deletes the last field",
+     "It does nothing, silently",
+     "It deletes all output fields"
+    ],
+    "answer": 2,
+    "why": "delete is a silent no-op when the field is absent, so check that the name is in fields first."
+   },
+   {
+    "q": "How do you check whether two signatures have the same content?",
+    "options": [
+     "A == B",
+     "A.equals(B)",
+     "A is B",
+     "str(A) == repr(B)"
+    ],
+    "answer": 1,
+    "why": "== compares class identity. equals compares the content."
+   },
+   {
+    "q": "What does priority: int = dspy.OutputField(gt=0, lt=6) do?",
+    "options": [
+     "Nothing. DSPy ignores Pydantic constraints",
+     "It limits the number of output fields",
+     "It retries the call 6 times",
+     "It declares a constraint that DSPy mentions to the model in the prompt"
+    ],
+    "answer": 3,
+    "why": "Signatures are Pydantic models, so constraints work, and the adapter tells the model about them."
+   }
+  ]
+ },
+ "dspya-2": {
+  "title": "Quiz: modules in depth",
+  "questions": [
+   {
+    "q": "How do you register a predictor so that optimizers can find it?",
+    "options": [
+     "Call register_module on it",
+     "Assign it to an attribute of self",
+     "List it in dspy.configure",
+     "Create it inside forward"
+    ],
+    "answer": 1,
+    "why": "Assignment is registration. DSPy walks the attributes of the module, including lists and dicts."
+   },
+   {
+    "q": "What goes wrong with a predictor created inside forward?",
+    "options": [
+     "It cannot call the model",
+     "It raises an error at once",
+     "It runs, but optimizers and save cannot see it",
+     "It runs twice"
+    ],
+    "answer": 2,
+    "why": "A predictor that is not reachable from self is invisible to optimizers and is not saved."
+   },
+   {
+    "q": "Why should you call desk(email=...) and not desk.forward(email=...)?",
+    "options": [
+     "Calling the module adds tracing, usage tracking and callbacks",
+     "forward is private and cannot be called",
+     "forward ignores keyword arguments",
+     "There is no difference"
+    ],
+    "answer": 0,
+    "why": "The call wraps forward with infrastructure. Calling forward directly skips it, and DSPy logs a warning."
+   },
+   {
+    "q": "A module was created before a with dspy.context(lm=strong) block and is called inside it. Which model runs?",
+    "options": [
+     "The model that was configured when the module was created",
+     "No model, because the module is out of date",
+     "Both models, one after another",
+     "The strong model, because settings are read at call time"
+    ],
+    "answer": 3,
+    "why": "Modules look up the current settings on each call, so the override applies."
+   },
+   {
+    "q": "What does a later optimizer run do with a sub-module that is already compiled?",
+    "options": [
+     "It optimizes it again from the start",
+     "It skips it",
+     "It deletes its demos",
+     "It raises an error"
+    ],
+    "answer": 1,
+    "why": "Compiled parts are marked and skipped, so you can optimize an inner part and then the outer program."
+   }
+  ]
+ },
+ "dspya-3": {
+  "title": "Quiz: built-in module variants",
+  "questions": [
+   {
+    "q": "How does a reward function differ from a metric?",
+    "options": [
+     "A reward function needs a labeled example",
+     "A reward function runs after deployment only",
+     "A reward function sees only the inputs and the output, at run time",
+     "There is no difference"
+    ],
+    "answer": 2,
+    "why": "A reward is reward_fn(args, pred). It has no label, so it checks things you can verify on the spot."
+   },
+   {
+    "q": "What does dspy.Refine do that dspy.BestOfN does not?",
+    "options": [
+     "It gives the next attempt advice based on the failed one",
+     "It runs the attempts in parallel",
+     "It uses a second model for every attempt",
+     "It never stops early"
+    ],
+    "answer": 0,
+    "why": "Refine writes feedback after a failed attempt and passes it to the next attempt as a hint."
+   },
+   {
+    "q": "DSPy caches model calls. How does BestOfN still get different answers on each attempt?",
+    "options": [
+     "It switches the cache off for the whole program",
+     "It changes your signature",
+     "It waits for the cache to expire",
+     "Each attempt uses a different rollout ID and temperature 1.0"
+    ],
+    "answer": 3,
+    "why": "The rollout ID is part of the cache key, so each attempt is a fresh sample."
+   },
+   {
+    "q": "For which kind of output is dspy.majority a good fit?",
+    "options": [
+     "Long free-text replies",
+     "Short answers such as labels",
+     "Images",
+     "Tool calls"
+    ],
+    "answer": 1,
+    "why": "majority counts matching answers. Free-text replies almost never match each other."
+   },
+   {
+    "q": "How does dspy.Parallel differ from Module.batch?",
+    "options": [
+     "Parallel is slower",
+     "Parallel can be optimized and saved",
+     "Parallel runs many (module, input) pairs, so the modules can differ",
+     "Parallel works only with async code"
+    ],
+    "answer": 2,
+    "why": "batch runs one module on many inputs. Parallel takes pairs. It is a runner and not a module."
+   }
+  ]
+ },
+ "dspya-4": {
+  "title": "Quiz: RLM",
+  "questions": [
+   {
+    "q": "Where does the large input live during an RLM run?",
+    "options": [
+     "In the system prompt",
+     "In a Python variable inside the sandbox",
+     "In the model's memory",
+     "In a JSON file on disk"
+    ],
+    "answer": 1,
+    "why": "Inputs become sandbox variables. The model sees only metadata and what its code prints."
+   },
+   {
+    "q": "How does the model see the result of code it wrote?",
+    "options": [
+     "Through whatever the code prints",
+     "The whole sandbox state is sent every turn",
+     "It cannot see results",
+     "Through the return value of the last line"
+    ],
+    "answer": 0,
+    "why": "print is the only way the model sees a result, and the output is cut at max_output_chars."
+   },
+   {
+    "q": "What does llm_query(prompt) do inside the sandbox?",
+    "options": [
+     "It ends the loop",
+     "It searches the web",
+     "It saves a variable",
+     "It asks a sub-model one question, for example about one chunk"
+    ],
+    "answer": 3,
+    "why": "llm_query is the recursive part. The code can ask another model about small pieces."
+   },
+   {
+    "q": "The loop reaches max_iters and the model never called SUBMIT. What happens?",
+    "options": [
+     "RLM returns empty outputs",
+     "RLM starts again from the beginning",
+     "RLM does one extra pass that reads the history and produces the outputs",
+     "The sandbox is saved for later"
+    ],
+    "answer": 2,
+    "why": "A second predictor reads the full history and produces the outputs, so you still get an answer."
+   },
+   {
+    "q": "Why should you avoid dspy.LocalInterpreter for model-written code?",
+    "options": [
+     "It is slower than the default",
+     "It can reach your files, environment and network",
+     "It does not support print",
+     "It cannot run Python"
+    ],
+    "answer": 1,
+    "why": "LocalInterpreter is normal Python in a local process. Use it only with code you trust."
+   }
+  ]
+ },
+ "dspya-5": {
+  "title": "Quiz: Flex",
+  "questions": [
+   {
+    "q": "What does GEPA rewrite when it optimizes a dspy.Flex?",
+    "options": [
+     "Only the docstring",
+     "Only the demos",
+     "The model weights",
+     "The source code of the module"
+    ],
+    "answer": 3,
+    "why": "A Flex stores its implementation as source in module_src, and GEPA proposes a whole new class."
+   },
+   {
+    "q": "What does a new Flex with no tools start as?",
+    "options": [
+     "A single dspy.Predict over your signature",
+     "An empty module that raises an error",
+     "A ReAct agent",
+     "A fine-tuned model"
+    ],
+    "answer": 0,
+    "why": "It is runnable at once. The baseline is one Predict, or an RLM when you pass tools."
+   },
+   {
+    "q": "GEPA proposes code that does not parse. What happens?",
+    "options": [
+     "The whole optimization crashes",
+     "Your original program is deleted",
+     "The candidate gets the failure score and the search continues",
+     "DSPy asks you to fix the code"
+    ],
+    "answer": 2,
+    "why": "Broken candidates only score badly. Bad code loses the same way a bad prompt loses."
+   },
+   {
+    "q": "What does max_predictor_calls limit?",
+    "options": [
+     "The number of candidates GEPA tries",
+     "The number of model calls in one call of the module",
+     "The number of tools",
+     "The length of the code"
+    ],
+    "answer": 1,
+    "why": "It counts model calls per forward and defaults to 100, so runaway generated code stops."
+   },
+   {
+    "q": "Which optimizers can improve the inside of a Flex?",
+    "options": [
+     "All of them",
+     "BootstrapFewShot only",
+     "None",
+     "Only GEPA"
+    ],
+    "answer": 3,
+    "why": "A Flex is one unit. Its inner predictors are rebuilt each call, so other optimizers cannot see them."
+   }
+  ]
+ },
+ "dspya-6": {
+  "title": "Quiz: tools and MCP",
+  "questions": [
+   {
+    "q": "What does the model see about a tool?",
+    "options": [
+     "Its source code",
+     "Its past results",
+     "Its name, description and argument schema",
+     "The file it is defined in"
+    ],
+    "answer": 2,
+    "why": "DSPy builds a name, a description and an argument schema from your function. The model never sees the code."
+   },
+   {
+    "q": "Who runs the tool function?",
+    "options": [
+     "DSPy runs it after checking the arguments",
+     "The model runs it",
+     "The provider's server runs it",
+     "The user runs it by hand"
+    ],
+    "answer": 0,
+    "why": "The model only asks. DSPy validates the arguments against the schema and makes the call."
+   },
+   {
+    "q": "What happens by default when sync code calls an async tool?",
+    "options": [
+     "It runs normally",
+     "It raises an error unless you allow the conversion",
+     "It is skipped silently",
+     "It runs twice"
+    ],
+    "answer": 1,
+    "why": "You can opt in with dspy.context(allow_tool_async_sync_conversion=True), or run async with acall."
+   },
+   {
+    "q": "How do you turn a tool from an MCP server into a DSPy tool?",
+    "options": [
+     "Copy its code into your project",
+     "dspy.configure(mcp=True)",
+     "It is not possible",
+     "dspy.Tool.from_mcp_tool(session, tool)"
+    ],
+    "answer": 3,
+    "why": "from_mcp_tool builds a dspy.Tool from a live MCP session. MCP tools are async."
+   },
+   {
+    "q": "Your tool raises an error during an agent run. What does DSPy do?",
+    "options": [
+     "It stops the agent and raises at once",
+     "It retries the tool forever",
+     "It reports the error to the model as the tool's result",
+     "It removes the tool"
+    ],
+    "answer": 2,
+    "why": "Errors go back to the model as results, so the model can correct itself. Read the history to notice them."
+   }
+  ]
+ },
+ "dspya-7": {
+  "title": "Quiz: ReAct in depth",
+  "questions": [
+   {
+    "q": "How does a ReAct run end normally in DSPy 3.5?",
+    "options": [
+     "The model writes the word DONE",
+     "The model calls the built-in submit tool with the typed outputs",
+     "A separate extract step reads the history",
+     "The loop always runs to max_iters"
+    ],
+    "answer": 1,
+    "why": "submit takes your output fields as arguments, and DSPy checks their types. There is no separate extractor."
+   },
+   {
+    "q": "What does max_iters count?",
+    "options": [
+     "Model turns",
+     "Tool calls",
+     "Tokens",
+     "Seconds"
+    ],
+    "answer": 0,
+    "why": "It is a turn budget. One turn may contain several tool calls."
+   },
+   {
+    "q": "The turns run out, and the one forced submit call also fails. What do you get?",
+    "options": [
+     "A partial answer",
+     "An empty Prediction",
+     "The last tool result",
+     "An error is raised"
+    ],
+    "answer": 3,
+    "why": "ReAct never returns half-finished outputs. It raises when the forced submission fails."
+   },
+   {
+    "q": "How do you continue a conversation with the same agent?",
+    "options": [
+     "Call dspy.configure again",
+     "Pass the old result.trajectory",
+     "Pass result.history as history= in the next call",
+     "It continues automatically"
+    ],
+    "answer": 2,
+    "why": "result.history records the run. Passing it back lets the agent see the earlier turns."
+   },
+   {
+    "q": "The model asks for two tools in one turn. How does DSPy run them?",
+    "options": [
+     "In parallel threads",
+     "One after another",
+     "Only the first one runs",
+     "It raises an error"
+    ],
+    "answer": 1,
+    "why": "Several calls per turn are allowed, and DSPy executes them sequentially."
+   }
+  ]
+ },
+ "dspya-8": {
+  "title": "Quiz: metrics and evaluation in depth",
+  "questions": [
+   {
+    "q": "Which component reads the feedback in dspy.Prediction(score=..., feedback=...)?",
+    "options": [
+     "dspy.Evaluate",
+     "Every optimizer",
+     "Only GEPA",
+     "The adapter"
+    ],
+    "answer": 2,
+    "why": "Evaluate uses only the score. The feedback text exists for GEPA."
+   },
+   {
+    "q": "What does it mean when trace is not None inside your metric?",
+    "options": [
+     "The metric is being called during optimization",
+     "The program crashed",
+     "The example has no label",
+     "Evaluation is finished"
+    ],
+    "answer": 0,
+    "why": "trace is None during evaluation and a list of steps during optimization, so a metric can be stricter then."
+   },
+   {
+    "q": "Your metric raises an error on one example during dspy.Evaluate. What happens?",
+    "options": [
+     "The whole run stops at once",
+     "The example is removed from the average",
+     "The example is retried forever",
+     "That example gets failure_score and the run continues"
+    ],
+    "answer": 3,
+    "why": "failure_score is 0.0 by default. A bug in the metric can therefore look like a low score."
+   },
+   {
+    "q": "What does calling an Evaluate object return?",
+    "options": [
+     "A plain float",
+     "An EvaluationResult with .score and .results",
+     "A list of strings",
+     "Nothing"
+    ],
+    "answer": 1,
+    "why": "result.results holds one (example, prediction, score) triple per example."
+   },
+   {
+    "q": "How should you check a model-based judge before you trust it?",
+    "options": [
+     "Run it twice",
+     "Use the largest model available",
+     "Score some outputs by hand and compare with the judge",
+     "Raise its threshold"
+    ],
+    "answer": 2,
+    "why": "A judge that disagrees with your own scores is measuring something else."
+   }
+  ]
+ },
+ "dspya-9": {
+  "title": "Quiz: choosing an optimizer",
+  "questions": [
+   {
+    "q": "Which three things can a DSPy optimizer tune?",
+    "options": [
+     "Instructions, demos and weights",
+     "Tokens, temperature and seeds",
+     "Tools, adapters and settings",
+     "Signatures, types and names"
+    ],
+    "answer": 0,
+    "why": "Every optimizer tunes instructions, demos, model weights, or a mix of them."
+   },
+   {
+    "q": "What does compile do to the program you pass in?",
+    "options": [
+     "It changes it in place",
+     "It deletes its demos",
+     "It locks it against further use",
+     "Nothing. It works on a copy and returns a new program"
+    ],
+    "answer": 3,
+    "why": "compile starts from a clean copy, so you can compare several optimizers on the same starting program."
+   },
+   {
+    "q": "You have no way to write useful feedback, only a score. What follows?",
+    "options": [
+     "GEPA becomes stronger",
+     "COPRO or MIPROv2 may do better than GEPA for the same budget",
+     "No optimizer can run",
+     "You must fine-tune"
+    ],
+    "answer": 1,
+    "why": "Only GEPA reads feedback. Without it, GEPA loses its advantage over optimizers that use a plain score."
+   },
+   {
+    "q": "When does the course say you should fine-tune?",
+    "options": [
+     "First, before anything else",
+     "Whenever you have ten examples",
+     "Last, after prompt optimizers have stopped helping",
+     "Never"
+    ],
+    "answer": 2,
+    "why": "The gain after a good prompt optimizer is usually small and sometimes negative, so try prompts first."
+   },
+   {
+    "q": "Your dataset is small and one-sided. Which kind of optimizer should you lean towards?",
+    "options": [
+     "Demo optimizers, because demos generalize best",
+     "Instruction optimizers, because instructions tend to generalize better than demos",
+     "Fine-tuning",
+     "None of them"
+    ],
+    "answer": 1,
+    "why": "Demos tend to overfit a small set. A rule in the instructions usually carries over to new inputs."
+   }
+  ]
+ },
+ "dspya-10": {
+  "title": "Quiz: GEPA in depth",
+  "questions": [
+   {
+    "q": "What is the job of reflection_lm?",
+    "options": [
+     "It runs your program on the examples",
+     "It scores the answers",
+     "It reads failures and writes new instructions",
+     "It stores the logs"
+    ],
+    "answer": 2,
+    "why": "The task model runs the program. The reflection model reads low-scoring traces and proposes a new instruction."
+   },
+   {
+    "q": "How many of auto, max_full_evals and max_metric_calls may you set?",
+    "options": [
+     "Exactly one",
+     "All three",
+     "Any two",
+     "None"
+    ],
+    "answer": 0,
+    "why": "GEPA enforces that only one budget argument is set."
+   },
+   {
+    "q": "Which candidates are on GEPA's frontier?",
+    "options": [
+     "Only the candidate with the best average",
+     "The newest three candidates",
+     "Every candidate ever tried",
+     "Every candidate that is best on at least one validation example"
+    ],
+    "answer": 3,
+    "why": "A candidate with a lower average can still know something the leader does not, so GEPA keeps it."
+   },
+   {
+    "q": "What does a merge do?",
+    "options": [
+     "It joins the training and validation sets",
+     "It builds a candidate that takes instructions from two candidates that win on different examples",
+     "It averages two scores",
+     "It combines two metrics"
+    ],
+    "answer": 1,
+    "why": "Merge tries to keep the strengths of both parents. max_merge_invocations caps how often it happens."
+   },
+   {
+    "q": "You return a bare float from the metric. What does GEPA do?",
+    "options": [
+     "It raises an error",
+     "It stops after one step",
+     "It runs, but the reflection model sees only a generic line about the score",
+     "It converts the float to feedback with a model call"
+    ],
+    "answer": 2,
+    "why": "GEPA does not complain. It simply learns much less, because the feedback is the teaching signal."
+   }
+  ]
+ },
+ "dspya-11": {
+  "title": "Quiz: the BootstrapFewShot family",
+  "questions": [
+   {
+    "q": "Where do the demos chosen by these optimizers end up?",
+    "options": [
+     "In the signature docstring",
+     "In the demos list of each predictor",
+     "In dspy.settings",
+     "In the model weights"
+    ],
+    "answer": 1,
+    "why": "Every predictor has a plain demos list. The optimizers fill it, and save stores it."
+   },
+   {
+    "q": "What is a bootstrapped demo?",
+    "options": [
+     "A full run of the program that passed your metric",
+     "A random training example",
+     "A demo written by hand",
+     "An example from the test set"
+    ],
+    "answer": 0,
+    "why": "The teacher runs each example, and passing runs are kept with the input and output of every step."
+   },
+   {
+    "q": "What does LabeledFewShot cost in model calls at compile time?",
+    "options": [
+     "One per example",
+     "One per candidate",
+     "Hundreds",
+     "None"
+    ],
+    "answer": 3,
+    "why": "It only samples training examples. It is the honest baseline to beat."
+   },
+   {
+    "q": "How does KNNFewShot differ from the others?",
+    "options": [
+     "It needs no training set",
+     "It writes rules",
+     "It picks the demos nearest to each input at call time",
+     "It fine-tunes the model"
+    ],
+    "answer": 2,
+    "why": "It embeds the training set once and picks neighbours per call. Each call pays for a small bootstrap."
+   },
+   {
+    "q": "Your metric gives different answers for the same input. Why is that a problem here?",
+    "options": [
+     "It makes compile faster but less accurate",
+     "The demos are chosen by the metric, so they become a product of chance",
+     "It has no effect",
+     "It causes an error at load time"
+    ],
+    "answer": 1,
+    "why": "A flaky metric corrupts demo selection. Make it deterministic, or use BootstrapRS with a validation set."
+   }
+  ]
+ },
+ "dspya-12": {
+  "title": "Quiz: adapters",
+  "questions": [
+   {
+    "q": "What does an adapter do?",
+    "options": [
+     "It chooses the cheapest model",
+     "It optimizes the instructions",
+     "It stores the API key",
+     "It formats the signature and inputs into a prompt and parses the reply into typed values"
+    ],
+    "answer": 3,
+    "why": "The adapter sits between the signature and the model, in both directions."
+   },
+   {
+    "q": "Which adapter does DSPy use when you set none?",
+    "options": [
+     "JSONAdapter",
+     "ChatAdapter",
+     "XMLAdapter",
+     "TwoStepAdapter"
+    ],
+    "answer": 2,
+    "why": "The default is XMLAdapter, which wraps each field in tags."
+   },
+   {
+    "q": "Why can JSONAdapter be more reliable with a model that supports structured output?",
+    "options": [
+     "The provider can force the reply to match your JSON schema",
+     "It makes two model calls",
+     "It uses a larger model",
+     "It skips parsing"
+    ],
+    "answer": 0,
+    "why": "With a JSON schema enforced at decoding time, the model cannot produce a reply of another shape."
+   },
+   {
+    "q": "How do you load a local image file in current DSPy?",
+    "options": [
+     "dspy.Image(\"chart.png\")",
+     "dspy.Image.from_path(\"chart.png\")",
+     "dspy.Image.from_file(\"chart.png\")",
+     "dspy.load(\"chart.png\")"
+    ],
+    "answer": 1,
+    "why": "The constructor never touches the disk or the network. Use from_path for files and from_url to download."
+   },
+   {
+    "q": "Why should you switch off use_json_adapter_fallback in tests?",
+    "options": [
+     "It makes tests faster",
+     "It is deprecated",
+     "The silent fallback can hide a prompt that often fails to parse",
+     "It changes the signature"
+    ],
+    "answer": 2,
+    "why": "ChatAdapter quietly retries with JSONAdapter on a parse error, which can hide real failures."
+   }
+  ]
+ },
+ "dspya-13": {
+  "title": "Quiz: settings and context",
+  "questions": [
+   {
+    "q": "Where does a read of dspy.settings.lm look first?",
+    "options": [
+     "The override set by dspy.context, then the global value",
+     "The global value, then the override",
+     "A file on disk",
+     "The module's constructor arguments"
+    ],
+    "answer": 0,
+    "why": "A read checks the temporary layer first and falls through to the global layer."
+   },
+   {
+    "q": "A second thread calls dspy.configure. What happens outside a notebook?",
+    "options": [
+     "Both threads share the new settings",
+     "The call is ignored",
+     "The program exits",
+     "It raises RuntimeError"
+    ],
+    "answer": 3,
+    "why": "The first thread that calls configure owns it. Elsewhere, use dspy.context."
+   },
+   {
+    "q": "Which of these does NOT see an override made in a with dspy.context block?",
+    "options": [
+     "asyncio tasks",
+     "Module.batch workers",
+     "A plain threading.Thread",
+     "dspy.Parallel workers"
+    ],
+    "answer": 2,
+    "why": "DSPy's own tools copy the override into workers. Plain threads fall back to the global setting, with no warning."
+   },
+   {
+    "q": "Where do you set temperature?",
+    "options": [
+     "dspy.configure(temperature=...)",
+     "On the model: dspy.LM(..., temperature=...)",
+     "In the signature",
+     "In the adapter"
+    ],
+    "answer": 1,
+    "why": "Options that belong to one model live on dspy.LM. Settings holds only program-wide options."
+   },
+   {
+    "q": "How do you see the tokens one call used?",
+    "options": [
+     "dspy.inspect_history()",
+     "Read the saved JSON",
+     "Turn on track_usage, then call result.get_lm_usage()",
+     "It is not possible"
+    ],
+    "answer": 2,
+    "why": "With track_usage=True, a Prediction carries the usage of all the steps inside the call."
+   }
+  ]
+ },
+ "dspya-14": {
+  "title": "Quiz: saving and loading",
+  "questions": [
+   {
+    "q": "What is the default, recommended way to save a program?",
+    "options": [
+     "A pickle of the whole program",
+     "A screenshot of the prompt",
+     "A database record",
+     "State as JSON: program.save(\"name.json\")"
+    ],
+    "answer": 3,
+    "why": "JSON state is safe to load, readable and small. Use the whole-program path only when the loader lacks your code."
+   },
+   {
+    "q": "Is the API key written to a saved file?",
+    "options": [
+     "Never",
+     "Yes, always",
+     "Only in JSON files",
+     "Only with save_program=True"
+    ],
+    "answer": 0,
+    "why": "API keys are never serialized, and no flag turns that on. Configure the model before you use a loaded program."
+   },
+   {
+    "q": "Why does loading a pickle need allow_pickle=True?",
+    "options": [
+     "Pickles are larger",
+     "A pickle can run code while it loads, so you must decide to trust it",
+     "Pickles are deprecated",
+     "To make loading faster"
+    ],
+    "answer": 1,
+    "why": "The switch does not make the file safe. It makes you stop and decide whether you trust the source."
+   },
+   {
+    "q": "What happens by default to api_base in a saved model setting when you load?",
+    "options": [
+     "It is used as saved",
+     "It is replaced with the OpenAI address",
+     "It is dropped unless you pass allow_unsafe_lm_state=True",
+     "It causes an error"
+    ],
+    "answer": 2,
+    "why": "Endpoints are stripped so that a file from someone else cannot redirect your prompts to their server."
+   },
+   {
+    "q": "How do you load a state-only JSON file?",
+    "options": [
+     "dspy.load(\"file.json\") with no other step",
+     "Build the program the same way as before, then call program.load(\"file.json\")",
+     "Paste the JSON into the docstring",
+     "Call dspy.configure(state=...)"
+    ],
+    "answer": 1,
+    "why": "The file has no class definitions, so you build the program first and then fill it."
+   }
+  ]
+ }
+}

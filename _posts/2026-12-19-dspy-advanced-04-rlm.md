@@ -129,6 +129,12 @@ RLM makes many model calls. Do not use it for small inputs.
 2. Print `result.trajectory`. How did the model search?
 3. Set `max_llm_calls=3` and run again. What changes?
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-4" %}
+
 ## Summary
 
 - RLM keeps a big input in a sandbox variable and lets the model explore it with code.

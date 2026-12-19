@@ -157,6 +157,12 @@ A tool does real things with real permissions.
 2. Remove the docstring from one and run your agent on five inputs. Does it still pick the right tool?
 3. Make one tool raise an error and look at how the agent reacts.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-6" %}
+
 ## Summary
 
 - A tool is a function plus a name, a description and an argument schema.

@@ -121,6 +121,12 @@ results = dspy.Parallel(num_threads=4)(pairs)
 2. Change it to `Refine`. Use `inspect_history` to find the hint that DSPy added.
 3. Ask for `n=5` urgency samples on a tricky email and print all five before you call `majority`.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-3" %}
+
 ## Summary
 
 - A reward function judges one answer at run time, with no label.

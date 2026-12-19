@@ -136,6 +136,12 @@ Step 4 matters more than it looks. The JSON only fits the code that produced it.
 2. Change one word in the instructions by hand, load the file and run the program. You have just edited a prompt without touching code.
 3. Save with `save_program=True` and load it in a fresh Python session without importing your class.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-14" %}
+
 ## Summary
 
 - Save state as JSON by default, and load it into a program you build the same way.

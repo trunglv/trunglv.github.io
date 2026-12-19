@@ -136,6 +136,12 @@ Start with the simplest metric that catches your real failures. You can make it 
 2. Split them into train, validation and test.
 3. Score `Predict` and `ChainOfThought` on the validation set with `triage_score`. Which is better, and by how much?
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspy-4" %}
+
 ## Summary
 
 - An example is an input plus a label, and `.with_inputs` says which is which.

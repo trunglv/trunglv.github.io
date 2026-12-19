@@ -151,6 +151,12 @@ One detail can hide this from you. DSPy caches model calls by default, so when y
 2. Compare the answers. Where do they differ? Read `result.reasoning` for those.
 3. Add a third step to `SupportDesk` that translates the reply into Vietnamese.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspy-3" %}
+
 ## Summary
 
 - A module is a strategy. The signature stays the same when you change it.

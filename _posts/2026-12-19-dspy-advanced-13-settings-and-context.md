@@ -159,6 +159,12 @@ Each read returns the value in effect at that point, with overrides applied.
 2. Inside that block, start a plain `threading.Thread` that calls your module. Which model did it use?
 3. Turn on `track_usage` and compare the tokens of `Predict` and `ChainOfThought` on the same input.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-13" %}
+
 ## Summary
 
 - `configure` sets global defaults once. `context` overrides them for a block.

@@ -161,6 +161,12 @@ Step 7 is the reward. With hand-written prompts, a new model means days of rewri
 - [Tutorials](https://dspy.ai/current/tutorials/) cover RAG, agents, classification and more.
 - The [cheatsheet](https://dspy.ai/current/cheatsheet/) and the [API reference](https://dspy.ai/current/api/) are for when you know what you are looking for.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspy-5" %}
+
 ## Summary
 
 - An optimizer runs your program, studies the failures, rewrites the prompt and keeps the best version.

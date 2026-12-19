@@ -164,6 +164,12 @@ adapter = dspy.ChatAdapter(use_json_adapter_fallback=False)
 2. Add an output of type `list[dict]` and see how each adapter describes it to the model.
 3. Evaluate your program under both adapters. Does the score change?
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-12" %}
+
 ## Summary
 
 - An adapter formats the prompt and parses the reply, in five steps.

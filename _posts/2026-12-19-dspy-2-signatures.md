@@ -131,6 +131,12 @@ Write a class signature called `ExtractContact`. It takes an `email` and returns
 
 Run it on two emails you make up, one with an address in the text and one without. Then call `dspy.inspect_history(n=1)` and find where your docstring and field names appear in the prompt.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspy-2" %}
+
 ## Summary
 
 - A signature says what goes in and what comes out. It contains no prompt text.

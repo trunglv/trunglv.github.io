@@ -134,6 +134,12 @@ Flex needs a metric you trust even more than usual, because the optimizer has mo
 2. Run GEPA with `auto="light"` and print the new `module_src`.
 3. Explain in two sentences what the new code does differently.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-5" %}
+
 ## Summary
 
 - A Flex stores its implementation as source code, and GEPA rewrites that code.

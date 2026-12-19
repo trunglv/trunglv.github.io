@@ -1,0 +1,113 @@
+{% assign quiz = site.data.dspy_quizzes[include.id] %}
+<div class="dq" id="dq-{{ include.id }}">
+  <style>
+    .dq { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-card-bg); padding: 22px; margin: 28px 0; }
+    .dq-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .dq-title { font-weight: 700; color: var(--color-text); }
+    .dq-progress { font-size: 0.85rem; color: var(--color-text-muted); }
+    .dq-q h4 { margin: 0 0 12px; font-size: 1rem; color: var(--color-text); }
+    .dq-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.95rem; padding: 10px 14px; margin: 8px 0; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); color: var(--color-text); cursor: pointer; }
+    .dq-opt:hover:not(:disabled) { border-color: var(--color-accent); }
+    .dq-opt:disabled { cursor: default; }
+    .dq-opt.right { border-color: #139e8c; background: rgba(19, 158, 140, 0.12); }
+    .dq-opt.wrong { border-color: #c0392b; background: rgba(192, 57, 43, 0.10); }
+    .dq-why { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 0.92rem; color: var(--color-text); }
+    .dq-why.on { display: block; }
+    .dq-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; }
+    .dq-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-card-bg); color: var(--color-text); cursor: pointer; }
+    .dq-btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-contrast); }
+    .dq-btn:disabled { opacity: 0.4; cursor: default; }
+    .dq-score { display: none; }
+    .dq-score.on { display: block; }
+    .dq-score strong { font-size: 1.2rem; color: var(--color-accent); }
+  </style>
+
+  <div class="dq-head">
+    <span class="dq-title">{{ quiz.title }}</span>
+    <span class="dq-progress" data-dq="progress"></span>
+  </div>
+
+  <div class="dq-q" data-dq="question">
+    <h4 data-dq="text"></h4>
+    <div data-dq="options"></div>
+    <div class="dq-why" data-dq="why" aria-live="polite"></div>
+  </div>
+
+  <div class="dq-score" data-dq="score">
+    <p>You scored <strong data-dq="total"></strong> out of <span data-dq="of"></span>.</p>
+    <p data-dq="comment"></p>
+  </div>
+
+  <div class="dq-nav" data-dq="nav">
+    <button type="button" class="dq-btn" data-dq="prev" disabled>Previous</button>
+    <button type="button" class="dq-btn primary" data-dq="next" disabled>Next</button>
+  </div>
+
+  <noscript><p>This quiz needs JavaScript.</p></noscript>
+
+  <script>
+    (function () {
+      var root = document.getElementById('dq-{{ include.id }}');
+      if (!root) return;
+      var Q = {{ quiz.questions | jsonify }};
+      function el(name) { return root.querySelector('[data-dq="' + name + '"]'); }
+
+      var total = Q.length, current = 0, score = 0, answered = [];
+      var text = el('text'), opts = el('options'), why = el('why'), progress = el('progress');
+      var prev = el('prev'), next = el('next');
+      el('of').textContent = total;
+
+      function render() {
+        var item = Q[current];
+        text.textContent = (current + 1) + '. ' + item.q;
+        opts.innerHTML = '';
+        item.options.forEach(function (label, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dq-opt';
+          b.textContent = label;
+          b.addEventListener('click', function () { choose(i); });
+          if (answered[current] !== undefined) {
+            b.disabled = true;
+            if (i === item.answer) b.classList.add('right');
+            if (i === answered[current] && i !== item.answer) b.classList.add('wrong');
+          }
+          opts.appendChild(b);
+        });
+        if (answered[current] !== undefined) {
+          why.textContent = (answered[current] === item.answer ? 'Correct. ' : 'Not quite. ') + item.why;
+          why.classList.add('on');
+        } else {
+          why.textContent = '';
+          why.classList.remove('on');
+        }
+        progress.textContent = (current + 1) + ' / ' + total;
+        prev.disabled = current === 0;
+        next.disabled = answered[current] === undefined;
+        next.textContent = current === total - 1 ? 'See score' : 'Next';
+      }
+
+      function choose(i) {
+        if (answered[current] !== undefined) return;
+        answered[current] = i;
+        if (i === Q[current].answer) score++;
+        render();
+      }
+
+      function finish() {
+        el('score').classList.add('on');
+        el('total').textContent = score;
+        el('comment').textContent = score === total ? 'Excellent. You have this lesson.'
+          : score >= total - 2 ? 'Good. Re-read the parts behind the questions you missed.'
+          : 'Worth a second read of the lesson, then try again.';
+        el('question').style.display = 'none';
+        el('nav').style.display = 'none';
+        progress.textContent = 'Done';
+      }
+
+      prev.addEventListener('click', function () { if (current > 0) { current--; render(); } });
+      next.addEventListener('click', function () { if (current < total - 1) { current++; render(); } else { finish(); } });
+      render();
+    })();
+  </script>
+</div>

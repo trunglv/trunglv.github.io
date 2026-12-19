@@ -139,6 +139,12 @@ Demos and instructions fix different problems, and you can use both. One way is 
 2. Print `compiled.triage.demos`. Which are bootstrapped and which are plain?
 3. Run `BootstrapRS` with 8 candidates. Did the search beat its three built-in baselines?
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-11" %}
+
 ## Summary
 
 - All five optimizers fill the `demos` list of each predictor.

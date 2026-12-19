@@ -120,6 +120,12 @@ This prints the last call: the instructions, your input and the model's raw repl
 2. Run the first program with two questions of your own.
 3. Call `dspy.inspect_history(n=1)` and read the prompt. Which parts came from your field names?
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspy-1" %}
+
 ## Summary
 
 - Hand-written prompts break when the model or the task changes, and you cannot measure them.
