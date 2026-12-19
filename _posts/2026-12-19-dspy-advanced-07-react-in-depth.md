@@ -158,6 +158,12 @@ Two more points. These names are now reserved: the inputs `history`, `tools` and
 2. Print `result.history.messages` and find a turn with two tool calls.
 3. Run a follow-up question with `history=` and check that the agent remembers the first answer.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-7" %}
+
 ## Summary
 
 - A ReAct run ends with a typed `submit` call.

@@ -162,6 +162,12 @@ This is kind to long runs and dangerous for your numbers. A bug in the metric lo
 2. Write a metric that is strict when `trace` is set and gives part marks when it is not.
 3. Run `Evaluate` with `display_table=5`, then print every failed example from `result.results`.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-8" %}
+
 ## Summary
 
 - A metric returns a bool, a float, or a `Prediction` with score and feedback.

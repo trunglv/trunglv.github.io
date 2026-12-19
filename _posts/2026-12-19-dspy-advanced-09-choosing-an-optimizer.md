@@ -123,6 +123,12 @@ print(evaluate(program).score, evaluate(a).score, evaluate(b).score)
 2. Run `LabeledFewShot` and `BootstrapFewShot` and compare both with the unoptimized program on your test set.
 3. Write down what each run cost in model calls. Was the gain worth it?
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-9" %}
+
 ## Summary
 
 - Optimizers tune instructions, demos or weights.

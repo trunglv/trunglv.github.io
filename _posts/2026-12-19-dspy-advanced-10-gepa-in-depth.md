@@ -157,6 +157,12 @@ optimized.save("triage_gepa.json")
 2. Run GEPA with `auto="light"` and `track_stats=True`.
 3. Print `val_aggregate_scores` and `parents`. Draw the family tree of the winning candidate.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-10" %}
+
 ## Summary
 
 - GEPA uses a task model to run and a reflection model to rewrite.

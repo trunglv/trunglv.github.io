@@ -134,6 +134,12 @@ This is the per-module form of `dspy.inspect_history`.
 2. Move one predictor into `forward`. Print `named_predictors()` again. What is missing?
 3. Give the two steps different models with `set_lm`, then call `desk.get_lm()` and read the error.
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-2" %}
+
 ## Summary
 
 - Assigning a predictor to `self` registers it. Anything not reachable from `self` is invisible.

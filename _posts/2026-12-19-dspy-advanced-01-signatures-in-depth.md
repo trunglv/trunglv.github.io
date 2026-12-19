@@ -122,6 +122,12 @@ A good test from the docs: if you rewrite the docstring every time you switch mo
 2. Print `.instructions` for both. Are they equal? Check with `equals`.
 3. Give `priority` an impossible range, such as `gt=10, lt=5`, and look at the prompt with `dspy.inspect_history(n=1)`. Where does the constraint appear?
 
+## Quiz
+
+Five questions on this lesson. Pick an answer to see whether it is right and why.
+
+{% include dspy-quiz.html id="dspya-1" %}
+
 ## Summary
 
 - A signature is a Pydantic model with instructions, input fields and output fields.
