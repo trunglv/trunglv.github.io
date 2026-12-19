@@ -3,3 +3,8 @@
   code: CCDV-P
   url: /courses/ccdv-p/
   summary: "Tutor-style study notes for the CCDV-P exam: one article per sub-skill, with diagrams and an exam drill at the end of each."
+- id: dspy
+  title: "DSPy: Program, Don't Prompt"
+  code: DSPy
+  url: /courses/dspy/
+  summary: "A short course on DSPy, the Python framework for building AI systems from signatures, modules and optimizers instead of hand-written prompts."
