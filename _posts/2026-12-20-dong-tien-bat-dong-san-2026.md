@@ -4,6 +4,7 @@ slug: "dong-tien-bat-dong-san-2026"
 date: 2026-12-20 09:00:00 +0700
 categories: [finance]
 lang: vi
+image: /assets/images/posts/dong-tien-bat-dong-san-2026-banner.png
 ---
 
 Năm 2026, tiền vẫn chảy vào bất động sản Việt Nam, nhưng không chảy đều. Tính đến cuối tháng 8, dư nợ ngân hàng cho chủ đầu tư tăng 19,59% so với cuối 2025, trong khi dư nợ vay mua nhà chỉ tăng 1,02%. Số giao dịch nhà đất giảm dần qua từng quý. Bài này đi qua bốn kênh vốn chính, nơi tiền đang đến và đang rời đi, sức khỏe của một số doanh nghiệp niêm yết, và áp lực của năm 2027. Mục tiêu là cung cấp một khung đọc số liệu, không phải khuyến nghị mua hay bán.
