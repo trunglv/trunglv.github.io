@@ -7,6 +7,8 @@ lang: vi
 image: /assets/images/posts/dau-tu-cong-va-ha-tang-2026-banner.png
 ---
 
+![Đầu tư công và hạ tầng 2026: tiền ra nhanh hơn, công trình lớn vẫn trượt mốc]({{ "/assets/images/posts/dau-tu-cong-va-ha-tang-2026-banner.png" | relative_url }})
+
 Năm 2026, ngân sách chi cho hạ tầng nhanh hơn hẳn năm trước. Đến cuối tháng 11, cả nước giải ngân 809.386 tỷ đồng vốn đầu tư công, bằng 83,5% kế hoạch Thủ tướng giao và nhiều hơn cùng kỳ 256.136 tỷ đồng. Nhưng tiền ra nhanh không có nghĩa là công trình về đích đúng hẹn, và cũng không có nghĩa là cổ đông của nhóm doanh nghiệp xây dựng được hưởng lợi. Bài này đi qua số giải ngân, tiến độ các dự án lớn, nguồn tiền, sức khỏe doanh nghiệp liên quan và tác động lên bất động sản. Mục tiêu là cung cấp một khung đọc số liệu, không phải khuyến nghị mua hay bán.
 
 **Lưu ý về số liệu:** số liệu trong bài được tổng hợp từ các nguồn công khai đến ngày 20/12/2026 bằng công cụ tìm kiếm AI (Perplexity), và chưa được đối chiếu lại với từng văn bản gốc. Chưa có số quyết toán cả năm. Bài này là phần tiếp theo của bài [Dòng tiền bất động sản 2026]({% post_url 2026-12-20-dong-tien-bat-dong-san-2026 %}).
