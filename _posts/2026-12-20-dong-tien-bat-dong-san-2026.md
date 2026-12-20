@@ -9,7 +9,8 @@ image: /assets/images/posts/dong-tien-bat-dong-san-2026-banner.png
 
 Năm 2026, tiền vẫn chảy vào bất động sản Việt Nam, nhưng không chảy đều. Tính đến cuối tháng 8, dư nợ ngân hàng cho chủ đầu tư tăng 19,59% so với cuối 2025, trong khi dư nợ vay mua nhà chỉ tăng 1,02%. Số giao dịch nhà đất giảm dần qua từng quý. Bài này đi qua bốn kênh vốn chính, nơi tiền đang đến và đang rời đi, sức khỏe của một số doanh nghiệp niêm yết, và áp lực của năm 2027. Mục tiêu là cung cấp một khung đọc số liệu, không phải khuyến nghị mua hay bán.
 
-Số liệu trong bài được tổng hợp từ các nguồn công khai đến ngày 20/12/2026 bằng công cụ tìm kiếm AI (Perplexity), và chưa được đối chiếu lại với từng văn bản gốc. Chưa có số chốt quý IV và cả năm. Các tổ chức dùng phạm vi thống kê khác nhau, nên bài không cộng gộp các chuỗi số của nhiều nguồn.
+**Lưu ý về số liệu:** số liệu trong bài được tổng hợp từ các nguồn công khai đến ngày 20/12/2026 bằng công cụ tìm kiếm AI (Perplexity), và chưa được đối chiếu lại với từng văn bản gốc. Chưa có số chốt quý IV và cả năm. Các tổ chức dùng phạm vi thống kê khác nhau, nên bài không cộng gộp các chuỗi số của nhiều nguồn.
+{: .callout-warn}
 
 {% include toc.html %}
 
@@ -45,7 +46,7 @@ Sơ đồ cho thấy điểm chính của cả năm: ngân hàng bơm tiền cho
 Ba điểm cần chú ý:
 
 - **Hai nhóm vay đi ngược nhau.** Dư nợ kinh doanh bất động sản tăng 19,59%, còn dư nợ tiêu dùng và tự sử dụng (chủ yếu là vay mua nhà) tăng 1,02%.
-- **Lãi vay mua nhà ở mức cao.** Khảo sát tháng 12/2026 ghi nhận lãi suất ưu đãi ban đầu khoảng 8,5% đến 12% một năm, sau đó thả nổi khoảng 13% đến 16% một năm. Đây là mức chào của một số ngân hàng, không phải bình quân toàn thị trường.
+- **Lãi vay mua nhà ở mức cao.**{: .warn} Khảo sát tháng 12/2026 ghi nhận lãi suất ưu đãi ban đầu khoảng 8,5% đến 12% một năm, sau đó thả nổi khoảng 13% đến 16% một năm. Đây là mức chào của một số ngân hàng, không phải bình quân toàn thị trường.
 - **Ngân hàng Nhà nước kiểm soát có chọn lọc.** Trong năm 2026, tăng trưởng dư nợ bất động sản của mỗi ngân hàng không được vượt tốc độ tăng tín dụng chung của chính ngân hàng đó. Nhà ở xã hội, khu công nghiệp và một phần du lịch nghỉ dưỡng được loại trừ khi tính giới hạn này.
 
 Tỷ lệ nợ xấu của tín dụng bất động sản là 2,3% vào cuối tháng 5 và 2,39% vào cuối tháng 8. Chưa có quy định nào của Ngân hàng Nhà nước áp riêng cho người mua căn nhà thứ hai; các thông tin về việc này mới là đề xuất.
@@ -86,10 +87,11 @@ Theo Hội Môi giới Bất động sản Việt Nam (VARS), tỷ lệ hấp th
 {% include bds-hap-thu-chart.html %}
 
 - **Nơi tiền đang đến:** khu công nghiệp (nhà xưởng và kho xây sẵn lấp đầy trên 90%), nghỉ dưỡng có khả năng khai thác (hấp thụ 58,62% trong quý III), và căn hộ vừa túi tiền.
-- **Nơi tiền đang rời:** đất nền (giao dịch quý III giảm khoảng 34% so với cùng kỳ; ở Đà Nẵng chỉ bán được 4% nguồn cung sơ cấp) và nhà phố, biệt thự giá trị lớn (hấp thụ 18% đến 24%).
-- **Căn hộ Hà Nội và TP.HCM:** hấp thụ quý III chỉ 34% đến 37%. Giá rao thứ cấp bắt đầu giảm; tại Hà Nội, Batdongsan.com.vn ghi nhận giá rao chung cư giảm khoảng 5% và đất nền giảm khoảng 10% trong quý III.
+- **Nơi tiền đang rời:**{: .warn} đất nền (giao dịch quý III giảm khoảng 34% so với cùng kỳ; ở Đà Nẵng chỉ bán được 4% nguồn cung sơ cấp) và nhà phố, biệt thự giá trị lớn (hấp thụ 18% đến 24%).
+- **Căn hộ Hà Nội và TP.HCM:**{: .warn} hấp thụ quý III chỉ 34% đến 37%. Giá rao thứ cấp bắt đầu giảm; tại Hà Nội, Batdongsan.com.vn ghi nhận giá rao chung cư giảm khoảng 5% và đất nền giảm khoảng 10% trong quý III.
 
 > **Lưu ý khi đọc giá:** giá bình quân sơ cấp của các hãng tư vấn thay đổi mạnh theo cơ cấu dự án mở bán trong quý. Một mức giảm của giá bình quân không có nghĩa là từng dự án giảm giá tương ứng.
+{: .callout-warn}
 
 ## Phần 6: Sức khỏe doanh nghiệp niêm yết
 
@@ -107,8 +109,8 @@ Bảng dưới là số lũy kế 9 tháng 2026 theo báo cáo hợp nhất, đ�
 
 Đọc bảng này cần chú ý hai điểm:
 
-- **Có lãi chưa chắc có tiền.** Bốn trong bảy doanh nghiệp báo lãi nhưng dòng tiền từ hoạt động kinh doanh âm.
-- **Lợi nhuận không phải lúc nào cũng đến từ bán nhà.** Khang Điền và Phát Đạt có lợi nhuận sau thuế cao hơn cả doanh thu thuần, vì phần lớn lợi nhuận đến từ thu nhập tài chính và chuyển nhượng.
+- **Có lãi chưa chắc có tiền.**{: .warn} Bốn trong bảy doanh nghiệp báo lãi nhưng dòng tiền từ hoạt động kinh doanh âm.
+- **Lợi nhuận không phải lúc nào cũng đến từ bán nhà.**{: .warn} Khang Điền và Phát Đạt có lợi nhuận sau thuế cao hơn cả doanh thu thuần, vì phần lớn lợi nhuận đến từ thu nhập tài chính và chuyển nhượng.
 
 Ở quy mô toàn ngành, Cục Thống kê ghi nhận 5.275 doanh nghiệp bất động sản thành lập mới trong 11 tháng (tăng 1,8%) và 3.543 doanh nghiệp hoàn tất giải thể (tăng 99,3%).
 
@@ -122,9 +124,9 @@ Những thay đổi chính sách ảnh hưởng trực tiếp đến chi phí v�
 
 Sang năm 2027, rủi ro lớn nhất nằm ở việc tái cấp vốn:
 
-- **Trái phiếu đáo hạn.** Các ước tính cho trái phiếu bất động sản đáo hạn năm 2027 nằm trong khoảng 126.500 đến 156.521 tỷ đồng tùy tổ chức, dồn nhiều vào quý II.
-- **Khoảng trống vốn.** Pinetree Research ước tính nguồn vốn mới của chủ đầu tư năm 2027 có thể giảm khoảng 198.000 tỷ đồng, trong khi nghĩa vụ trả nợ tăng khoảng 85.000 tỷ đồng. Đây là mô hình của một tổ chức phân tích, không phải thống kê chính thức.
-- **Chậm trả.** Tính đến tháng 9, có 28 lô trái phiếu bất động sản chậm trả với tổng giá trị 28.558 tỷ đồng.
+- **Trái phiếu đáo hạn.**{: .danger} Các ước tính cho trái phiếu bất động sản đáo hạn năm 2027 nằm trong khoảng 126.500 đến 156.521 tỷ đồng tùy tổ chức, dồn nhiều vào quý II.
+- **Khoảng trống vốn.**{: .danger} Pinetree Research ước tính nguồn vốn mới của chủ đầu tư năm 2027 có thể giảm khoảng 198.000 tỷ đồng, trong khi nghĩa vụ trả nợ tăng khoảng 85.000 tỷ đồng. Đây là mô hình của một tổ chức phân tích, không phải thống kê chính thức.
+- **Chậm trả.**{: .danger} Tính đến tháng 9, có 28 lô trái phiếu bất động sản chậm trả với tổng giá trị 28.558 tỷ đồng.
 
 Savills nêu ba phân khúc có cơ sở thu hút vốn tổ chức trong năm 2027: bất động sản công nghiệp, khách sạn và nghỉ dưỡng, văn phòng chất lượng cao tại TP.HCM.
 
