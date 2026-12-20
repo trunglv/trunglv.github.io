@@ -7,6 +7,8 @@ lang: vi
 image: /assets/images/posts/dong-tien-bat-dong-san-2026-banner.png
 ---
 
+![Dòng tiền bất động sản 2026: tiền vào chủ đầu tư, người mua nhà đứng ngoài]({{ "/assets/images/posts/dong-tien-bat-dong-san-2026-banner.png" | relative_url }})
+
 Năm 2026, tiền vẫn chảy vào bất động sản Việt Nam, nhưng không chảy đều. Tính đến cuối tháng 8, dư nợ ngân hàng cho chủ đầu tư tăng 19,59% so với cuối 2025, trong khi dư nợ vay mua nhà chỉ tăng 1,02%. Số giao dịch nhà đất giảm dần qua từng quý. Bài này đi qua bốn kênh vốn chính, nơi tiền đang đến và đang rời đi, sức khỏe của một số doanh nghiệp niêm yết, và áp lực của năm 2027. Mục tiêu là cung cấp một khung đọc số liệu, không phải khuyến nghị mua hay bán.
 
 **Lưu ý về số liệu:** số liệu trong bài được tổng hợp từ các nguồn công khai đến ngày 20/12/2026 bằng công cụ tìm kiếm AI (Perplexity), và chưa được đối chiếu lại với từng văn bản gốc. Chưa có số chốt quý IV và cả năm. Các tổ chức dùng phạm vi thống kê khác nhau, nên bài không cộng gộp các chuỗi số của nhiều nguồn.
