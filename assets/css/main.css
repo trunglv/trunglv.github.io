@@ -9,6 +9,10 @@
   --color-accent: #139e8c;
   --color-accent-contrast: #ffffff;
   --color-card-bg: #ffffff;
+  --color-warn: #b45309;
+  --color-warn-bg: #fff4e5;
+  --color-danger: #c62828;
+  --color-danger-bg: #fdecec;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --max-width: 980px;
@@ -27,6 +31,10 @@
     --color-accent: #22c3ac;
     --color-accent-contrast: #0b1226;
     --color-card-bg: #121b38;
+    --color-warn: #f5a524;
+    --color-warn-bg: #2e2413;
+    --color-danger: #ff6b6b;
+    --color-danger-bg: #331a22;
   }
 }
 
@@ -850,3 +858,22 @@ a:hover {
 .course-crumbs { font-size: 0.88rem; color: var(--color-text-muted); margin: 0 0 12px; }
 .course-crumbs a { color: var(--color-accent); }
 .archive-series { margin: 0 0 20px; color: var(--color-text-muted); }
+
+/* Warning emphasis: orange = caution, red = serious risk */
+.post-content strong.warn { color: var(--color-warn); }
+.post-content strong.danger { color: var(--color-danger); }
+.post-content strong.warn::before,
+.post-content strong.danger::before { content: "\26A0\FE0E\00A0"; }
+.post-content .callout-warn,
+.post-content .callout-danger {
+  margin: 1.2em 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--color-warn);
+  border-radius: 6px;
+  background: var(--color-warn-bg);
+}
+.post-content .callout-danger { border-left-color: var(--color-danger); background: var(--color-danger-bg); }
+.post-content .callout-warn p,
+.post-content .callout-danger p { margin: 0; }
+.post-content .callout-warn strong { color: var(--color-warn); }
+.post-content .callout-danger strong { color: var(--color-danger); }

@@ -9,7 +9,8 @@ image: /assets/images/posts/dau-tu-cong-va-ha-tang-2026-banner.png
 
 Năm 2026, ngân sách chi cho hạ tầng nhanh hơn hẳn năm trước. Đến cuối tháng 11, cả nước giải ngân 809.386 tỷ đồng vốn đầu tư công, bằng 83,5% kế hoạch Thủ tướng giao và nhiều hơn cùng kỳ 256.136 tỷ đồng. Nhưng tiền ra nhanh không có nghĩa là công trình về đích đúng hẹn, và cũng không có nghĩa là cổ đông của nhóm doanh nghiệp xây dựng được hưởng lợi. Bài này đi qua số giải ngân, tiến độ các dự án lớn, nguồn tiền, sức khỏe doanh nghiệp liên quan và tác động lên bất động sản. Mục tiêu là cung cấp một khung đọc số liệu, không phải khuyến nghị mua hay bán.
 
-Số liệu trong bài được tổng hợp từ các nguồn công khai đến ngày 20/12/2026 bằng công cụ tìm kiếm AI (Perplexity), và chưa được đối chiếu lại với từng văn bản gốc. Chưa có số quyết toán cả năm. Bài này là phần tiếp theo của bài [Dòng tiền bất động sản 2026]({% post_url 2026-12-20-dong-tien-bat-dong-san-2026 %}).
+**Lưu ý về số liệu:** số liệu trong bài được tổng hợp từ các nguồn công khai đến ngày 20/12/2026 bằng công cụ tìm kiếm AI (Perplexity), và chưa được đối chiếu lại với từng văn bản gốc. Chưa có số quyết toán cả năm. Bài này là phần tiếp theo của bài [Dòng tiền bất động sản 2026]({% post_url 2026-12-20-dong-tien-bat-dong-san-2026 %}).
+{: .callout-warn}
 
 {% include toc.html %}
 
@@ -43,7 +44,7 @@ Bất động sản nằm ở cuối chuỗi và nhận tác động theo cách 
 Đọc biểu đồ này cần chú ý ba điểm:
 
 - **Tỷ lệ 83,5% tính trên kế hoạch Thủ tướng đã giao** (968.789 tỷ đồng), không phải trên tổng vốn Quốc hội quyết định (1.105.017 tỷ đồng). Còn 136.228 tỷ đồng vốn ngân sách trung ương chưa được giao.
-- **Giải ngân dồn về cuối năm.** Riêng tháng 10 và tháng 11 giải ngân khoảng 166.000 tỷ đồng, hơn một phần năm của cả 11 tháng.
+- **Giải ngân dồn về cuối năm.**{: .warn} Riêng tháng 10 và tháng 11 giải ngân khoảng 166.000 tỷ đồng, hơn một phần năm của cả 11 tháng.
 - **Có hai chuỗi số khác nhau.** Cục Thống kê công bố vốn đầu tư thực hiện từ ngân sách nhà nước 11 tháng là 913,7 nghìn tỷ đồng, tăng 20,1%. Đây là ước tính khối lượng thực hiện, không phải số thanh toán của Bộ Tài chính, nên hai con số không thay thế cho nhau.
 
 Về địa phương, Hà Nội giải ngân khoảng 141.400 tỷ đồng (119,4% kế hoạch) và TP.HCM khoảng 123.900 tỷ đồng. Thấp nhất trong 34 địa phương là Ninh Bình (60,4%), An Giang (66,8%) và Cần Thơ (68,8%).
@@ -56,22 +57,23 @@ Bộ Tài chính nêu năm nguyên nhân chậm: giải phóng mặt bằng và 
 
 Trong các dự án lớn, chỉ cao tốc Bắc–Nam phía Đông đã khai thác đồng bộ (từ tháng 4/2026). Những dự án còn lại đang thi công hoặc còn ở bước chuẩn bị, và nhiều dự án đã trượt mốc:
 
-- **Sân bay Long Thành.** Mốc khai thác 24/12/2026 không còn khả thi. Theo thông tin ngày 18/12, ACV đề xuất lùi sang tháng 10/2027 để hoàn thiện nhà ga và vận hành thử. Trước đó, ngày 23/11, tỉnh Đồng Nai vẫn thông tin sân bay khai thác từ 24/12; bài này dùng nguồn mới hơn.
+- **Sân bay Long Thành.**{: .danger} Mốc khai thác 24/12/2026 không còn khả thi. Theo thông tin ngày 18/12, ACV đề xuất lùi sang tháng 10/2027 để hoàn thiện nhà ga và vận hành thử. Trước đó, ngày 23/11, tỉnh Đồng Nai vẫn thông tin sân bay khai thác từ 24/12; bài này dùng nguồn mới hơn.
 - **Vành đai 3 TP.HCM.** Đoạn cầu cạn dài khoảng 17 km đã cơ bản hoàn thành và chờ nghiệm thu. Toàn tuyến 76 km đặt mục tiêu năm 2027.
-- **Vành đai 4 TP.HCM.** Một số đoạn qua Tây Ninh sau lễ khởi động hai tháng vẫn chưa thi công vì chưa bàn giao mặt bằng. Mục tiêu khai thác là năm 2029.
+- **Vành đai 4 TP.HCM.**{: .warn} Một số đoạn qua Tây Ninh sau lễ khởi động hai tháng vẫn chưa thi công vì chưa bàn giao mặt bằng. Mục tiêu khai thác là năm 2029.
 - **Vành đai 4 Vùng Thủ đô.** Đường song hành qua Hà Nội đạt trên 93% sản lượng, nhưng tuyến cao tốc BOT và các cầu lớn chậm hơn. Các nguồn nêu mốc thông tuyến là tháng 10 hoặc tháng 12/2027.
 - **Đường sắt Lào Cai–Hà Nội–Hải Phòng.** Mới khởi công phần hạ tầng ga. Cao điểm thi công dự kiến rơi vào 2028–2029.
 - **Đường sắt tốc độ cao Bắc–Nam.** Tổng mức đầu tư sơ bộ 1.713.548 tỷ đồng, còn ở bước chuẩn bị. Mục tiêu khởi công một số đoạn thuận lợi vào cuối năm 2027.
-- **Cảng Cần Giờ.** Đã có chứng nhận đầu tư từ tháng 9/2026 nhưng chưa khởi công, dù trước đó có mục tiêu khởi công trong năm.
+- **Cảng Cần Giờ.**{: .warn} Đã có chứng nhận đầu tư từ tháng 9/2026 nhưng chưa khởi công, dù trước đó có mục tiêu khởi công trong năm.
 
 > **Lưu ý khi đọc mốc tiến độ:** "thông xe kỹ thuật", "khai thác" và "mục tiêu hoàn thành" là ba trạng thái khác nhau. Một mốc được công bố là cam kết về kế hoạch, không phải xác nhận công trình sẽ xong đúng ngày đó.
+{: .callout-warn}
 
 ## Phần 4: Tiền ở đâu ra?
 
 - **Trái phiếu Chính phủ.** Kho bạc Nhà nước phát hành 392.397 tỷ đồng trong 11 tháng, khoảng 98% kế hoạch đã điều chỉnh. Lợi suất trúng thầu cuối tháng 11 là 4,22% (5 năm), 4,38% (10 năm) và 4,55% (15 năm). So với mức 11% đến 12% mà doanh nghiệp bất động sản phải trả khi phát hành trái phiếu, vốn nhà nước rẻ hơn rất nhiều.
 - **Thu ngân sách.** 11 tháng ước đạt 2.673 nghìn tỷ đồng, bằng 105,7% dự toán năm, tăng 11,1%.
 - **Bội chi và nợ công.** Bội chi cả năm ước khoảng 4,1% GDP. Về nợ công, hai tài liệu của Chính phủ nêu hai mức khác nhau, 33–34% GDP và 36–37% GDP, và các nguồn đã đọc chưa giải thích khoảng lệch này.
-- **Vốn nước ngoài.** Đây là điểm yếu nhất: đến 1/11, vốn ODA và vay ưu đãi mới giải ngân 35,88% kế hoạch.
+- **Vốn nước ngoài.**{: .danger} Đây là điểm yếu nhất: đến 1/11, vốn ODA và vay ưu đãi mới giải ngân 35,88% kế hoạch.
 - **Tín dụng và PPP.** Chương trình tín dụng 500.000 tỷ đồng cho hạ tầng mới có dư nợ khoảng 16.910 tỷ đồng đến cuối tháng 8. Về PPP, có 30 dự án được quyết định chủ trương và 12 dự án đã ký hợp đồng. Cả hai con số là quy mô chương trình và danh mục, không phải tiền đã giải ngân.
 
 Về chi phí, giá nhựa đường bình quân tháng 10 khoảng 26.689 đồng một kg, tăng 16,7% so với tháng 9. Giá đá xây dựng khoảng 618.324 đồng một mét khối, tăng nhẹ. Cát chịu áp lực do kiểm soát khai thác ở các lưu vực sông.
@@ -101,7 +103,7 @@ Số lũy kế 9 tháng 2026, đơn vị tỷ đồng:
 Ba điểm cần chú ý:
 
 - **Nhóm vật liệu khỏe hơn nhóm nhà thầu.** Đá, xi măng và nhựa đường có dòng tiền dương và gần như không vay nợ, trừ KSB. Nhà thầu có nhiều việc nhưng biên lợi nhuận mỏng: biên gộp của C4G giảm từ 15,1% xuống 9,8% vì giá vật liệu tăng nhanh hơn khả năng điều chỉnh giá hợp đồng.
-- **Một phần lợi nhuận chỉ đến một lần.** VLB và DHA có khoản thu nhập khác lớn; lợi nhuận cốt lõi 9 tháng của VLB được ước khoảng 291 tỷ đồng, thấp hơn nhiều so với 566 tỷ đồng báo cáo. Lợi nhuận của VCG giảm 73,2% vì cùng kỳ năm trước có lãi thoái vốn.
+- **Một phần lợi nhuận chỉ đến một lần.**{: .warn} VLB và DHA có khoản thu nhập khác lớn; lợi nhuận cốt lõi 9 tháng của VLB được ước khoảng 291 tỷ đồng, thấp hơn nhiều so với 566 tỷ đồng báo cáo. Lợi nhuận của VCG giảm 73,2% vì cùng kỳ năm trước có lãi thoái vốn.
 - **Nợ của HHV gắn với các dự án BOT** có nguồn thu phí riêng, nên không nên so trực tiếp với nợ vốn lưu động của nhà thầu thuần túy.
 
 Coteccons (CTD) không có trong bảng vì niên độ tài chính kết thúc ngày 30/6. Doanh nghiệp này có giá trị hợp đồng chưa thực hiện 77.082 tỷ đồng tại 30/9/2026, lớn nhất nhóm.
@@ -116,11 +118,11 @@ Từ đầu năm đến 8/12/2026, các mã có số liệu trong cùng một th
 
 Bài trước cho thấy tiền đang rời đất nền. Hạ tầng không đảo ngược được xu hướng đó trong năm 2026.
 
-- **Giá đã chạy trước công trình.** Phần lớn vành đai, sân bay và metro chưa vận hành. Mức giá quanh các công trình này phản ánh kỳ vọng nhiều hơn là giá trị sử dụng.
-- **Có hạ tầng đi qua, đất nền vẫn giảm.** Tại khu vực thành phố Hưng Yên cũ, nơi có Vành đai 4 Vùng Thủ đô, báo Lao Động ghi nhận giá đất nền phổ biến thấp hơn cùng kỳ 40,2%. Tại Hải Phòng, giá căn hộ tăng khoảng 17% trong một năm trong khi đất nền giảm khoảng 6% trong nửa đầu năm.
+- **Giá đã chạy trước công trình.**{: .warn} Phần lớn vành đai, sân bay và metro chưa vận hành. Mức giá quanh các công trình này phản ánh kỳ vọng nhiều hơn là giá trị sử dụng.
+- **Có hạ tầng đi qua, đất nền vẫn giảm.**{: .warn} Tại khu vực thành phố Hưng Yên cũ, nơi có Vành đai 4 Vùng Thủ đô, báo Lao Động ghi nhận giá đất nền phổ biến thấp hơn cùng kỳ 40,2%. Tại Hải Phòng, giá căn hộ tăng khoảng 17% trong một năm trong khi đất nền giảm khoảng 6% trong nửa đầu năm.
 - **Bằng chứng định lượng mới chỉ có ở metro.** Một nghiên cứu tại Hà Nội ghi nhận giá căn hộ giảm khoảng 12,3% cho mỗi kilomet xa ga hơn. Quanh Metro số 1 TP.HCM, giá cao hơn khu vực chung khoảng 12%. Đây là liên hệ thống kê, chưa phải bằng chứng nhân quả. Chưa có ước lượng tương tự cho sân bay Long Thành hay các tuyến vành đai.
-- **Giá trúng đấu giá không phải giá thị trường.** Đầu năm 2026, một số thửa đất ven Hà Nội được trả gấp 5 đến 16 lần giá khởi điểm. Cần xem người trúng có nộp tiền hay không trước khi coi đó là mặt bằng giá.
-- **Ranh TOD không phải ranh thu hồi đất.** TP.HCM được phép dùng ngân sách để tạo quỹ đất quanh nhà ga rồi đấu giá, nhưng phạm vi nghiên cứu quy hoạch quanh ga không có nghĩa là mọi lô đất trong đó đều bị thu hồi hay đều hưởng lợi như nhau.
+- **Giá trúng đấu giá không phải giá thị trường.**{: .warn} Đầu năm 2026, một số thửa đất ven Hà Nội được trả gấp 5 đến 16 lần giá khởi điểm. Cần xem người trúng có nộp tiền hay không trước khi coi đó là mặt bằng giá.
+- **Ranh TOD không phải ranh thu hồi đất.**{: .warn} TP.HCM được phép dùng ngân sách để tạo quỹ đất quanh nhà ga rồi đấu giá, nhưng phạm vi nghiên cứu quy hoạch quanh ga không có nghĩa là mọi lô đất trong đó đều bị thu hồi hay đều hưởng lợi như nhau.
 
 ## Phần 7: Năm 2027 cần theo dõi gì?
 
@@ -128,10 +130,10 @@ Quốc hội đã quyết định dự toán năm 2027 với chi đầu tư phá
 
 Vốn không còn là vấn đề chính. Rủi ro của năm 2027 là khả năng hấp thụ:
 
-- **Mặt bằng.** Đây vẫn là lý do phổ biến nhất khiến dự án có tiền mà không thi công được.
-- **Vật liệu.** Nhiều dự án lớn cùng vào cao điểm sẽ đẩy nhu cầu cát, đá, nhựa đường lên cùng lúc.
-- **Các mốc đã lùi một lần.** Long Thành (tháng 10/2027), Vành đai 3 TP.HCM (2027) và Vành đai 4 Vùng Thủ đô (cuối 2027) là ba phép thử gần nhất.
-- **Biên lợi nhuận nhà thầu.** Nếu giá vật liệu tiếp tục tăng nhanh hơn giá hợp đồng, khối lượng việc lớn hơn sẽ không cứu được lợi nhuận.
+- **Mặt bằng.**{: .warn} Đây vẫn là lý do phổ biến nhất khiến dự án có tiền mà không thi công được.
+- **Vật liệu.**{: .warn} Nhiều dự án lớn cùng vào cao điểm sẽ đẩy nhu cầu cát, đá, nhựa đường lên cùng lúc.
+- **Các mốc đã lùi một lần.**{: .danger} Long Thành (tháng 10/2027), Vành đai 3 TP.HCM (2027) và Vành đai 4 Vùng Thủ đô (cuối 2027) là ba phép thử gần nhất.
+- **Biên lợi nhuận nhà thầu.**{: .warn} Nếu giá vật liệu tiếp tục tăng nhanh hơn giá hợp đồng, khối lượng việc lớn hơn sẽ không cứu được lợi nhuận.
 
 ## Kết luận
 
