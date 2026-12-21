@@ -9,7 +9,7 @@ image: /assets/images/posts/thu-nhap-viet-nam-2026-banner.png
 
 ![Thu nhập Việt Nam 2026: người giàu từ 1 triệu USD, lao động trung lưu và dịch chuyển nghề do AI]({{ "/assets/images/posts/thu-nhap-viet-nam-2026-banner.png" | relative_url }})
 
-Năm 2026, một người lao động Việt Nam kiếm bình quân khoảng 9,1 triệu đồng một tháng. Cùng lúc đó, khoảng 19.400 người có từ 1 triệu USD tài sản thanh khoản, và 11,5 triệu việc làm có một phần nhiệm vụ mà AI tạo sinh làm được. Bài này đi qua ba nhóm đó: người giàu, người lao động trung lưu, và những người đang phải đổi nghề vì AI, rồi xem ba nhóm nối với nhau thế nào.
+Năm 2026, một người lao động Việt Nam kiếm bình quân khoảng 9,1 triệu đồng một tháng. Cùng lúc đó, khoảng 19.400 người có từ 1 triệu USD tài sản thanh khoản, và 11,5 triệu việc làm có một phần nhiệm vụ mà AI tạo sinh làm được. Bài này đi qua ba nhóm đó: người giàu, người lao động trung lưu, và những người đang phải đổi nghề vì AI, rồi xem ba nhóm nối với nhau thế nào và thử một kịch bản: nếu AI lấy việc của giới trung lưu thì dòng tiền đổi hướng ra sao.
 
 **Lưu ý về số liệu:** số liệu trong bài được tổng hợp từ các nguồn công khai đến ngày 22/12/2026 bằng công cụ tìm kiếm AI (Perplexity), và chưa được đối chiếu lại với từng văn bản gốc. Nhiều con số đến từ khảo sát của công ty tư vấn và nền tảng tuyển dụng, với cỡ mẫu và định nghĩa khác nhau; bài ghi rõ nguồn của từng số. Việt Nam không có thống kê chính thức về thu nhập của người giàu, nên phần này dựa trên số liệu tài sản. Bài thuộc cùng loạt với [kinh tế Việt Nam 2026]({% post_url 2026-12-20-kinh-te-viet-nam-2026 %}), [lãi suất 2026]({% post_url 2026-12-20-lai-suat-viet-nam-2026 %}), [lạm phát 2026]({% post_url 2026-12-20-lam-phat-viet-nam-2026 %}) và [dòng tiền bất động sản 2026]({% post_url 2026-12-20-dong-tien-bat-dong-san-2026 %}).
 {: .callout-warn}
@@ -215,7 +215,76 @@ Không có số liệu về bao nhiêu người mất việc văn phòng đã ch
 3. **AI chạm đúng vào việc của trung lưu.**{: .warn} Nhóm tiếp xúc với AI nhiều nhất là người học cao, thu nhập khá, làm văn phòng ở Hà Nội và TP.HCM. Tài chính và bảo hiểm có 82,6% việc làm tiếp xúc, và các ngân hàng đã giảm người hai năm liền.
 4. **Lối xuống rộng hơn lối lên.** Người có kỹ năng AI được trả thêm 20% đến 35%, nhưng số vị trí đó ít. Lối ra phổ biến hơn là việc trên nền tảng số, thu nhập thấp hơn và phần lớn không có bảo hiểm.
 
-## Phần 5: Điều cần theo dõi trong năm 2027
+## Phần 5: Kịch bản nếu AI lấy việc của giới trung lưu
+
+Phần này là một phép thử của bài viết, không phải dự báo. Đến cuối năm 2026 chưa có bằng chứng mất việc hàng loạt vì AI. Câu hỏi ở đây là: nếu điều đó xảy ra, khoản lương đang trả cho người làm văn phòng sẽ chảy đi đâu?
+
+### Ba kịch bản và các giả định
+
+Mốc lớn nhất lấy từ ILO: khoảng 1 triệu việc làm ở mức tiếp xúc cao nhất với AI tạo sinh, phần lớn là việc văn phòng. Ba kịch bản giả định 10%, 30% và toàn bộ số việc đó biến mất.
+
+| Giả định | Giá trị | Lấy từ đâu |
+|---|---|---|
+| Lương của mỗi việc bị thay | 11,2 triệu đồng một tháng | Bình quân lao động làm công ở thành thị, 9 tháng 2026 |
+| Tiền đóng bảo hiểm | 32% lương | Người lao động 10,5%, doanh nghiệp 21,5% |
+| Trợ cấp thất nghiệp | 60% lương trong 6 tháng | Mức hưởng theo luật; thời gian hưởng là giả định |
+| Thu nhập nếu chuyển sang việc nền tảng | 8,55 triệu đồng một tháng | Điểm giữa của khoảng 7,4 đến 9,7 triệu |
+
+{% include tn-kich-ban-chart.html %}
+
+- **Kịch bản nặng lấy đi khoảng 134 nghìn tỷ đồng lương mỗi năm.**{: .danger} Con số này bằng khoảng 1% GDP năm 2025 và bằng khoảng hai phần ba số thu thuế thu nhập cá nhân ước tính của năm 2026.
+- **Việc văn phòng của giới trung lưu thường trả cao hơn mức bình quân.** Nếu lương bình quân của các việc bị thay là 20 triệu đồng một tháng thay vì 11,2 triệu, mọi con số trong hình tăng khoảng 1,8 lần; kịch bản nặng thành khoảng 240 nghìn tỷ đồng.
+- **Kịch bản nhẹ gần với những gì đã thấy.** Các ngân hàng niêm yết giảm khoảng 7.500 người trong 9 tháng 2025 và thêm 3.722 người trong 9 tháng 2026; khu vực nhà nước giảm khoảng 209.600 người trong năm 2025 vì lý do khác.
+
+### Tiền lương cũ chảy đi đâu
+
+{% include tn-kich-ban-flow.html %}
+
+Khoản lương không biến mất. Nó đổi chủ, theo hai nhánh.
+
+**Nhánh thứ nhất: hộ trung lưu mất thu nhập.**
+
+- **Tiêu dùng giảm trước.**{: .warn} Người làm công tiêu phần lớn lương của mình trong nước: tiền nhà, học phí, ăn uống, xe cộ. Tỷ lệ tiết kiệm của hộ gia đình chỉ khoảng 10%, nên mất lương gần như chuyển thẳng thành giảm chi tiêu.
+- **Nợ mua nhà là điểm gãy.**{: .danger} Khoản trả góp một căn hộ ở Hà Nội đã bằng khoảng 1,29 lần thu nhập hộ bình quân. Một hộ hai người đi làm mà một người mất việc sẽ khó trả tiếp. Nếu cứ năm người mất việc có một người đang vay mua nhà với dư nợ 1,5 tỷ đồng, kịch bản nặng đặt khoảng 300 nghìn tỷ đồng dư nợ vào diện khó trả, bằng khoảng 11% dư nợ tiêu dùng và mua nhà của hệ thống (2,61 triệu tỷ đồng cuối tháng 8/2026). Tỷ lệ một phần năm và mức 1,5 tỷ đồng là giả định của bài viết.
+- **Tiền tiết kiệm và bảo hiểm bị rút ra.** Dấu hiệu sẽ là số người rút bảo hiểm xã hội một lần tăng trở lại sau khi giảm 26% trong năm 2025, và tiền gửi của nhóm số dư nhỏ giảm.
+- **Việc trên nền tảng số nhận người nhưng trả ít hơn.**{: .warn} Nếu toàn bộ 1 triệu người chuyển sang việc nền tảng, tổng thu nhập vẫn giảm khoảng 32 nghìn tỷ đồng một năm, và càng đông người vào thì thu nhập mỗi người ở đó càng bị ép xuống.
+
+**Nhánh thứ hai: doanh nghiệp giữ lại khoản lương.**
+
+- **Một phần trả cho nhà cung cấp AI, phần lớn ở nước ngoài.**{: .warn} Tiền lương vốn được tiêu trong nước nay thành phí dịch vụ trả bằng ngoại tệ. Việt Nam đang [nhập siêu và dự trữ ngoại hối mỏng]({% post_url 2026-12-20-ty-gia-va-du-tru-ngoai-hoi-2026 %}), nên đây là thêm một dòng ngoại tệ đi ra.
+- **Phần còn lại thành lợi nhuận.** Lợi nhuận về tay chủ sở hữu và cổ đông qua cổ tức và giá cổ phiếu. Nhóm này tiêu một phần nhỏ thu nhập tăng thêm và đưa phần lớn vào tài sản: nhà đất, cổ phiếu, tiền gửi.
+- **Tiền dồn về nơi đã có tài sản.** Bất động sản chiếm khoảng hai phần ba tài sản của nhóm siêu giàu. Dòng tiền mới có xu hướng giữ giá phân khúc cao cấp, trong khi phân khúc căn hộ tầm trung mất người mua.
+
+**Nhà nước ở giữa hai nhánh.**
+
+- **Quỹ bảo hiểm mất nhiều hơn ngân sách.**{: .danger} Kịch bản nặng làm mất khoảng 43 nghìn tỷ đồng tiền đóng bảo hiểm mỗi năm và phải chi khoảng 40 nghìn tỷ đồng trợ cấp thất nghiệp. Con số 43 nghìn tỷ là mức trần, vì nhiều doanh nghiệp đóng bảo hiểm trên mức lương thấp hơn lương thực trả.
+- **Thuế thu nhập cá nhân mất ít hơn tưởng.** Với giảm trừ gia cảnh 15,5 triệu đồng, người có lương 11,2 triệu đồng không nộp thuế. Khoản mất tập trung ở nhóm lương cao hơn.
+- **Thuế lợi nhuận bù lại một phần.** Lợi nhuận tăng thêm chịu thuế thu nhập doanh nghiệp, thường là 20%, thấp hơn mức 32% tiền đóng bảo hiểm trên lương. Mỗi đồng chuyển từ lương sang lợi nhuận làm tổng khoản thu của nhà nước và quỹ bảo hiểm giảm đi.
+
+### Ai được, ai mất
+
+| Nhóm | Thay đổi dòng tiền | Mức độ |
+|---|---|---|
+| Hộ trung lưu làm văn phòng | Mất lương, rút tiết kiệm, khó trả nợ | Mất nhiều nhất |
+| Ngành phục vụ trung lưu: căn hộ tầm trung, trường tư, bán lẻ, ô tô phổ thông | Doanh thu giảm theo chi tiêu | Mất |
+| Ngân hàng | Chi phí nhân sự giảm, nhưng nợ xấu bán lẻ tăng | Vừa được vừa mất |
+| Quỹ bảo hiểm xã hội, bảo hiểm thất nghiệp | Thu giảm, chi tăng | Mất |
+| Ngân sách | Thêm thuế lợi nhuận, mất thuế thu nhập và thuế tiêu dùng | Mất nhẹ |
+| Nhà cung cấp AI và hạ tầng | Nhận phí dịch vụ | Được |
+| Chủ doanh nghiệp, cổ đông | Lợi nhuận và giá trị cổ phần tăng | Được nhiều nhất |
+| Người có kỹ năng AI | Lương cao hơn 20% đến 35% | Được, nhưng ít người |
+
+### Điều gì làm kịch bản nhẹ đi
+
+1. **AI thay nhiệm vụ nhiều hơn thay cả việc.** Đây là nhận định của ILO: phần lớn 11,5 triệu việc làm tiếp xúc sẽ đổi cách làm chứ không biến mất.
+2. **Doanh nghiệp Việt Nam áp dụng chậm.** Chỉ khoảng một phần tư doanh nghiệp đã dùng AI, và trong số đó chỉ 8% đưa AI vào quy trình lõi.
+3. **Giá hàng hóa, dịch vụ có thể giảm theo chi phí**, trả lại một phần sức mua cho người tiêu dùng.
+4. **Việc mới xuất hiện.** Diễn đàn Kinh tế Thế giới dự báo đến 2030 thế giới tạo 170 triệu việc mới và mất 92 triệu. Vấn đề là việc mới không nhất thiết đến với đúng người vừa mất việc.
+5. **Chính sách đào tạo lại.** Mục tiêu đào tạo lại 500.000 lao động đến 2030 vừa bằng quy mô giữa kịch bản vừa và kịch bản nặng.
+
+Tóm lại: trong kịch bản này tiền không rời khỏi nền kinh tế nhiều, mà chuyển từ người tiêu nó sang người giữ nó. Tiêu dùng trong nước và quỹ bảo hiểm yếu đi, giá tài sản và ngoại tệ chi cho công nghệ tăng lên.
+
+## Phần 6: Điều cần theo dõi trong năm 2027
 
 1. **Kết quả Khảo sát mức sống dân cư 2026**, để biết mức chênh 5,6 lần của năm 2025 là xu hướng hay do cách chọn mẫu.
 2. **Số việc làm văn phòng trong điều tra lao động từng quý**, nhất là ở ngân hàng, kế toán và hành chính.
@@ -224,12 +293,13 @@ Không có số liệu về bao nhiêu người mất việc văn phòng đã ch
 5. **Lãi vay mua nhà và giá căn hộ**, hai biến quyết định số năm thu nhập để mua nhà.
 6. **Thu thuế thu nhập cá nhân thực tế của năm 2026**, để biết người làm công giữ lại được bao nhiêu sau khi nâng giảm trừ gia cảnh.
 7. **Tiến độ đào tạo lại 500.000 lao động** theo chiến lược AI quốc gia.
+8. **Nợ xấu cho vay mua nhà và tiêu dùng**, nơi mất việc văn phòng hiện ra đầu tiên trên sổ sách ngân hàng.
 
 ## Kết luận
 
 Năm 2026, Việt Nam có thêm người giàu và giàu nhanh hơn: 1.233 người có từ 30 triệu USD, 8 tỷ phú, một phần tư tài sản nằm ở nhóm 1%. Người lao động cũng khá lên, với thu nhập tăng 9,1% và thuế giảm. Nhưng khoảng cách giữa hai nhóm không nằm ở lương mà ở tài sản, và giá nhà làm khoảng cách đó khó thu hẹp.
 
-AI chưa gây mất việc hàng loạt. Dấu hiệu rõ nhất đến nay là cửa vào nghề hẹp lại với người mới ra trường và ngân hàng giảm người. Rủi ro cần theo dõi là việc văn phòng, nền của tầng lớp trung lưu thành thị, bị thu hẹp trong khi lối ra phổ biến là việc thu nhập thấp hơn và không có bảo hiểm.
+AI chưa gây mất việc hàng loạt. Dấu hiệu rõ nhất đến nay là cửa vào nghề hẹp lại với người mới ra trường và ngân hàng giảm người. Rủi ro cần theo dõi là việc văn phòng, nền của tầng lớp trung lưu thành thị, bị thu hẹp trong khi lối ra phổ biến là việc thu nhập thấp hơn và không có bảo hiểm. Nếu điều đó xảy ra ở quy mô lớn, tiền lương sẽ chuyển thành lợi nhuận và phí công nghệ: tiêu dùng và quỹ bảo hiểm yếu đi, còn tài sản tiếp tục dồn về nhóm đã có tài sản.
 
 *Bài viết chỉ nhằm cung cấp thông tin, không phải lời khuyên đầu tư, nghề nghiệp hay thuế. Số liệu được tổng hợp tự động và có thể có sai sót; hãy kiểm tra lại với nguồn gốc trước khi dùng.*
 
