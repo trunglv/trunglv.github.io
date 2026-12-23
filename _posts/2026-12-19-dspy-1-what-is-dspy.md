@@ -13,6 +13,10 @@ Welcome. This is the first of five lessons on [DSPy](https://dspy.ai/current/), 
 
 One note before we start. The course follows the official docs for DSPy 3.5. Libraries change, so if some code here does not run, check the docs for the current syntax.
 
+If you prefer to watch first, this video walks through the whole course: signatures, modules, metrics and optimizers.
+
+{% include youtube.html id="VMH8Ou0wk8Y" title="DSPy Tutorial for Beginners: Signatures, Modules, Metrics, Optimizers" %}
+
 {% include toc.html %}
 
 ## At a glance
